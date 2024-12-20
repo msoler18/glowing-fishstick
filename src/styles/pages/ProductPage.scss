@@ -1,0 +1,48 @@
+.ProductPage {
+  .row {
+    margin:4rem 0;
+  }
+  &__title {
+    font-family: 'Inter Bold';
+  }
+  &__reference {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: 'Inter Medium';
+  }
+  &__description {
+    font-family: 'Inter ExtraLight';
+    margin-bottom: 0.5rem;
+  }
+  &__packinginfo {
+    margin-bottom: 0.5rem;
+    .ProductPackagingInfo__label {
+      font-family: 'Inter Medium';
+    }
+    .ProductPackagingInfo__value {
+      font-family: 'Inter ExtraLight';
+      margin-left: 10px;
+    }
+  }
+  &__variation-selector {
+    h3 {
+      font-size: 1.3rem;
+      margin:2rem 0 0.5rem 0;
+    }
+  }
+  &__quantity-selector {
+    margin-bottom: 2rem;
+  }
+  &__VariationsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    h2 {
+      margin-left: 20px;
+    }
+  }
+  &__FAQ {
+    padding:0;
+  }
+}

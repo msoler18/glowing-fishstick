@@ -1,0 +1,44 @@
+@use '../variables/colors';
+@use '../mixins/media-queries' as media;
+
+.RowIcon {
+
+  &__title {
+    @include media.respond-to(desktop) {
+      padding:0 25rem;
+    } 
+  }
+  
+  &__content {
+    margin: 4rem 0 0 0;
+    padding:0 3rem;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  &__card {
+    background: white;
+    margin-bottom: 8%;
+    border-radius: 5px;
+    padding: 1.5rem;
+    text-align: center;
+    -webkit-box-shadow: -3px -1px 13px 0px rgba(224,224,224,1);
+    -moz-box-shadow: -3px -1px 13px 0px rgba(224,224,224,1);
+    box-shadow: -3px -1px 13px 0px rgba(224,224,224,1);
+    transition: 0.5s ease-in;
+    @include media.respond-to(desktop) {
+      margin-bottom: 0;
+    } 
+    &:hover {
+      transform:translateY(-20px);
+      transition: 0.5s ease-in;
+    }
+    &--title {
+      font-size: 1.5rem;
+    }
+    &--description {
+      line-height: 1.3rem;
+    }
+  }
+
+}

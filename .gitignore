@@ -1,0 +1,45 @@
+# Node modules
+node_modules/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# Build files
+/build/
+dist/
+.cache/
+
+# Image assets (ignore local product assets since we're using AWS S3)
+src/assets/products/
+
+# Testing
+coverage/
+*.test.js
+*.spec.js
+
+# Ignore compiled files
+*.out
+*.bak
+*.seed
+
+# Ignore lockfiles (optional)
+package-lock.json
+yarn.lock

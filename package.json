@@ -1,0 +1,49 @@
+{
+  "name": "en-stock-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for en-stock",
+  "scripts": {
+    "start": "serve -s dist",
+    "dev": "webpack serve --config webpack.config.js --mode development",
+    "build": "webpack --config webpack.config.js --mode production",
+    "heroku-postbuild": "npm run build"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "bootstrap": "^5.3.3",
+    "dotenv": "^16.4.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^5.3.0",
+    "react-infinite-scroll-component": "^6.1.0",
+    "react-medium-image-zoom": "^5.2.10",
+    "react-modal": "^3.16.1",
+    "react-router-dom": "^6.27.0",
+    "react-slick": "^0.30.2",
+    "serve": "^14.2.4",
+    "slick-carousel": "^1.8.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.18.9",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.3",
+    "babel-loader": "^8.4.1",
+    "css-loader": "^6.11.0",
+    "debug-webpack-plugin": "^0.1.0",
+    "dotenv-webpack": "^8.1.0",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.3",
+    "image-webpack-loader": "^8.1.0",
+    "mini-css-extract-plugin": "^2.9.2",
+    "sass": "^1.53.0",
+    "sass-loader": "^16.0.4",
+    "style-loader": "^4.0.0",
+    "terser-webpack-plugin": "^5.3.11",
+    "webpack": "^5.97.1",
+    "webpack-bundle-analyzer": "^4.10.2",
+    "webpack-cli": "^4.10.0",
+    "webpack-dev-server": "^4.15.2"
+  },
+  "author": "msoler18",
+  "license": "ISC"
+}

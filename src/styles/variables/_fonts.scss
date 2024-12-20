@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'Inter Black';
+  src: url('./fonts/Inter18pt-Black.woff2') format('woff2'),
+      url('./fonts/Inter18pt-Black.svg#Inter18pt-Black') format('svg');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Bold';
+  src: url('./fonts/Inter18pt-Bold.woff2') format('woff2'),
+      url('./fonts/Inter18pt-Bold.svg#Inter18pt-Bold') format('svg');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter ExtraLight';
+  src: url('./fonts/Inter18pt-ExtraLight.woff2') format('woff2'),
+      url('./fonts/Inter18pt-ExtraLight.svg#Inter18pt-ExtraLight') format('svg');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Light';
+  src: url('./fonts/Inter18pt-Light.woff2') format('woff2'),
+      url('./fonts/Inter18pt-Light.svg#Inter18pt-Light') format('svg');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Medium';
+  src: url('./fonts/Inter18pt-Medium.woff2') format('woff2'),
+      url('./fonts/Inter18pt-Medium.svg#Inter18pt-Medium') format('svg');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Thin';
+  src: url('./fonts/Inter18pt-Thin.woff2') format('woff2'),
+      url('./fonts/Inter18pt-Thin.svg#Inter18pt-Thin') format('svg');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Regular';
+  src: url('./fonts/Inter18pt-Regular.woff2') format('woff2'),
+      url('./fonts/Inter18pt-Regular.svg#Inter18pt-Regular') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+$body-regular:'Inter Regular';
+$body-medium:'Inter Medium';
+$body-ligth:'Inter ExtraLight';
+$body-thin:'Inter Thin';
+$page-title:'Inter Black';
+$heading-section:'Inter Bold';

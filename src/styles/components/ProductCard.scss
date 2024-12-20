@@ -1,0 +1,33 @@
+@use '../variables/colors' as colors;
+.ProductCard {
+  text-align:left;
+  &__image {
+    border-radius: 10px;
+    margin-bottom: 10px;
+    img {
+      border-radius: 10px;
+      -webkit-box-shadow: -11px 10px 29px -3px rgb(181 181 181 / 8%);
+      -moz-box-shadow: -11px 10px 29px -3px rgba(181, 181, 181, 0.53);
+      box-shadow: -11px 10px 29px -3px rgb(181 181 181 / 16%);
+    }
+  }
+  &__title {
+    font-family:'Inter Medium';
+    font-size:1.2rem;
+    max-width: 80%;
+  }
+  &__reference {
+    display: block;
+    margin-bottom:0.8rem;
+  }
+  &__stock {
+    font-family: 'Inter Bold';
+  }
+  &__warehouse {
+    margin-top: 1rem;
+    text-align: left!important;
+    &--title {
+      font-family: 'Inter Bold';
+    }
+  }
+}

@@ -1,0 +1,40 @@
+@use '../variables/colors' as colors;
+
+.MarqueeText {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  display:text;
+  align-items: center;
+  position: relative;
+
+  &__content {
+    display:inline-flex;
+    align-items: center;
+    animation: marquee 15s linear infinite;
+
+    &--text {
+      display: inline;
+      font-size: 5rem;
+      opacity: 0.2;
+      color:colors.$primary-color;
+      margin:0 45px;
+      white-space: nowrap;
+    }
+    &--icon {
+      width: 60px;
+      height: auto;
+      margin:0 10px;    
+    }
+
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform:translateX(100%);
+  }
+  100% {
+    transform:translateX(-100%);
+  }
+}

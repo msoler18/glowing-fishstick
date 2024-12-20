@@ -1,0 +1,40 @@
+@use '../variables/colors' as colors;
+
+.Footer {
+  background:colors.$secondary-color;
+  color:white;
+  padding:2rem 5rem;
+  &__logo {
+    margin:1rem auto;
+    img {
+      width: 180px;
+    }
+  }
+  a {
+    color:white;
+  }
+  &__info {
+    &--head {
+      display: flex;
+      align-items: center;
+      margin:10px 0;
+    }
+    &--text {
+      font-family: 'Inter ExtraLight';
+    }
+    &--title {
+      font-size: 1.5rem;
+      font-family: 'Inter Bold';
+    }
+    &--socials {
+      a:first-child {
+        margin-right: 20px;
+      }  
+    }
+  }
+  &__copyright {
+    margin-top: 3rem;
+    text-align: center;
+    font-family: 'Inter ExtraLight';
+  }
+}
