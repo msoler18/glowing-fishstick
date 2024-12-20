@@ -82,7 +82,7 @@ module.exports = (env, argv) => {
       new Dotenv({
         path: './.env', // Ruta al archivo .env
         safe: false, // Opcional: Si tienes un .env.example
-        systemvars: false, // No carga variables de entorno del sistema
+        systemvars: true, // No carga variables de entorno del sistema
       }),
       new BundleAnalyzerPlugin({
         analyzerMode: 'static', // Genera un archivo HTML con el análisis
