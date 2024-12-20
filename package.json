@@ -44,6 +44,10 @@
     "webpack-cli": "^4.10.0",
     "webpack-dev-server": "^4.15.2"
   },
+  "engines": {
+  "node": "22.x",
+  "npm": "10.x"
+  },
   "author": "msoler18",
   "license": "ISC"
 }
