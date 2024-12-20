@@ -103,7 +103,7 @@ module.exports = (env, argv) => {
         filename: '[name].[contenthash].css',
       }),
       new Dotenv({
-        path: isProduction ? './.env.production' : './.env.development',
+        systemvars: true, 
       }),
       ...(isProduction
         ? [
