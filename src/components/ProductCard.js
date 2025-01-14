@@ -16,8 +16,8 @@ const ProductCard = ({ product }) => {
         const BASE_URL = `${process.env.REACT_APP_S3_BASE_URL}`;
 
         return {
-          thumbnail1: `${BASE_URL}/thumbnails/_ref_${reference}_img_1_of_${imageCount}.jpg`,
-          thumbnail2: `${BASE_URL}/thumbnails/_ref_${reference}_img_2_of_${imageCount}.jpg`,
+          thumbnail1: `${BASE_URL}/thumbnails/${reference}_img_1_of_${imageCount}.jpg`,
+          thumbnail2: `${BASE_URL}/thumbnails/${reference}_img_2_of_${imageCount}.jpg`,
         };
       };
 
