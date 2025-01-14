@@ -36,8 +36,8 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
             </span>
           </div>
           <div className="header__contact-content">
-            <a href="mailto:contacto@promocionalesenstock.com.co">
-              contacto@promocionalesenstock.com.co
+            <a href="mailto:ventas@en-stock.com">
+              ventas@en-stock.com
             </a>
           </div>
         </div>
@@ -53,12 +53,12 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
             </span>
           </div>
           <div className="header__contact-content dual">
-            <a href="tel:3144895712">
-              314 489 57 12
+            <a href="tel:3027084434">
+             302 708 4434
             </a>
-              -  
-            <a href="tel:3187722655">
-              318 772 26 55
+               -   
+            <a href="tel:3005572000">
+                300 557 2000
             </a>
           </div>
         </div> 

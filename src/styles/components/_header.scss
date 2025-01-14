@@ -41,11 +41,22 @@
 
   &__contact {
     margin-left:2rem;
+    &-content {
+      a {
+        &:first-child {
+          margin-right: 10px;
+        }
+        &:last-child {
+          margin-left:10px;
+        }
+      }
+    }
   }
 
   &__contact-head {
     display: flex;
     align-items: center;
+    margin-bottom:10px;
     span {
       font-family: 'Inter ExtraLight';
     }

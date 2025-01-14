@@ -15,18 +15,16 @@ module.exports = (env, argv) => {
       path: path.resolve(__dirname, 'dist'),
       filename: isProduction ? '[name].[contenthash].js' : '[name].js',
       publicPath: '/',
-      clean: true, // Limpia la carpeta de salida antes de cada build
+      clean: true,
     },
     devtool: isProduction ? 'source-map' : 'inline-source-map',
     module: {
       rules: [
-        // JavaScript y JSX
         {
           test: /\.jsx?$/,
           exclude: /node_modules/,
           use: 'babel-loader',
         },
-        // SCSS y CSS
         {
           test: /\.s?css$/,
           use: [
@@ -35,7 +33,6 @@ module.exports = (env, argv) => {
             'sass-loader',
           ],
         },
-        // Imágenes
         {
           test: /\.(png|jpe?g|gif|svg)$/i,
           type: 'asset/resource',
@@ -43,7 +40,6 @@ module.exports = (env, argv) => {
             filename: 'assets/images/[name][ext][query]',
           },
         },
-        // Fuentes
         {
           test: /\.(woff(2)?|eot|ttf|otf)$/,
           type: 'asset/resource',
@@ -62,7 +58,7 @@ module.exports = (env, argv) => {
         new TerserPlugin({
           terserOptions: {
             compress: {
-              drop_console: true, // Elimina console.log en producción
+              drop_console: true,
             },
           },
         }),
@@ -83,11 +79,11 @@ module.exports = (env, argv) => {
         path: './.env', // Ruta al archivo .env
         safe: false, // Opcional: Si tienes un .env.example
         systemvars: true, // No carga variables de entorno del sistema
-      }),
-      new BundleAnalyzerPlugin({
-        analyzerMode: 'static', // Genera un archivo HTML con el análisis
-        openAnalyzer: true,    // Abre automáticamente el análisis en el navegador
       })
+      // new BundleAnalyzerPlugin({
+      //   analyzerMode: 'static', // Genera un archivo HTML con el análisis
+      //   openAnalyzer: false,    // Abre automáticamente el análisis en el navegador
+      // })
     ],
     devServer: {
       static: {
