@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import useAuth from '../utils/useAuth';
 
 import '../styles/components/ProductCard.scss';
@@ -9,6 +9,7 @@ const ProductCard = ({ product }) => {
   const [thumbnail1, setThumbnail1] = useState(null);
   const [thumbnail2, setThumbnail2] = useState(null);
   const { isAuthenticated } = useAuth();
+  const location = useLocation();
 
   useEffect(() => {
     if (product && product.reference && product.image_count) {
@@ -36,6 +37,12 @@ const ProductCard = ({ product }) => {
     return Object.values(variations).reduce((total, value) => total + Number(value), 0);
   };
 
+  const handleScrollToTop = () => {
+    if (location.pathname.startsWith('/productos')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="ProductCard">
       <div className="ProductCard__image">
@@ -44,13 +51,16 @@ const ProductCard = ({ product }) => {
             src={thumbnail1}
             alt={product.title || 'Imagen por defecto'}
             className="ProductCard__image"
+            onClick={handleScrollToTop}
             onMouseOver={(e) => e.currentTarget.src = hoverImage}
             onMouseOut={(e) => e.currentTarget.src = thumbnail1}
           />
         </Link>
       </div>
-      <Link to={`/productos/${product.slug}`}>
-        <h3 className="ProductCard__title">{product.title}</h3>
+      <Link 
+        to={`/productos/${product.slug}`}
+        onClick={handleScrollToTop}>
+          <h3 className="ProductCard__title">{product.title}</h3>
       </Link>
       <span className="ProductCard__reference">
         Referencia: {product.reference}
