@@ -11,8 +11,12 @@
     font-family: 'Inter Medium';
   }
   &__description {
-    font-family: 'Inter ExtraLight';
+    font-family: 'Inter Regular';
     margin-bottom: 0.5rem;
+    line-height: 1.2rem;
+    div {
+      line-height: 1.3rem; 
+    }
   }
   &__packinginfo {
     margin-bottom: 0.5rem;

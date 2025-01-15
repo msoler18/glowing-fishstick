@@ -45,9 +45,9 @@ const Footer = () => {
             </span>
           </div>
           <span className="Footer__info--contact">
-            <a href="mailto:contacto@promocionalesenstock.com.co">
-              contacto@promocionalesenstock.com.co
-            </a>  
+            <a href="mailto:ventas@en-stock.com">
+              ventas@en-stock.com
+            </a> 
           </span>
           <div className="Footer__info--head">
             <img
@@ -59,11 +59,12 @@ const Footer = () => {
             </span>
           </div>
           <span className="Footer__info--contact">
-            <a href="tel:+6013144895712">
-              +601 314 489 5712
-            </a> - 
-            <a href="tel:+6013187722655">
-              +601 318 772 2655
+            <a href="tel:3027084434">
+             302 708 4434
+            </a>
+               -   
+            <a href="tel:3005572000">
+                300 557 2000
             </a>
           </span>
         </div>
@@ -88,7 +89,7 @@ const Footer = () => {
       <div className="row">
         <div className="Footer__copyright col-12">
           <span>
-            ©Promocionalesenstock™ 2024. Derechos Reservados.
+            © Promocionalesenstock™ 2025. Derechos Reservados.
           </span>
         </div>
       </div>

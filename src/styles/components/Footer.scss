@@ -26,6 +26,16 @@
       font-size: 1.5rem;
       font-family: 'Inter Bold';
     }
+    &--contact {
+      a {
+        &:first-child {
+          margin-right: 10px;
+        }
+        &:last-child {
+          margin-left: 10px;
+        }
+      }
+    }
     &--socials {
       a:first-child {
         margin-right: 20px;

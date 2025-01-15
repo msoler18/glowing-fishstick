@@ -21,10 +21,10 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
             />
           </a>
         </div>
-        <div className="header__search-bar col-sm-2">
+        <div className="header__search-bar col-sm-3">
           <SearchBar />
         </div>
-        <div className="header__contact col-sm-3">
+        <div className="header__contact col-sm-2">
           <div className="header__contact-head">
             <img
               className="contact-icon"

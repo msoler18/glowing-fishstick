@@ -45,22 +45,6 @@ const HeaderResponsive = ({ logo, userIcon, shopIcon }) => {
           ]
         },
         {
-          title: 'Mugs y botilitos',
-          links: [
-            { name: 'Botilitos deportivos', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-deportivos' },
-            { name: 'Botilitos metálicos', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-metalicos' },
-            { name: 'Botilitos plasticos', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-plasticos' },
-            { name: 'Botilitos policarbonato', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-tritan-y-policarbonato' },
-            { name: 'Mug cerámica', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-ceramica' },
-            { name: 'Mug metálicos', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-metalicos' },
-            { name: 'Mug plásticos', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-plasticos' },
-            { name: 'Mug sublimación', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-sublimacion' },
-            { name: 'Termos', link: '/categorias/mugs-botilitos-vasos-y-termos/termos' },
-            { name: 'Vasos y copas', link: '/categorias/mugs-botilitos-vasos-y-termos/vasos-y-copas' },
-            { name: 'Aislamiento térmico', link: '/categorias/mugs-botilitos-vasos-y-termos/aislamiento-termico-vacuum' },
-          ]
-        },
-        {
           title: 'Herramientas',
           links: [
             { name: 'Candados', link: '/categorias/herramientas/candados' },
@@ -85,61 +69,6 @@ const HeaderResponsive = ({ logo, userIcon, shopIcon }) => {
       ]
     },
     {
-      name: 'Cuidemos el planeta ',
-      multiColumn:false,
-      subcategories: [
-        {
-          title: 'Econature',
-          links: [
-            { name: 'Todos', link: '/categorias/eco-nature' }
-          ]
-        },
-        {
-          title: 'Ecología - Ecopromo',
-          links: [
-            { name: 'Todos', link: '/categorias/ecologia-ecopromo' }
-          ]
-        }
-      ]
-    },
-    {
-      name: 'Cuidado personal',
-      multiColumn:false,
-      subcategories: [
-        {
-          title: 'Pharma y cuidado personal',
-          links: [
-            { name: 'Masajeadores', link: '/categorias/pharma-y-cuidado-personal/masajeadores' },
-            { name: 'Gel y líquidos antibacteriales', link: '/categorias/pharma-y-cuidado-personal/gel-y-liquidos-antibacteriales' },
-            { name: 'Pharma', link: '/categorias/pharma-y-cuidado-personal/pharma' },
-            { name: 'Belleza', link: '/categorias/pharma-y-cuidado-personal/belleza' },
-            { name: 'Protectores solares', link: '/categorias/pharma-y-cuidado-personal/protectores-solares' },
-            { name: 'Pastilleros', link: '/categorias/pharma-y-cuidado-personal/pastilleros' },
-            { name: 'Mentas', link: '/categorias/pharma-y-cuidado-personal/mentas' },
-            { name: 'Todos', link: '/categorias/pharma-y-cuidado-personal' }
-          ]
-        },
-        {
-          title: 'Sanitized',
-          links: [
-            { name: 'Todos', link: '/categorias/sanitized' }
-          ]
-        },
-        {
-          title: 'Medicos y farmaceuticos',
-          links: [
-            { name: 'Masajeadores', link: '/categorias/medicos-y-farmaceuticos' }
-          ]
-        },
-        {
-          title: 'Antimicrobianos',
-          links: [
-            { name: 'Todos', link: '/categorias/antimicrobianos' }
-          ]
-        },
-      ]
-    },
-    {
       name: 'Variedades',
       multiColumn:true,
       subcategories: [
@@ -158,20 +87,19 @@ const HeaderResponsive = ({ logo, userIcon, shopIcon }) => {
           ]
         },
         {
-          title: 'Morrales y bolsos',
+          title: 'Mugs y botilitos',
           links: [
-            { name: 'Morral (Backpack)', link: '/categorias/maletines-y-bolsos/morral-backpack' },
-            { name: 'Producción nacional', link: '/categorias/maletines-y-bolsos/produccion-nacional' },
-            { name: 'Tulas Deportivas', link: '/categorias/maletines-y-bolsos/tulas-deportivas' },
-            { name: 'Neveras (Cooler-bags)', link: '/categorias/maletines-y-bolsos/neveras-cooler-bags' },
-            { name: 'Poliéster', link: '/categorias/maletines-y-bolsos/poliester' },
-            { name: 'Organizadores de viaje', link: '/categorias/maletines-y-bolsos/organizadores-de-viaje' },
-            { name: 'Maletínes deportivos', link: '/categorias/maletines-y-bolsos/maletines-deportivos' },
-            { name: 'Canguros', link: '/categorias/maletines-y-bolsos/canguros' },
-            { name: 'Ejecutivos', link: '/categorias/maletines-y-bolsos/ejecutivos' },
-            { name: 'Algodón', link: '/categorias/maletines-y-bolsos/algodon' },
-            { name: 'Cambrel (No tejido)', link: '/categorias/maletines-y-bolsos/cambrel-no-tejido' },
-            { name: 'Todos', link: '/categorias/maletines-y-bolsos' }
+            { name: 'Botilitos deportivos', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-deportivos' },
+            { name: 'Botilitos metálicos', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-metalicos' },
+            { name: 'Botilitos plasticos', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-plasticos' },
+            { name: 'Botilitos policarbonato', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-tritan-y-policarbonato' },
+            { name: 'Mug cerámica', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-ceramica' },
+            { name: 'Mug metálicos', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-metalicos' },
+            { name: 'Mug plásticos', link: '/categorias/mugs-botilitos-vasos-y-termos/botilitos-plasticos' },
+            { name: 'Mug sublimación', link: '/categorias/mugs-botilitos-vasos-y-termos/mug-sublimacion' },
+            { name: 'Termos', link: '/categorias/mugs-botilitos-vasos-y-termos/termos' },
+            { name: 'Vasos y copas', link: '/categorias/mugs-botilitos-vasos-y-termos/vasos-y-copas' },
+            { name: 'Aislamiento térmico', link: '/categorias/mugs-botilitos-vasos-y-termos/aislamiento-termico-vacuum' },
           ]
         },
         {
@@ -199,19 +127,20 @@ const HeaderResponsive = ({ logo, userIcon, shopIcon }) => {
           ]
         },
         {
-          title: 'Variedades',
+          title: 'Oficina',
           links: [
-            { name: 'Viaje', link: '/categorias/variedades/viaje' },
-            { name: 'Portaretrato', link: '/categorias/variedades/portaretrato' },
-            { name: 'Estuches y Monederos', link: '/categorias/variedades/estuches-y-monederos' },
-            { name: 'Billeteras', link: '/categorias/variedades/billeteras' },
-            { name: 'Antiestrés', link: '/categorias/antiestres' },
-            { name: 'Gafas', link: '/categorias/variedades/gafas' },
-            { name: 'Festejo', link: '/categorias/variedades/festejo' },
-            { name: 'Ventiladores y Abanicos', link: '/categorias/variedades/ventiladores-y-abanicos' },
-            { name: 'Mouse Pad', link: '/categorias/variedades/mouse-pad' },
-            { name: 'Sillas', link: '/categorias/variedades/sillas' },
-            { name: 'Todos', link: '/categorias/variedades' }
+            { name: 'Stickies y sets', link: '/categorias/oficina/stickies-y-sets' },
+            { name: 'Resaltadores', link: '/categorias/oficina/resaltadores' },
+            { name: 'Portalápices', link: '/categorias/oficina/portalapices' },
+            { name: 'Artículos Escritorio', link: '/categorias/oficina/articulos-escritorio' },
+            { name: 'Libretas', link: '/categorias/oficina/libretas' },
+            { name: 'Portadocumentos y Portafolios', link: '/categorias/oficina/portadocumentos-y-portafolios' },
+            { name: 'Ecológicos', link: '/categorias/oficina/ecologicos' },
+            { name: 'Mouse-Pad', link: '/categorias/oficina/mouse-pad' },
+            { name: 'Tarjeteros', link: '/categorias/oficina/tarjeteros' },
+            { name: 'Producción nacional', link: '/categorias/oficina/produccion-nacional' },
+            { name: 'Memo-stick', link: '/categorias/oficina/memo-stick' },
+            { name: 'Todos', link: '/categorias/oficina' }            
           ]
         },
       ]
@@ -227,6 +156,24 @@ const HeaderResponsive = ({ logo, userIcon, shopIcon }) => {
         }
       ]
     },
+    {
+      name: 'Productos Ecológicos',
+      multiColumn:false,
+      subcategories: [
+        {
+          title: 'Econature',
+          links: [
+            { name: 'Todos', link: '/categorias/eco-nature' }
+          ]
+        },
+        {
+          title: 'Ecología - Ecopromo',
+          links: [
+            { name: 'Todos', link: '/categorias/ecologia-ecopromo' }
+          ]
+        }
+      ]
+    }
   ];
 
   return (
@@ -283,6 +230,11 @@ const HeaderResponsive = ({ logo, userIcon, shopIcon }) => {
             </li>
           ))}
         </ul>
+        <a
+          href="/categorias"
+          class="btn btn-primary high-res">
+            Categorias
+        </a>
       </div>
       {isMenuOpen && <div className="header__overlay" onClick={toggleMenu}></div>}
     </div>

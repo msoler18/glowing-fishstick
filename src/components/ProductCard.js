@@ -39,13 +39,15 @@ const ProductCard = ({ product }) => {
   return (
     <div className="ProductCard">
       <div className="ProductCard__image">
-        <img
-          src={thumbnail1}
-          alt={product.title || 'Imagen por defecto'}
-          className="ProductCard__image"
-          onMouseOver={(e) => e.currentTarget.src = hoverImage}
-          onMouseOut={(e) => e.currentTarget.src = thumbnail1}
-        />
+        <Link to={`/productos/${product.slug}`}>
+          <img
+            src={thumbnail1}
+            alt={product.title || 'Imagen por defecto'}
+            className="ProductCard__image"
+            onMouseOver={(e) => e.currentTarget.src = hoverImage}
+            onMouseOut={(e) => e.currentTarget.src = thumbnail1}
+          />
+        </Link>
       </div>
       <Link to={`/productos/${product.slug}`}>
         <h3 className="ProductCard__title">{product.title}</h3>
@@ -54,7 +56,7 @@ const ProductCard = ({ product }) => {
         Referencia: {product.reference}
       </span>
       <span className="ProductCard__stock">
-        {sumVariations(product.variations) > 0 ? `🔥Quedan ${sumVariations(product.variations)} existencias!` : ''}
+        {sumVariations(product.variations) > 0 ? `🔥 Quedan ${sumVariations(product.variations)} en-stock!` : ''}
       </span>
       {isAuthenticated && (
         <p className="ProductCard__warehouse">

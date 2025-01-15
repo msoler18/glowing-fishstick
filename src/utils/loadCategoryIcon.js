@@ -1,8 +1,25 @@
 const loadCategoryIcon = (categorySlug) => {
-  const context = require.context('../assets/icons', false, /\.(png|jpe?g|svg)$/);
-  const image = context.keys().find(filename => filename.includes(`${categorySlug.toLowerCase()}_tag`));
+  try {
+   
+    const context = require.context('../assets/icons', false, /\.(png|jpe?g|svg)$/);
 
-  return image ? context(image).default : null;
+  
+    const imageKey = context.keys().find((filename) =>
+      filename.includes(`${categorySlug.toLowerCase()}_tag`)
+    );
+
+    
+    if (!imageKey) {
+      console.error(`No image found for categorySlug: ${categorySlug}`);
+      return null;
+    }
+
+ 
+    return context(imageKey); 
+  } catch (error) {
+    console.error('Error loading category icon:', error);
+    return null;
+  }
 };
 
 export default loadCategoryIcon;
