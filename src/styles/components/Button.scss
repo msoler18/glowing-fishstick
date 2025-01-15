@@ -65,7 +65,7 @@ button {
 .btn-primary:before {
   content: '';
   position: absolute;
-  border: colors.$primary-color solid 6px;
+  border: colors.$primary-color solid 3px;
   border-radius: 20px;
   top: 0;
   right: 0;
@@ -109,7 +109,7 @@ button {
 .btn-secondary:before {
   content: '';
   position: absolute;
-  border: colors.$secondary-color solid 4px;
+  border: colors.$secondary-color solid 3px;
   border-radius: 20px;
   top: -12px;
   right: -12px;
@@ -122,4 +122,8 @@ button {
 .btn-secondary:hover:before, .btn-secondary:focus:before, .btn-secondary:active:before {
   -webkit-animation-name: hvr-ripple-in;
   animation-name: hvr-ripple-in;
+}
+
+.highlighted {
+  font-size: 1.1rem;
 }

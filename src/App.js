@@ -15,7 +15,7 @@ const App = () => {
   return (
     <CartProvider> {/* Envuelve toda la aplicación */}
       <Router>
-        <Header />a
+        <Header />
         <SideCart /> {/* Colocar el carrito aquí asegura que esté accesible desde todas las páginas */}
         <Routes>
           <Route path="/" element={<Home />} />
