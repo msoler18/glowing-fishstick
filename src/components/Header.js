@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import enStockLogo from '../assets/logos/logo.svg';
 import userIcon from '../assets/icons/user.svg';
-import shoppingBag from '../assets/icons/shopping-bag.svg';
+import cart from '../assets/icons/cart.svg';
 import wpIcon from '../assets/icons/wp.svg';
 import emailIcon from '../assets/icons/email.svg';
 import HeaderDesktop from "./HeaderDesktop";
@@ -35,14 +35,14 @@ const Header = () => {
       <HeaderResponsive 
         logo={enStockLogo}
         userIcon={userIcon}
-        shopIcon={shoppingBag}
+        shopIcon={cart}
         wpIcon={wpIcon}
         emailIcon={emailIcon}
       />
       <HeaderDesktop
         logo={enStockLogo}
         userIcon={userIcon}
-        shopIcon={shoppingBag}
+        shopIcon={cart}
         wpIcon={wpIcon}
         emailIcon={emailIcon}
       />

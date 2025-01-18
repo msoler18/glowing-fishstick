@@ -53,8 +53,8 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
             </span>
           </div>
           <div className="header__contact-content dual">
-            <a href="tel:3027084434">
-             302 708 4434
+            <a href="tel:3028593318">
+              302 859 3318
             </a>
                -   
             <a href="tel:3005572000">

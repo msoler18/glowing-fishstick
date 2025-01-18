@@ -69,8 +69,8 @@ module.exports = (env, argv) => {
     },
     plugins: [
       new HtmlWebpackPlugin({
-        template: './public/index.html'
-        //favicon: './public/favicon.ico', // Si tienes un favicon
+        template: './public/index.html',
+        favicon: './public/favicon.ico'
       }),
       new MiniCssExtractPlugin({
         filename: isProduction ? '[name].[contenthash].css' : '[name].css',

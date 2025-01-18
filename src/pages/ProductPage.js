@@ -93,10 +93,6 @@ const ProductPage = () => {
       answer: 'El tiempo de entrega varía según la ubicación, pero generalmente es entre 5 a 10 días hábiles.',
     },
     {
-      question: '¿Este producto viene con garantía?',
-      answer: 'Sí, este producto tiene una garantía de 1 año contra defectos de fabricación.',
-    },
-    {
       question: '¿Puedo personalizar el producto?',
       answer: 'Sí, ofrecemos opciones de personalización. Por favor, contáctanos para más detalles.',
     },
