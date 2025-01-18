@@ -16,7 +16,7 @@ const HeroSlider = () => {
     dots: false,
     infinite: true,
     speed: 500,
-    autoplay: false,
+    autoplay: true,
     autoplaySpeed: sliderDuration,
     arrows: true,
     prevArrow: <PrevArrow />,

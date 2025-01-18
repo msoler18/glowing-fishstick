@@ -1,9 +1,11 @@
+@use '../mixins/media-queries' as media;
+
 .SideCart {
   position: fixed;
   top: 0;
   right: 0; 
   height: 100%;
-  width: 520px;
+  width: 100%;
   background-color: #fff;
   box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2);
   transform: translateX(100%); /* Oculto fuera de la pantalla inicialmente */
@@ -13,6 +15,10 @@
   padding: 20px 20px 0 20px;
   display: flex;
   flex-direction: column;
+
+  @include media.respond-to(desktop) {
+    width: 520px;
+  } 
 
   &.open {
     transform: translateX(0); /* Mueve el carrito hacia dentro de la pantalla */

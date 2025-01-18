@@ -5,6 +5,7 @@ import QuotationForm from './QuotationForm';
 import '../styles/components/SideCart.scss';
 import closeIcon from '../assets/icons/close.svg';
 import basketIcon from '../assets/icons/basket.svg';
+import emptytIcon from '../assets/icons/empty.svg';
 
 const SideCart = () => {
   const { cartItems, isCartOpen, toggleCart, removeFromCart, updateQuantity } = useCart();
@@ -61,7 +62,10 @@ const SideCart = () => {
           <>
             {cartItems.length === 0 ? (
               <div className="SideCart__empty">
-                <img src="/path/to/empty-cart-image.png" alt="Cesta vacía" />
+                <img 
+                    src={emptytIcon} 
+                    alt="Carrito de cotización vacío" 
+                    className="SideCart__remove-icon" />
                 <h3>Cesta vacía</h3>
                 <Button
                   text="Ver productos"

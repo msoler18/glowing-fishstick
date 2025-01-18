@@ -39,3 +39,12 @@ a {
     height: 40px!important;
   } 
 }
+
+
+.primary-color {
+  color:colors.$primary-color;
+}
+
+.bolded {
+  font-family: fonts.$body-medium!important;
+}

@@ -31,7 +31,7 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
               src={emailIcon}
               alt="Icono email"
             />
-            <span>
+            <span class="primary-color bolded">
               Correo cotizaciones
             </span>
           </div>
