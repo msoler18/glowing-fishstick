@@ -48,7 +48,7 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
               src={wpIcon}
               alt="Icono whatsapp"
             />
-            <span>
+            <span class="primary-color bolded">
               Teléfonos contacto
             </span>
           </div>
