@@ -28,6 +28,7 @@ const ProductPage = () => {
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
 
+  // Genera las URLs de las imágenes basadas en la convención establecida.
   const generateImageUrls = (reference, totalImages = 10) => {
     return {
       thumbnails: Array.from({ length: totalImages }, (_, i) =>
@@ -52,8 +53,8 @@ const ProductPage = () => {
         const fetchedProduct = response.data;
         setProduct(fetchedProduct);
 
-        // Generar URLs de imágenes
-        const imageCount = fetchedProduct.image_count || 10; // Usar 10 como predeterminado si no hay image_count
+        // Generar URLs de imágenes según el image_count o usar 10 por defecto
+        const imageCount = fetchedProduct.image_count || 10;
         const images = generateImageUrls(fetchedProduct.reference, imageCount);
         setProductImages(images);
       } catch (error) {
@@ -70,6 +71,9 @@ const ProductPage = () => {
   if (loading) return <div>Loading...</div>;
   if (!product) return <div>Product not found</div>;
   if (imagesLoading) return <div>Loading images...</div>;
+
+  // Verificamos si la bodega es "CDO promocionales"
+  const isCDOPromocionales = product.warehouse === 'CDO promocionales';
 
   const handleVariationSelect = (variation) => {
     setSelectedVariation(variation);
@@ -104,7 +108,7 @@ const ProductPage = () => {
 
   const productDescription = { __html: product.description };
 
-  // Solo usar thumbnails. Si no hay thumbnails, usar un placeholder.
+  // Usar la primera imagen de thumbnails o un placeholder para el encabezado de variaciones.
   const variationHeaderImage = productImages.thumbnails.length > 0
     ? productImages.thumbnails[0]
     : '/path/to/placeholder.jpg';
@@ -135,18 +139,33 @@ const ProductPage = () => {
               <div dangerouslySetInnerHTML={productDescription} />
             </div>
             <div className="ProductPage__packinginfo">
+              {/* Se muestra la información de empaque usando el componente; se espera que éste interprete la estructura
+                  de cleanPackage según corresponda (nuevo formato para CDO y antiguo para otros) */}
               <ProductPackagingInfo
                 unitsPerPackage={product.cleanUnitsPerPackage}
                 packageDetails={product.cleanPackage}
               />
             </div>
-            <div className="ProductPage__variation-selector">
-              <h3>Selecciona una opción</h3>
-              <VariationSelector
-                variations={product.variations}
-                onSelectVariation={handleVariationSelect}
-              />
-            </div>
+            {/* Si la bodega es CDO promocionales, mostramos un listado simple de variaciones (colores).
+                De lo contrario, se usa el VariationSelector tradicional */}
+            {isCDOPromocionales ? (
+              <div className="ProductPage__variations-list">
+                <h3>Colores disponibles:</h3>
+                <ul>
+                  {Object.keys(product.variations).map((color) => (
+                    <li key={color}>{color}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="ProductPage__variation-selector">
+                <h3>Selecciona una opción</h3>
+                <VariationSelector
+                  variations={product.variations}
+                  onSelectVariation={handleVariationSelect}
+                />
+              </div>
+            )}
             <div className="ProductPage__quantity-selector">
               <QuantitySelector
                 min={100}
@@ -164,19 +183,22 @@ const ProductPage = () => {
           </div>
         </div>
       </div>
-      <div className="row">
-        <div className="ProductPage__VariationsHeader col-12">
-          <img
-            src={variationHeaderImage}
-            alt={product.title}
-            className="ProductPage__Variations-image"
-          />
-          <h2 className="ProductPage__Variations-title">{product.title}</h2>
+      {/* Mostrar este bloque de encabezado de variaciones y tabla solo si la bodega NO es CDO promocionales */}
+      {!isCDOPromocionales && (
+        <div className="row">
+          <div className="ProductPage__VariationsHeader col-12">
+            <img
+              src={variationHeaderImage}
+              alt={product.title}
+              className="ProductPage__Variations-image"
+            />
+            <h2 className="ProductPage__Variations-title">{product.title}</h2>
+          </div>
+          <div className="ProductPage__VariationsTable col-12">
+            <ProductVariationsTable variations={product.variations} />
+          </div>
         </div>
-        <div className="ProductPage__VariationsTable col-12">
-          <ProductVariationsTable variations={product.variations} />
-        </div>
-      </div>
+      )}
       <div className="row">
         <div className="ProductPage__FAQ col-12">
           <Faq faqs={faqs} />
