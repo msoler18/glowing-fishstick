@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../styles/components/Megamenu.scss';
 
 import downArrow from '../assets/icons/downArrow.svg';
+import nature from '../assets/icons/nature.svg';
 
 const Megamenu = () => {
   const [activeCategory, setActiveCategory] = useState(null);
@@ -147,24 +148,6 @@ const Megamenu = () => {
           ]
         }
       ]
-    },
-    {
-      name: 'Productos Ecológicos',
-      multiColumn:false,
-      subcategories: [
-        {
-          title: 'Econature',
-          links: [
-            { name: 'Todos', link: '/categorias/eco-nature' }
-          ]
-        },
-        {
-          title: 'Ecología - Ecopromo',
-          links: [
-            { name: 'Todos', link: '/categorias/ecologia-ecopromo' }
-          ]
-        }
-      ]
     }
   ];
 
@@ -204,9 +187,19 @@ const Megamenu = () => {
         ))}
       </ul>
       <a
+       href="/categorias/ecologia-ecopromo"
+       class="btn btn-tertiary highlighted mr-5 btn-icon">
+        <img
+          src={nature}
+          alt="Arrow"
+          className="menu-icon"
+        />
+          Ecología - EcoPromo
+      </a>
+      <a
        href="/categorias"
-       class="btn btn-primary highlighted">
-        Categorias
+       class="btn btn-primary highlighted green">
+        Categorias y productos
       </a>
     </div>
   );

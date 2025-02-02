@@ -39,10 +39,10 @@ const HeroSlider = () => {
             />
           </picture>
           <div className="slide-content">
-            <h1>Artículos de escritura</h1>
-            <p>Da vida a tus ideas con estilo y precisión.</p>
-            <a href="/categorias/articulos-de-escritura" className="btn btn-primary">
-              Escribe con estilo
+            <h1>Gadgets tecnológicos</h1>
+            <p>Innovación y estilo en cada detalle.</p>
+            <a href="/categorias/tecnologia" className="btn btn-primary">
+              Explora la tecnología
             </a>
           </div>
         </div>
@@ -57,10 +57,10 @@ const HeroSlider = () => {
             />
           </picture>
           <div className="slide-content">
-            <h2 className="h1">Paraguas personalizados</h2>
-            <p>Protege tu día con un toque único y especial.</p>
-            <a href="/categorias/paraguas-e-impermeables" className="btn btn-primary">
-              Descubre más
+            <h2 className="h1">Artículos de escritura</h2>
+            <p>Da vida a tus ideas con estilo y precisión.</p>
+            <a href="/categorias/articulos-de-escritura" className="btn btn-primary">
+              Escribe con estilo
             </a>
           </div>
         </div>
@@ -75,10 +75,10 @@ const HeroSlider = () => {
             />
           </picture>
           <div className="slide-content">
-            <h2 className="h1">Llaveros únicos</h2>
-            <p>Lleva tu marca a todas partes con estilo y practicidad.</p>
-            <a href="/categorias/llaveros" className="btn btn-primary">
-              Personaliza ahora
+            <h2 className="h1">Artículos promocionales</h2>
+            <p>Encuentra el regalo perfecto para cada ocasión.</p>
+            <a href="/categorias" className="btn btn-primary">
+              Descubre más
             </a>
           </div>
         </div>

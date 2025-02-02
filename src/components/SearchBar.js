@@ -13,6 +13,7 @@ const SearchBar = () => {
   const [showResults, setShowResults] = useState(false);
   const searchBarRef = useRef(null);
 
+  // Efecto para buscar resultados cuando la consulta cambia
   useEffect(() => {
     if (query.length < 2) {
       setResults([]);
@@ -38,27 +39,46 @@ const SearchBar = () => {
     };
 
     const delayDebounceFn = setTimeout(fetchResults, 300);
-
     return () => clearTimeout(delayDebounceFn);
   }, [query, API_URL]);
 
-  // Este efecto se ejecuta cuando cambien los resultados.
+  // Función para generar las URLs de las imágenes
+  const generateImageUrls = (reference, imageCount, warehouse) => {
+    const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
+    // Comparar en minúsculas y sin espacios para evitar problemas de coincidencia
+    const isPromoOpcion =
+      warehouse &&
+      warehouse.toLowerCase().replace(/\s+/g, '') === 'promoopcion';
+    const fixedReference = isPromoOpcion
+      ? reference.replace(/\s+/g, '_')
+      : reference;
+    return {
+      thumbnail1: `${BASE_URL}/thumbnails_mini/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
+      // Puedes generar otras imágenes si lo requieres
+    };
+  };
+
+  // Efecto para actualizar las imágenes cuando cambian los resultados
   useEffect(() => {
     if (results.length > 0) {
       const newImages = {};
-
       results.forEach((product) => {
         if (product.reference) {
-          const BASE_URL = `${process.env.REACT_APP_S3_BASE_URL}`;
-          const totalImages = product.image_count || 10; // Usamos image_count o 10 por defecto
-          newImages[product.reference] = `${BASE_URL}/thumbnails_mini/_ref_${product.reference}_img_1_of_${totalImages}.jpg`;
+          const totalImages = product.image_count || 10; // Valor por defecto: 10
+          // Generar URL usando la función, pasando también el warehouse del producto
+          const { thumbnail1 } = generateImageUrls(
+            product.reference,
+            totalImages,
+            product.warehouse
+          );
+          newImages[product.reference] = thumbnail1;
         }
       });
-
       setImages(newImages);
     }
   }, [results]);
 
+  // Efecto para cerrar los resultados si se hace clic fuera del search bar
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchBarRef.current && !searchBarRef.current.contains(event.target)) {

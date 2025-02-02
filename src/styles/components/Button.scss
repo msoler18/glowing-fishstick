@@ -34,6 +34,14 @@ button {
   }
 }
 
+.btn-tertiary {
+  background-color: colors.$eco-color;
+  color: #ffffff;
+  &:hover {
+    color:#ffffff;
+  }
+}
+
 
 /* Ripple Out */
 @-webkit-keyframes hvr-ripple-out {
@@ -124,10 +132,50 @@ button {
   animation-name: hvr-ripple-in;
 }
 
+
+.btn-tertiary {
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: perspective(1px) translateZ(0);
+  transform: perspective(1px) translateZ(0);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+  position: relative;
+}
+
+.btn-tertiary:before {
+  content: '';
+  position: absolute;
+  border: colors.$eco-color solid 3px;
+  border-radius: 20px;
+  top: -12px;
+  right: -12px;
+  bottom: -12px;
+  left: -12px;
+  opacity: 0;
+  -webkit-animation-duration: 1s;
+  animation-duration: 1s;
+}
+.btn-tertiary:hover:before, .btn-tertiary:focus:before, .btn-tertiary:active:before {
+  -webkit-animation-name: hvr-ripple-in;
+  animation-name: hvr-ripple-in;
+}
+
 .highlighted {
   font-size: 1.1rem;
 }
 
+.btn-icon {
+  display: flex;
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .high-res {
   margin-top:10%;
+}
+
+.mr-5 {
+  margin-right: 1%;
 }

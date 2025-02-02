@@ -11,25 +11,28 @@ const ProductCard = ({ product }) => {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
 
+  // Función para generar las URLs de las imágenes
+  const generateImageUrls = (reference, imageCount, warehouse) => {
+    const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
+    // Si el warehouse es "PromoOpcion", se reemplazan los espacios por underscores
+    const fixedReference = warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
+    return {
+      thumbnail1: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
+      thumbnail2: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_2_of_${imageCount}.jpg`,
+    };
+  };
+
   useEffect(() => {
     if (product && product.reference && product.image_count) {
-      const generateImageUrls = (reference, imageCount) => {
-        const BASE_URL = `${process.env.REACT_APP_S3_BASE_URL}`;
-
-        return {
-          thumbnail1: `${BASE_URL}/thumbnails/_ref_${reference}_img_1_of_${imageCount}.jpg`,
-          thumbnail2: `${BASE_URL}/thumbnails/_ref_${reference}_img_2_of_${imageCount}.jpg`,
-        };
-      };
-
-      const { thumbnail1, thumbnail2 } = generateImageUrls(product.reference, product.image_count);
+      // Generar las URLs pasando la bodega
+      const { thumbnail1, thumbnail2 } = generateImageUrls(product.reference, product.image_count, product.warehouse);
       setThumbnail1(thumbnail1);
       setThumbnail2(thumbnail2);
     } else {
       setThumbnail1(defaultImage);
       setThumbnail2(defaultImage);
     }
-  }, [product.reference, product.image_count]);
+  }, [product.reference, product.image_count, product.warehouse]);
 
   const hoverImage = thumbnail2 || thumbnail1;
 

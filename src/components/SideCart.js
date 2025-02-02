@@ -22,7 +22,6 @@ const SideCart = () => {
     } else {
       document.body.style.overflow = 'auto';
     }
-
     return () => {
       document.body.style.overflow = 'auto';
     };
@@ -32,12 +31,16 @@ const SideCart = () => {
   useEffect(() => {
     if (cartItems.length > 0) {
       const newImages = {};
-
+      const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
+      
       cartItems.forEach((item) => {
         if (item.reference) {
-          const BASE_URL = `${process.env.REACT_APP_S3_BASE_URL}`;
-          const totalImages = item.image_count || 10; // Usamos image_count o 10 como valor predeterminado
-          newImages[item.reference] = `${BASE_URL}/thumbnails_mini/_ref_${item.reference}_img_1_of_${totalImages}.jpg`;
+          const totalImages = item.image_count || 10; // Valor predeterminado: 10
+          // Si el producto pertenece a "PromoOpcion", se reemplazan los espacios en la referencia por underscores.
+          const fixedReference = item.warehouse === 'PromoOpcion'
+            ? item.reference.replace(/\s+/g, '_')
+            : item.reference;
+          newImages[item.reference] = `${BASE_URL}/thumbnails_mini/_ref_${fixedReference}_img_1_of_${totalImages}.jpg`;
         }
       });
 
@@ -63,9 +66,10 @@ const SideCart = () => {
             {cartItems.length === 0 ? (
               <div className="SideCart__empty">
                 <img 
-                    src={emptytIcon} 
-                    alt="Carrito de cotización vacío" 
-                    className="SideCart__remove-icon" />
+                  src={emptytIcon} 
+                  alt="Carrito de cotización vacío" 
+                  className="SideCart__remove-icon" 
+                />
                 <h3>Cesta vacía</h3>
                 <Button
                   text="Ver productos"
@@ -87,7 +91,7 @@ const SideCart = () => {
                         />
                       ) : (
                         <div className="SideCart__item-image SideCart__item-image--placeholder">
-                          {/* Podrías colocar aquí un ícono o texto indicando que no hay imagen */}
+                          {/* Aquí puedes mostrar un ícono o texto indicando que no hay imagen */}
                         </div>
                       )}
                       <div className="SideCart__item-details">
