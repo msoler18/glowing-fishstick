@@ -140,17 +140,22 @@ const ProductPage = () => {
               <div dangerouslySetInnerHTML={productDescription} />
             </div>
             <div className="ProductPage__packinginfo">
-              <ProductPackagingInfo
-                unitsPerPackage={product.cleanUnitsPerPackage}
-                packageDetails={product.cleanPackage}
-              />
+            <ProductPackagingInfo
+              unitsPerPackage={product.cleanUnitsPerPackage}
+              packageDetails={product.cleanPackage}
+              warehouse={product.warehouse}
+            />
             </div>
             <div className="ProductPage__variations-list">
               <h3>Opciones disponibles:</h3>
               <ul>
-                {Object.keys(product.variations).map((color) => (
-                  <li key={color}>{color}</li>
-                ))}
+                {product.warehouse === 'Marpico' && Array.isArray(product.variations)
+                  ? product.variations.map((item, index) => (
+                      <li key={item.Codigo || index}>{item.Variedad}</li>
+                    ))
+                  : Object.keys(product.variations).map((color) => (
+                      <li key={color}>{color}</li>
+                    ))}
               </ul>
             </div>
             <div className="ProductPage__quantity-selector">

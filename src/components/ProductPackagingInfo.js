@@ -1,14 +1,18 @@
 import React from 'react';
 import '../styles/components/ProductPackagingInfo.scss';
 
-const ProductPackagingInfo = ({ unitsPerPackage, packageDetails }) => {
-  // Se verifica si packageDetails tiene la estructura nueva (CDO promocionales)
+const ProductPackagingInfo = ({ unitsPerPackage, packageDetails, warehouse }) => {
+  // Verifica si packageDetails tiene la estructura de CDO promocionales
   const isCDOPackaging =
     packageDetails &&
     packageDetails.volume &&
     packageDetails.weight &&
     packageDetails.measures &&
     packageDetails.quantity;
+
+  // Verifica si se trata de packaging Marpico.
+  // Suponemos que la estructura cleanPackage de Marpico incluye la llave "Marca".
+  const isMarpicoPackaging = warehouse === 'Marpico' && packageDetails && packageDetails.Marca;
 
   return (
     <div className="ProductPackagingInfo">
@@ -34,9 +38,18 @@ const ProductPackagingInfo = ({ unitsPerPackage, packageDetails }) => {
                 <strong>{packageDetails.quantity.label}</strong> {packageDetails.quantity.value}
               </div>
             </div>
+          ) : isMarpicoPackaging ? (
+            <div className="ProductPackagingInfo__marpico">
+              {Object.entries(packageDetails).map(([key, value]) => (
+                <div key={key} className="ProductPackagingInfo__detail">
+                  <strong>{key}:</strong> {value}
+                </div>
+              ))}
+            </div>
           ) : (
             <>
-              {packageDetails.dimensions} / {packageDetails.weight}
+              {packageDetails && packageDetails.dimensions ? packageDetails.dimensions : ''} /{' '}
+              {packageDetails && packageDetails.weight ? packageDetails.weight : ''}
             </>
           )}
         </span>
