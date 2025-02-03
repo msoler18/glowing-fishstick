@@ -145,26 +145,16 @@ const ProductPage = () => {
                 packageDetails={product.cleanPackage}
               />
             </div>
-            {isCDOPromocionales ? (
-              <div className="ProductPage__variations-list">
-                <h3>Colores disponibles:</h3>
-                <ul>
-                  {Object.keys(product.variations).map((color) => (
-                    <li key={color}>{color}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <div className="ProductPage__variation-selector">
-                <h3>Selecciona una opción</h3>
-                <VariationSelector
-                  variations={product.variations}
-                  onSelectVariation={handleVariationSelect}
-                />
-              </div>
-            )}
+            <div className="ProductPage__variations-list">
+              <h3>Opciones disponibles:</h3>
+              <ul>
+                {Object.keys(product.variations).map((color) => (
+                  <li key={color}>{color}</li>
+                ))}
+              </ul>
+            </div>
             <div className="ProductPage__quantity-selector">
-              <QuantitySelector min={100} max={500} onQuantityChange={handleQuantityChange} />
+              <QuantitySelector min={50} max={10000} onQuantityChange={handleQuantityChange} />
             </div>
             <div className="ProductPage__cta">
               <Button text="Solicitar una cotización" className="btn-primary" onClick={handleAddToCart} />
@@ -172,17 +162,15 @@ const ProductPage = () => {
           </div>
         </div>
       </div>
-      {!isCDOPromocionales && (
-        <div className="row">
-          <div className="ProductPage__VariationsHeader col-12">
-            <img src={variationHeaderImage} alt={product.title} className="ProductPage__Variations-image" />
-            <h2 className="ProductPage__Variations-title">{product.title}</h2>
-          </div>
-          <div className="ProductPage__VariationsTable col-12">
-            <ProductVariationsTable variations={product.variations} />
-          </div>
+      <div className="row">
+        <div className="ProductPage__VariationsHeader col-12">
+          <img src={variationHeaderImage} alt={product.title} className="ProductPage__Variations-image" />
+          <h2 className="ProductPage__Variations-title">{product.title}</h2>
         </div>
-      )}
+        <div className="ProductPage__VariationsTable col-12">
+          <ProductVariationsTable variations={product.variations} warehouse={product.warehouse} />
+        </div>
+      </div>
       <div className="row">
         <div className="ProductPage__FAQ col-12">
           <Faq faqs={faqs} />
