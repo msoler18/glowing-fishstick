@@ -147,15 +147,20 @@ const ProductPage = () => {
             />
             </div>
             <div className="ProductPage__variations-list">
-              <h3>Opciones disponibles:</h3>
+              <h2 className="h6">
+                Opciones disponibles:
+              </h2>
               <ul>
                 {product.warehouse === 'Marpico' && Array.isArray(product.variations)
                   ? product.variations.map((item, index) => (
-                      <li key={item.Codigo || index}>{item.Variedad}</li>
+                      <li key={item.Codigo || index}>
+                        {item.Variedad.replace(/-/g, '').trim()}
+                      </li>
                     ))
                   : Object.keys(product.variations).map((color) => (
                       <li key={color}>{color}</li>
-                    ))}
+                    ))
+                }
               </ul>
             </div>
             <div className="ProductPage__quantity-selector">

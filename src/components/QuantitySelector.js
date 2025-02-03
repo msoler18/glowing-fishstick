@@ -68,7 +68,7 @@ const QuantitySelector = React.memo(({ min = 100, max = 500, onQuantityChange })
 
   return (
     <div className="QuantitySelector">
-      <h3>Selecciona una cantidad</h3>
+      <h3 class="h6">Selecciona una cantidad</h3>
       <div className="QuantitySelector__controls">
         <button 
           className="QuantitySelector__button" 

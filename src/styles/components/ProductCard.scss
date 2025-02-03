@@ -1,7 +1,22 @@
 @use '../variables/colors' as colors;
 .ProductCard {
   text-align:left;
+  &__image-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+  &__logo {
+    position: absolute;
+    top: 8px;   
+    left: 8px;  
+    width: 40px;   
+    height: auto;
+    z-index: 10;
+  }
   &__image {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 10px;
     margin-bottom: 10px;
     img {
@@ -31,3 +46,7 @@
     }
   }
 }
+
+  
+
+

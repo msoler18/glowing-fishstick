@@ -7,7 +7,9 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
     return (
       <div className="ProductVariationsTable">
         <h3 className="ProductVariationsTable__title">Existencias de este producto</h3>
-        <p>Existencias no disponibles para este producto</p>
+        <p class="empty_inventory">
+          Existencias no disponibles para este producto
+        </p>
       </div>
     );
   }
@@ -20,7 +22,6 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
         <table className="ProductVariationsTable__table">
           <thead>
             <tr>
-              <th>Color</th>
               <th>Variedad</th>
               <th>Codigo</th>
               <th>Celta</th>
@@ -34,7 +35,6 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
             {Array.isArray(variations) &&
               variations.map((variation, index) => (
                 <tr key={variation.Codigo || index}>
-                  <td>{variation.Color}</td>
                   <td>{variation.Variedad}</td>
                   <td>{variation.Codigo}</td>
                   <td>{variation.Celta}</td>

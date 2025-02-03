@@ -7,6 +7,11 @@
   border: 1px solid #e0e0e0; 
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
 
+  .empty_inventory {
+    padding: 2% 10%;
+    text-align: center;
+  }
+
   &__title {
     background-color: colors.$primary-background;
     color: colors.$primary-color;
