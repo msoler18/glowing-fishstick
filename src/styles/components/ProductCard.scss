@@ -39,10 +39,11 @@
     font-family: 'Inter Bold';
   }
   &__warehouse {
-    margin-top: 1rem;
+    margin: 1rem 0;
     text-align: left!important;
     &--title {
       font-family: 'Inter Bold';
+      margin-right: 0.3rem;
     }
   }
 }

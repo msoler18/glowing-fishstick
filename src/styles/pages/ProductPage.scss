@@ -48,8 +48,17 @@
   }
   &__packinginfo {
     margin-bottom: 0.5rem;
+    .ProductPackagingInfo {
+      div {
+        margin:0.5rem 0;
+      }
+    }
+    .ProductPackagingInfo__row {
+      margin-bottom:1rem;
+    }
     .ProductPackagingInfo__label {
       font-family: 'Inter Medium';
+      margin-bottom:1rem;
     }
     .ProductPackagingInfo__value {
       font-family: 'Inter ExtraLight';
@@ -109,4 +118,15 @@
   &__FAQ {
     padding:0;
   }
+}
+
+.info__title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: colors.$primary-color;
+}
+
+.title__spacing {
+  display: block;
+  margin-bottom: 0.8rem;
 }

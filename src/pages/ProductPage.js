@@ -149,7 +149,10 @@ const ProductPage = () => {
             { ((product.warehouse === 'Boton Promo' || product.warehouse === 'Marpico') && Array.isArray(product.variations) && product.variations.length > 0) ||
             (!Array.isArray(product.variations) && Object.keys(product.variations).length > 0) ? (
               <div className="ProductPage__variations-list">
-                <h2 className="h6">Opciones disponibles:</h2>
+                <span 
+                  className="info__title title__spacing">
+                    Opciones disponibles:
+                </span>
                 <ul>
                 {product.warehouse === 'Boton Promo' && Array.isArray(product.variations) ? (
                     product.variations.map((item, index) => (

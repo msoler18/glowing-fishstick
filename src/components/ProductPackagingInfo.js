@@ -20,15 +20,21 @@ const ProductPackagingInfo = ({ unitsPerPackage, packageDetails, warehouse }) =>
     <div className="ProductPackagingInfo">
       {unitsPerPackage && (
         <div className="ProductPackagingInfo__row">
-          <span className="ProductPackagingInfo__label">Unidades por Caja:</span>
-          <span className="ProductPackagingInfo__value">{unitsPerPackage} Unidades</span>
+          <span className="ProductPackagingInfo__label">
+            Unidades por Caja:
+          </span>
+          <span className="ProductPackagingInfo__value">
+            {unitsPerPackage} Unidades
+          </span>
         </div>
       )}
       <div className="ProductPackagingInfo__row">
-        <span className="ProductPackagingInfo__label">Sobre el producto:</span>
+        <span className="info__title">
+          Sobre el producto:
+        </span>
         <span className="ProductPackagingInfo__value">
           {isCDOPackaging ? (
-            <div className="ProductPackagingInfo__cdo">
+            <div className="ProductPackagingInfo">
               <div>
                 <strong>{packageDetails.measures.label}</strong> {packageDetails.measures.value}
               </div>
@@ -43,7 +49,7 @@ const ProductPackagingInfo = ({ unitsPerPackage, packageDetails, warehouse }) =>
               </div>
             </div>
           ) : isMarpicoPackaging ? (
-            <div className="ProductPackagingInfo__marpico">
+            <div className="ProductPackagingInfo">
               {Object.entries(packageDetails).map(([key, value]) => (
                 <div key={key} className="ProductPackagingInfo__detail">
                   <strong>{key}:</strong> {value}
@@ -51,7 +57,7 @@ const ProductPackagingInfo = ({ unitsPerPackage, packageDetails, warehouse }) =>
               ))}
             </div>
           ) : isBotonPromo ? (
-            <div className="ProductPackagingInfo__botonpromo">
+            <div className="ProductPackagingInfo">
               {Object.entries(packageDetails).map(([key, value]) => (
                 <div key={key} className="ProductPackagingInfo__detail">
                   <strong>{key}:</strong> {value}
