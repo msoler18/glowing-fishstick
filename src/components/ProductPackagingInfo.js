@@ -10,18 +10,22 @@ const ProductPackagingInfo = ({ unitsPerPackage, packageDetails, warehouse }) =>
     packageDetails.measures &&
     packageDetails.quantity;
 
-  // Verifica si se trata de packaging Marpico.
-  // Suponemos que la estructura cleanPackage de Marpico incluye la llave "Marca".
+  // Verifica si es Marpico (suponemos que la estructura cleanPackage de Marpico incluye la llave "Marca")
   const isMarpicoPackaging = warehouse === 'Marpico' && packageDetails && packageDetails.Marca;
+
+  // Nuevo caso: si es Boton Promo, se muestra la información organizada
+  const isBotonPromo = warehouse === 'Boton Promo' && packageDetails && Object.keys(packageDetails).length > 0;
 
   return (
     <div className="ProductPackagingInfo">
+      {unitsPerPackage && (
+        <div className="ProductPackagingInfo__row">
+          <span className="ProductPackagingInfo__label">Unidades por Caja:</span>
+          <span className="ProductPackagingInfo__value">{unitsPerPackage} Unidades</span>
+        </div>
+      )}
       <div className="ProductPackagingInfo__row">
-        <span className="ProductPackagingInfo__label">Unidades por Caja:</span>
-        <span className="ProductPackagingInfo__value">{unitsPerPackage} Unidades</span>
-      </div>
-      <div className="ProductPackagingInfo__row">
-        <span className="ProductPackagingInfo__label">Empaque:</span>
+        <span className="ProductPackagingInfo__label">Sobre el producto:</span>
         <span className="ProductPackagingInfo__value">
           {isCDOPackaging ? (
             <div className="ProductPackagingInfo__cdo">
@@ -40,6 +44,14 @@ const ProductPackagingInfo = ({ unitsPerPackage, packageDetails, warehouse }) =>
             </div>
           ) : isMarpicoPackaging ? (
             <div className="ProductPackagingInfo__marpico">
+              {Object.entries(packageDetails).map(([key, value]) => (
+                <div key={key} className="ProductPackagingInfo__detail">
+                  <strong>{key}:</strong> {value}
+                </div>
+              ))}
+            </div>
+          ) : isBotonPromo ? (
+            <div className="ProductPackagingInfo__botonpromo">
               {Object.entries(packageDetails).map(([key, value]) => (
                 <div key={key} className="ProductPackagingInfo__detail">
                   <strong>{key}:</strong> {value}

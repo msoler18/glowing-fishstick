@@ -54,6 +54,10 @@
     .ProductPackagingInfo__value {
       font-family: 'Inter ExtraLight';
       margin-left: 10px;
+      strong {
+        text-transform: capitalize;
+        font-family: "Inter Medium";
+      }
     }
   }
   &__variations-list {

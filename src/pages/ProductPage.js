@@ -146,23 +146,29 @@ const ProductPage = () => {
               warehouse={product.warehouse}
             />
             </div>
-            <div className="ProductPage__variations-list">
-              <h2 className="h6">
-                Opciones disponibles:
-              </h2>
-              <ul>
-                {product.warehouse === 'Marpico' && Array.isArray(product.variations)
-                  ? product.variations.map((item, index) => (
+            { ((product.warehouse === 'Boton Promo' || product.warehouse === 'Marpico') && Array.isArray(product.variations) && product.variations.length > 0) ||
+            (!Array.isArray(product.variations) && Object.keys(product.variations).length > 0) ? (
+              <div className="ProductPage__variations-list">
+                <h2 className="h6">Opciones disponibles:</h2>
+                <ul>
+                {product.warehouse === 'Boton Promo' && Array.isArray(product.variations) ? (
+                    product.variations.map((item, index) => (
+                      <li key={index}>{item.Variedad}</li>
+                    ))
+                    ) : product.warehouse === 'Marpico' && Array.isArray(product.variations) ? (
+                      product.variations.map((item, index) => (
                       <li key={item.Codigo || index}>
                         {item.Variedad.replace(/-/g, '').trim()}
                       </li>
-                    ))
-                  : Object.keys(product.variations).map((color) => (
-                      <li key={color}>{color}</li>
-                    ))
-                }
-              </ul>
-            </div>
+                      ))
+                    ) : (
+                      Object.keys(product.variations).map((color) => (
+                        <li key={color}>{color}</li>
+                      ))
+                    )}  
+                </ul>
+              </div>
+            ) : null }
             <div className="ProductPage__quantity-selector">
               <QuantitySelector min={50} max={10000} onQuantityChange={handleQuantityChange} />
             </div>

@@ -3,7 +3,7 @@ import '../styles/components/ProductVariationsTable.scss';
 
 const ProductVariationsTable = ({ variations, warehouse }) => {
   // Caso 2: Si la bodega es "CDO promocionales" o "PromoOpcion"
-  if (warehouse === 'CDO promocionales' || warehouse === 'PromoOpcion') {
+  if (warehouse === 'CDO promocionales' || warehouse === 'PromoOpcion' || warehouse === 'Boton Promo') {
     return (
       <div className="ProductVariationsTable">
         <h3 className="ProductVariationsTable__title">Existencias de este producto</h3>
