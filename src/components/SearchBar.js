@@ -13,7 +13,6 @@ const SearchBar = () => {
   const [showResults, setShowResults] = useState(false);
   const searchBarRef = useRef(null);
 
-  // Efecto para buscar resultados cuando la consulta cambia
   useEffect(() => {
     if (query.length < 2) {
       setResults([]);

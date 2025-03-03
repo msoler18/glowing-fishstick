@@ -39,13 +39,12 @@ const CategoryProductsPage = () => {
       });
 
       const { products: newProducts, totalPages } = response.data;
-
-      const uniqueProducts = newProducts.filter(
-        (product, index, self) =>
-          index === self.findIndex((p) => p.id === product.id)
+      // Filtrar productos vacíos (por ejemplo, sin título o sin referencia)
+      const validProducts = newProducts.filter(
+        (product) => product && product.reference && product.title
       );
 
-      setProducts((prevProducts) => [...prevProducts, ...uniqueProducts]);
+      setProducts((prevProducts) => [...prevProducts, ...validProducts]);
       setHasMore(pageNumber < totalPages);
       setPage(pageNumber + 1);
     } catch (error) {
@@ -68,7 +67,7 @@ const CategoryProductsPage = () => {
     return subcategoryName || categoryName;
   };
 
-  // Agrupar productos en subarrays de 3 elementos
+  // Agrupar productos en subarrays de 4 elementos
   const chunkArray = (array, size) => {
     const result = [];
     for (let i = 0; i < array.length; i += size) {
@@ -77,7 +76,11 @@ const CategoryProductsPage = () => {
     return result;
   };
 
-  const productChunks = chunkArray(products, 4);
+  // Filtrar nuevamente la lista completa antes de agrupar
+  const filteredProducts = products.filter(
+    (product) => product && product.reference && product.title
+  );
+  const productChunks = chunkArray(filteredProducts, 4);
 
   return (
     <div className="CategoryProductsPage container">
@@ -89,11 +92,11 @@ const CategoryProductsPage = () => {
       <div className="CategoryProductsPage__results row">
         <div className="col-12">
           <InfiniteScroll
-            dataLength={products.length}
+            dataLength={filteredProducts.length}
             next={() => fetchProducts(page)}
             hasMore={hasMore}
-            loader={<h4 class="Pagination__status">Cargando más productos...</h4>}
-            endMessage={<p class="Pagination__status">No hay más productos disponibles.</p>}
+            loader={<h4 className="Pagination__status">Cargando productos...</h4>}
+            endMessage={<p className="Pagination__status">No hay más productos disponibles.</p>}
           >
             {productChunks.map((chunk, chunkIndex) => (
               <div key={chunkIndex} className="products-row">

@@ -187,7 +187,7 @@ const Megamenu = () => {
         ))}
       </ul> */}
       <a
-       href="/categorias"
+       href="/productos/todos"
        class="btn btn-primary highlighted mr-5">
         Todos los productos
       </a>

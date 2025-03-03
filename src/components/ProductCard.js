@@ -7,15 +7,18 @@ import '../styles/components/ProductCard.scss';
 import defaultImage from '../assets/images/image-not-found.png';
 
 const ProductCard = ({ product }) => {
+  // Si el producto no tiene imagen, no se muestra el card
+  if (!product || !product.image_count || product.image_count <= 0) {
+    return null;
+  }
+
   const [thumbnail1, setThumbnail1] = useState(null);
   const [thumbnail2, setThumbnail2] = useState(null);
   const { isAuthenticated } = useAuth();
   const location = useLocation();
 
-  // Función para generar las URLs de las imágenes
   const generateImageUrls = (reference, imageCount, warehouse) => {
     const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
-    // Si el warehouse es "PromoOpcion", se reemplazan los espacios por underscores
     const fixedReference = warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
     return {
       thumbnail1: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
@@ -25,7 +28,6 @@ const ProductCard = ({ product }) => {
 
   useEffect(() => {
     if (product && product.reference && product.image_count) {
-      // Generar las URLs pasando la bodega
       const { thumbnail1, thumbnail2 } = generateImageUrls(product.reference, product.image_count, product.warehouse);
       setThumbnail1(thumbnail1);
       setThumbnail2(thumbnail2);
@@ -36,10 +38,6 @@ const ProductCard = ({ product }) => {
   }, [product.reference, product.image_count, product.warehouse]);
 
   const hoverImage = thumbnail2 || thumbnail1;
-
-  const sumVariations = (variations) => {
-    return Object.values(variations).reduce((total, value) => total + Number(value), 0);
-  };
 
   const handleScrollToTop = () => {
     if (location.pathname.startsWith('/productos')) {

@@ -28,10 +28,8 @@ const ProductCarousel = ({ sectionTitle, sectionSubtitle }) => {
       }
     };
 
-
     fetchProducts();
   }, []);
-
 
   const settings = {
     dots: false,
@@ -63,27 +61,28 @@ const ProductCarousel = ({ sectionTitle, sectionSubtitle }) => {
     ],
   };
 
+  // Filtrar productos válidos: deben tener título y referencia
+  const validProducts = products.filter(
+    (product) => product && product.title && product.reference
+  );
+
   return (
     <div className="ProductCarousel container General__container">
-      <h2 className="ProductCarousel__title">
-        {sectionTitle}
-      </h2>
-      <p className="ProductCarousel__subtitle">
-        {sectionSubtitle}
-      </p>
-      <Slider {...settings}>
-        {products.length === 0 ? (
-          <p>No products available</p>
-        ) : (
-          products.map((product, index) => (
+      <h2 className="ProductCarousel__title">{sectionTitle}</h2>
+      <p className="ProductCarousel__subtitle">{sectionSubtitle}</p>
+      {validProducts.length === 0 ? (
+        <p>No products available</p>
+      ) : (
+        <Slider {...settings}>
+          {validProducts.map((product, index) => (
             <div key={index} className="ProductCarousel__item">
               <ProductCard product={product} />
             </div>
-          ))
-        )}
-      </Slider>
+          ))}
+        </Slider>
+      )}
     </div>
-  )
+  );
 };
 
 export default ProductCarousel;

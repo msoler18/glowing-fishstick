@@ -3,7 +3,7 @@ import '../styles/components/QuantitySelector.scss';
 import debounce from 'lodash/debounce';
 
 const QuantitySelector = React.memo(({ min = 100, max = 500, onQuantityChange }) => {
-  const initialQuantity = Math.round((min + max) / 2);
+  const initialQuantity = 1;
   // Guardamos el valor en formato string para permitir que el usuario lo borre.
   const [inputValue, setInputValue] = useState(String(initialQuantity));
 
