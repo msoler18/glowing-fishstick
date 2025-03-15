@@ -6,7 +6,7 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
   if (warehouse === 'CDO promocionales' || warehouse === 'PromoOpcion' || warehouse === 'Boton Promo') {
     return (
       <div className="ProductVariationsTable">
-        <h3 className="ProductVariationsTable__title">Existencias de este producto</h3>
+        <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
         <p class="empty_inventory">
           Existencias no disponibles para este producto
         </p>
@@ -14,11 +14,10 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
     );
   }
 
-  // Caso 3: Si la bodega es "Marpico", se espera que variations sea un array de objetos
   if (warehouse === 'Marpico') {
     return (
       <div className="ProductVariationsTable">
-        <h3 className="ProductVariationsTable__title">Existencias de este producto</h3>
+        <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
         <table className="ProductVariationsTable__table">
           <thead>
             <tr>
@@ -53,7 +52,7 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
   // Caso 1 (por defecto): Para "Catalogos promocionales" u otras bodegas donde variations es un objeto
   return (
     <div className="ProductVariationsTable">
-      <h3 className="ProductVariationsTable__title">Existencias de este producto</h3>
+      <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
       <table className="ProductVariationsTable__table">
         <thead>
           <tr>
