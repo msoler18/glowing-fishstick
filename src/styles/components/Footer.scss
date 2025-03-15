@@ -5,13 +5,19 @@
   color:white;
   padding:2rem 5rem;
   &__logo {
-    margin:1rem auto;
+    margin:3rem auto;
     img {
       width: 180px;
     }
   }
   a {
     color:white;
+  }
+  &__info.center {
+    text-align: center;
+    .Footer__info--head {
+      justify-content: center;
+    }
   }
   &__info {
     &--head {

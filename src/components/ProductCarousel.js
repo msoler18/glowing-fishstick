@@ -61,15 +61,25 @@ const ProductCarousel = ({ sectionTitle, sectionSubtitle }) => {
     ],
   };
 
-  // Filtrar productos válidos: deben tener título y referencia
   const validProducts = products.filter(
     (product) => product && product.title && product.reference
   );
 
   return (
     <div className="ProductCarousel container General__container">
-      <h2 className="ProductCarousel__title">{sectionTitle}</h2>
-      <p className="ProductCarousel__subtitle">{sectionSubtitle}</p>
+      <div class="ProductCarousel__header">
+        <div class="ProductCarousel__header--text">
+          <h2 className="ProductCarousel__title">
+            {sectionTitle}
+          </h2>
+          <p className="ProductCarousel__subtitle">
+            {sectionSubtitle}
+          </p>
+        </div>
+        <a href="/productos/todos" className="btn btn-secondary">
+          Ver productos
+        </a>
+      </div>
       {validProducts.length === 0 ? (
         <p>No products available</p>
       ) : (

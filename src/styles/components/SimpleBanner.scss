@@ -1,0 +1,34 @@
+@use '../variables/colors' as colors;
+
+.SimpleBanner {
+  background: colors.$secondary-color;
+  border-radius: 8px;
+  color: #fff;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5rem;
+
+  &__text {
+    text-align: center;
+  }
+
+  &__stats {
+    font-size:1.4rem;
+    margin-bottom: 2rem;
+    strong {
+      font-family: 'Inter Bold'
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  &__title {
+    margin: 0.5rem 0;
+  }
+
+}

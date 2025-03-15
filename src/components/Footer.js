@@ -3,8 +3,7 @@ import '../styles/components/Footer.scss';
 
 //Footer images
 import Logo from '../assets/logos/logo-enstock-blanco.svg';
-import Instagram from '../assets/icons/instagram.svg';
-import Facebook from '../assets/icons/facebook.svg';
+import Payment from '../assets/images/pago-bold-footer.png';
 import Email from '../assets/icons/email.svg';
 import Phone from '../assets/icons/phone.svg';
 
@@ -20,7 +19,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="row">
-        <div className="Footer__info col-12 col-md-5">
+        <div className="Footer__info col-12 col-md-3">
           <h3 className="Footer__info--title">
             Acerca de En - stock
           </h3>
@@ -31,9 +30,9 @@ const Footer = () => {
             profesional que resalte la identidad de tu marca.
           </p>
         </div>
-        <div className="Footer__info col-12 col-md-4">
+        <div className="Footer__info center col-12 col-md-4">
           <h3 className="Footer__info--title">
-            Información
+            Contáctenos
           </h3>
           <div className="Footer__info--head">
             <img
@@ -68,21 +67,15 @@ const Footer = () => {
             </a>
           </span>
         </div>
-        <div className="Footer__info col-12 col-md-3">
+        <div className="Footer__info col-12 col-md-5">
           <h3 className="Footer__info--title">
-            Redes sociales
+            Paga fácil y seguro desde
           </h3>
-          <div className="Footer__info--socials flex">
-            <a href="/instagram" blank>
-              <img
-                src={Instagram}
-              />
-            </a>
-            <a href="/facebook" blank>
-              <img
-                src={Facebook}
-              />
-            </a>
+          <div className="Footer__info--payment">
+          <img
+            src={Payment}
+            alt="Aceptamos todos los medios de pago"
+          />
           </div>
         </div>
       </div>

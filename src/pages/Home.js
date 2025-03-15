@@ -5,16 +5,15 @@ import MultiRowIcon from '../components/MultiRowIcon';
 import MarqueeText from '../components/MarqueeText';
 import DualSectionSlider from '../components/DualSectionSlider';
 import ProductCarousel from '../components/ProductCarousel';
+import SimpleBanner from '../components/SimpleBanner';
 import MasonryGrid from '../components/MasonryGrid';
 
 
-// MultiRow & Marquee Icons
 import sendEmailIcon from '../assets/icons/send-email.svg';
 import selectProductIcon from '../assets/icons/select-product.svg';
 import formIcon from '../assets/icons/form.svg';
 import marqueeIcon from '../assets/icons/shirts.svg';
 
-//Dual Slides Images
 import slide1 from '../assets/slider/sublimacion.png';
 import slide2 from '../assets/slider/serigrafia.png';
 import slide3 from '../assets/slider/screen.png';
@@ -86,6 +85,11 @@ const Home = () => {
         sectionTitle="Los más vendidos!"
         sectionSubtitle="Elija de nuestra enorme colección personalizable de bolígrafos, vasos y botellas, tecnología y más."
       />
+      <SimpleBanner
+        totalProducts="4.160"
+        totalColors="10.116"
+      >
+      </SimpleBanner>
       <MasonryGrid/>
       <MarqueeText
         texts={['Camisetas promocionales','Camisetas personalizadas','Camisetas marcadas']}
