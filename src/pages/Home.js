@@ -1,6 +1,7 @@
 import React from 'react';
 import TopBar from '../components/TopBar';
 import HeroSlider from '../components/HeroSlider';
+import BenefitsRow from '../components/BenefitsRow';
 import MultiRowIcon from '../components/MultiRowIcon';
 import MarqueeText from '../components/MarqueeText';
 import DualSectionSlider from '../components/DualSectionSlider';
@@ -12,7 +13,6 @@ import MasonryGrid from '../components/MasonryGrid';
 import sendEmailIcon from '../assets/icons/send-email.svg';
 import selectProductIcon from '../assets/icons/select-product.svg';
 import formIcon from '../assets/icons/form.svg';
-import marqueeIcon from '../assets/icons/shirts.svg';
 
 import slide1 from '../assets/slider/sublimacion.png';
 import slide2 from '../assets/slider/serigrafia.png';
@@ -76,10 +76,9 @@ const Home = () => {
     <div>
       <TopBar/>
       <HeroSlider/>
-      <MultiRowIcon
-        sectionTitle="¡Encuentra el producto perfecto para ti!"
-        sectionSubtitle="Elija de nuestra enorme colección personalizable de bolígrafos, vasos y botellas, tecnología y más."
-        content={multiRowData}
+      <BenefitsRow/>
+      <MarqueeText
+        texts={['💥 ¡OFERTAS IMPERDIBLES! 💥 → Desde 300 pesos','STOCK LIMITADO, NO LO DEJES PASAR','⚡ DESCUENTOS EXCLUSIVOS ⚡']}
       />
       <ProductCarousel
         sectionTitle="Los más vendidos!"
@@ -90,15 +89,21 @@ const Home = () => {
         totalColors="10.116"
       >
       </SimpleBanner>
-      <MasonryGrid/>
-      <MarqueeText
-        texts={['Camisetas promocionales','Camisetas personalizadas','Camisetas marcadas']}
-        icon={marqueeIcon}
+      <ProductCarousel
+        sectionTitle="¡Novedades Imperdibles!"
+        sectionSubtitle="Descubre nuestra más reciente colección de bolígrafos, vasos, botellas, tecnología y mucho más, listos para personalizar."
       />
+      <MasonryGrid/>
       <DualSectionSlider
-        title="Nuestra técnicas de marcación"
+        title="Nuestras técnicas de marcación"
         slides={dualSlidesData}
       />
+      <MultiRowIcon
+        sectionTitle="¡Encuentra el producto perfecto para ti!"
+        sectionSubtitle="Elige entre nuestra enorme colección personalizable de bolígrafos, vasos, botellas, tecnología y mucho más."
+        content={multiRowData}
+      />
+      <BenefitsRow/>
     </div>
     
   );

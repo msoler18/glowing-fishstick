@@ -3,6 +3,7 @@
 .megamenu {
   display:flex;
   justify-content: center;
+  align-items: center;
   padding:10px 0;
   .megamenu__list {
     display: flex;
@@ -77,14 +78,12 @@
   }
 
   .megamenu__group-title {
-    font-family: 'Inter Bold';
     margin-bottom: 10px;
     font-size: 1.1rem;
   }
 
   .megamenu__dropdown-link {
     display: block;
-    font-family: 'Inter ExtraLight';
     margin-bottom: 5px;
     color: black;
     text-decoration: none;

@@ -2,17 +2,16 @@ import React from 'react';
 import '../styles/components/MasonryGrid.scss';
 
 //Images
-import barVino from '../assets/slider/bar_vino.jpg';
-import bicicleta from '../assets/slider/bicicleta.jpg';
-import cuidado from '../assets/slider/cuidado_personal.jpg';
-import herramientas from '../assets/slider/herramientas.jpg';
-import escritura from '../assets/slider/escritura.jpg';
-import hogar from '../assets/slider/hogar.jpg';
-import llaveros from '../assets/slider/llaveros.jpg';
-import mugs from '../assets/slider/mugs.jpg';
-import oficina from '../assets/slider/oficina.jpg';
-import paraguas from '../assets/slider/paraguas.jpg';
-
+import barVino from '../assets/slider/bar_vino.webp';
+import bicicleta from '../assets/slider/bicicleta.webp';
+import cuidado from '../assets/slider/cuidado_personal.webp';
+import herramientas from '../assets/slider/herramientas.webp';
+import escritura from '../assets/slider/escritura.webp';
+import hogar from '../assets/slider/hogar.webp';
+import llaveros from '../assets/slider/llaveros.webp';
+import mugs from '../assets/slider/mugs.webp';
+import oficina from '../assets/slider/oficina.webp';
+import paraguas from '../assets/slider/paraguas.webp';
 
 const categories = [
   {
@@ -74,15 +73,14 @@ const categories = [
     subtitle: 'Golf, lujo. impermeables',
     image: paraguas,
     url: '/categorias/paraguas-e-impermeables',
-  }
+  },
 ];
 
 const MasonryGrid = () => {
   return (
-    <div className="MasonryGrid container">
-      <h2 className="MasonryGrid__title">
-        Explora Nuestras Categorías
-      </h2>
+    <div className="MasonryGrid container-fluid">
+      <svg class="MasonryGrid__wave-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#fbf9f9" fill-opacity="1" d="M0,32L48,48C96,64,192,96,288,112C384,128,480,128,576,144C672,160,768,192,864,176C960,160,1056,96,1152,90.7C1248,85,1344,139,1392,165.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+      <h2 className="MasonryGrid__title">Explora Nuestras Categorías</h2>
       <p className="MasonryGrid__subtitle">
         Descubre una amplia variedad de productos cuidadosamente seleccionados para cada necesidad.
         Encuentra inspiración y calidad en nuestras categorías más populares.
@@ -98,21 +96,16 @@ const MasonryGrid = () => {
                 loading="lazy"
               />
               <div className="masonry__overlay">
-                <h2 className="masonry__title">
-                  {category.name}
-                </h2>
-                <p className="masonry__subtitle">
-                  {category.subtitle}
-                </p>
+                <h2 className="masonry__title">{category.name}</h2>
+                <p className="masonry__subtitle">{category.subtitle}</p>
               </div>
             </a>
           </div>
         ))}
       </div>
+
       <div className="MasonryGrid__cta">
-        <a
-          href="/categorias"
-          className="btn btn-primary">
+        <a href="/categorias" className="btn btn-primary">
           Ver categorías
         </a>
       </div>

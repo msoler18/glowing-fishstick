@@ -1,7 +1,11 @@
-@use '../variables/colors';
+@use '../variables/colors' as colors;
 @use '../mixins/media-queries' as media;
 
 .RowIcon {
+  position: relative;
+  background-color:colors.$background-color;
+  text-align: center;
+  padding-bottom: 4rem;
 
   &__title {
     @include media.respond-to(desktop) {
@@ -9,9 +13,15 @@
     } 
   }
   
+  &__wave {
+    position: absolute;
+    top: -70%;
+    z-index: -1;
+    left: 0;
+  }
+
   &__content {
-    margin: 4rem 0 0 0;
-    padding:0 3rem;
+    padding:3rem;
     display: flex;
     justify-content: space-around;
   }

@@ -15,7 +15,6 @@
   &__title {
     background-color: colors.$primary-background;
     color: colors.$primary-color;
-    font-family: 'Inter Medium';
     text-align: center;
     padding: 1rem;
     margin-bottom: 0;
@@ -40,7 +39,6 @@
 
     th {
       color: colors.$secondary-color; 
-      font-family:'Inter Medium' ;
       text-transform: uppercase;
     }
 

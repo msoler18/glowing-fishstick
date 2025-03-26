@@ -2,24 +2,27 @@
 
 .SimpleBanner {
   background: colors.$secondary-color;
-  border-radius: 8px;
   color: #fff;
-  padding: 2rem;
+  padding: 2rem 5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 5rem;
 
   &__text {
-    text-align: center;
+    text-align: left;
+  }
+
+  &__image {
+    img {
+      width: 400px;
+    }
   }
 
   &__stats {
     font-size:1.4rem;
     margin-bottom: 2rem;
-    strong {
-      font-family: 'Inter Bold'
-    }
+    line-height: 2rem;
   }
 
   &__subtitle {

@@ -7,7 +7,6 @@
 
   &__title {
     color: colors.$primary-color;
-    font-family:'Inter Medium';
     margin-bottom: 20px;
     font-weight: 700;
     text-align: center;
@@ -39,7 +38,6 @@
       }
 
       &.active {
-        font-family: 'Inter Medium'; 
       }
     }
 

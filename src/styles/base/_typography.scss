@@ -14,7 +14,8 @@ h1, .h1 {
 }
 h2, .h2 {
   font-size: calc(1.5 * $font-size-base);
-  font-family: 'Inter Medium';
+  font-family: 'UniversPro65Bold';
+  text-transform: uppercase;
 }
 h3, .h3 {
   font-size: calc(1.375 * $font-size-base);

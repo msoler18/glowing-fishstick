@@ -27,7 +27,6 @@
     }
   }
   &__title {
-    font-family:'Inter Medium';
     font-size:1.2rem;
     max-width: 80%;
   }
@@ -36,13 +35,12 @@
     margin-bottom:0.8rem;
   }
   &__stock {
-    font-family: 'Inter Bold';
   }
   &__warehouse {
     margin: 1rem 0;
     text-align: left!important;
     &--title {
-      font-family: 'Inter Bold';
+
       margin-right: 0.3rem;
     }
   }
