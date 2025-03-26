@@ -10,28 +10,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1, .h1 {
-  font-size: calc(1.75 * $font-size-base);
-}
-h2, .h2 {
   font-size: calc(1.5 * $font-size-base);
   font-family: 'UniversPro65Bold';
   text-transform: uppercase;
 }
-h3, .h3 {
+h2, .h2 {
   font-size: calc(1.375 * $font-size-base);
+  font-family: 'UniversPro65Bold';
+  text-transform: uppercase;
 }
-h4, .h4 {
+h3, .h3 {
   font-size: calc(1.25 * $font-size-base);
 }
-h5, .h5 {
+h4, .h4 {
   font-size: calc(1.125 * $font-size-base);
+}
+h5, .h5 {
+  font-size: calc(1.025 * $font-size-base);
 }
 h6, .h6 {
   font-size: calc(1 * $font-size-base);
 }
 
-
-// Size for middle devices
 @include media.respond-to(tablet) {
   h1, .h1 {
     font-size: calc(2.25 * $font-size-base);

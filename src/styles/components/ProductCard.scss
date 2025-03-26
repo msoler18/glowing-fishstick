@@ -1,51 +1,62 @@
 @use '../variables/colors' as colors;
+
 .ProductCard {
-  text-align:left;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  margin:0 10px;
+  background-color: #fff;
+  padding: 1rem;
+  text-align: center;
+
+  &__image {
+    margin-bottom: 0.5rem;
+  }
+
   &__image-wrapper {
     position: relative;
     display: inline-block;
+    width: 100%;
   }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
   &__logo {
     position: absolute;
     bottom: 8px;
     left: 8px;
-    width: 40px;   
+    width: 40px;
     height: auto;
     z-index: 10;
   }
-  &__image {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    img {
-      border-radius: 10px;
-      -webkit-box-shadow: -11px 10px 29px -3px rgb(181 181 181 / 8%);
-      -moz-box-shadow: -11px 10px 29px -3px rgba(181, 181, 181, 0.53);
-      box-shadow: -11px 10px 29px -3px rgb(181 181 181 / 16%);
-    }
-  }
-  &__title {
-    font-size:1.2rem;
-    max-width: 80%;
-  }
-  &__reference {
-    display: block;
-    margin-bottom:0.8rem;
-  }
-  &__stock {
-  }
-  &__warehouse {
-    margin: 1rem 0;
-    text-align: left!important;
-    &--title {
 
+  &__title {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+  }
+
+  &__footer {
+    margin-top: auto;
+    text-align: center;
+  }
+
+  &__warehouse {
+    margin-top: 1rem;
+    text-align: center;
+    &--title {
       margin-right: 0.3rem;
+      font-weight: bold;
+    }
+    &--value a {
+      color: colors.$primary-color; 
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 }
-
-  
-
-

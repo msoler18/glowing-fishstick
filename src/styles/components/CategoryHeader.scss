@@ -1,7 +1,8 @@
 .CategoriesHeader {
 
   position: relative;
-  background-position: right;
+  background-position: center;
+  background-size: 100%;
   padding: 7%;
   border-radius: 10px;
   margin: 2rem 0 4rem 0;
@@ -28,11 +29,12 @@
     z-index: 2;
 
     &--title {
+      text-transform: uppercase;
       letter-spacing: 0.1rem;
     }
 
     &-subtitle {
-      line-height: 1.2rem;
+      line-height: 1.5rem;
       font-size: 1.1rem;
     }
 

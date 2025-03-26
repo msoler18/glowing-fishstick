@@ -1,4 +1,5 @@
 @use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
 
 .SimpleBanner {
   background: colors.$secondary-color;
@@ -8,14 +9,23 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 5rem;
+  @include media.respond-to(maxmobile) {
+    flex-direction: column-reverse;
+  }
 
   &__text {
     text-align: left;
+    @include media.respond-to(maxmobile) {
+      text-align: center;
+    }
   }
 
   &__image {
     img {
       width: 400px;
+      @include media.respond-to(maxmobile) {
+        width: 200px;
+      }
     }
   }
 
@@ -23,6 +33,14 @@
     font-size:1.4rem;
     margin-bottom: 2rem;
     line-height: 2rem;
+    @include media.respond-to(maxmobile) {
+      font-size:unset;
+      line-height: 1.5rem;
+    }
+  }
+
+  &__title {
+    margin: 0.5rem 0;
   }
 
   &__subtitle {
@@ -30,8 +48,6 @@
     margin: 0;
   }
 
-  &__title {
-    margin: 0.5rem 0;
-  }
+  
 
 }

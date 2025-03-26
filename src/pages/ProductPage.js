@@ -117,14 +117,14 @@ const ProductPage = () => {
   return (
     <div className="ProductPage container">
       <div className="row">
-        <div className="ProductPage__Gallery col-6">
+        <div className="ProductPage__Gallery col-12 col-sm-12 col-lg-6">
           <ProductImageCarousel
             productReference={product.reference}
             thumbnails={productImages.thumbnails}
             fullSize={productImages.fullSize}
           />
         </div>
-        <div className="ProductPage__Info col-6">
+        <div className="ProductPage__Info col-12 col-sm-12 col-lg-6">
           <h1 className="ProductPage__title">{product.title}</h1>
           <span className="ProductPage__reference">{product.reference}</span>
           {isAuthenticated && (
@@ -198,7 +198,7 @@ const ProductPage = () => {
       <div className="row">
         <ProductCarousel
           sectionTitle="Productos Recomendados"
-          sectionSubtitle="Elija de nuestra enorme colección personalizable."
+          sectionSubtitle="Elige entre nuestra enorme colección personalizable de bolígrafos, vasos, botellas, tecnología y mucho más."
         />
       </div>
     </div>

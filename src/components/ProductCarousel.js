@@ -40,7 +40,7 @@ const ProductCarousel = ({ sectionTitle, sectionSubtitle }) => {
     prevArrow: <PrevArrow />,
     nextArrow: <NextArrow />,
     arrows: true,
-    autoplay: true,
+    autoplay: false,
     responsive: [
       {
         breakpoint: 1024,

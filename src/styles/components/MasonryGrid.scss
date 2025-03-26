@@ -1,4 +1,5 @@
 @use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
 
 .MasonryGrid {
   position: relative;
@@ -21,12 +22,15 @@
 
   &__wave-top {
     position: absolute;
-    top: -40%;
+    top: -20%;
     left: 0;
     width: 100%;
     z-index: -1;
     height: auto;
     display: block;
+    @include media.respond-to(maxmobile) {
+      top: -5%;
+    }
   }
 
   .masonry {
@@ -42,15 +46,9 @@
       border-radius: 12px;
       text-align: center;
 
+      /* Por defecto, no forzamos la primera tarjeta a ser más grande en pantallas pequeñas. */
       &--0 {
-        grid-column: span 2;
-        grid-row: span 2;
-      }
-      &--1,
-      &--2,
-      &--3,
-      &--4 {
-        grid-column: span 1;
+        // Eliminamos grid-column/row aquí o lo dejamos vacío
       }
     }
 
@@ -102,6 +100,34 @@
 
     &__item:hover .masonry__overlay {
       opacity: 1;
+    }
+  }
+
+  /* -----------------------------
+     MEDIA QUERY PARA PANTALLAS GRANDES
+     (ej. a partir de 1200px de ancho)
+     Ajusta el breakpoint según necesites
+  ------------------------------ */
+  @media (min-width: 1200px) {
+    .masonry {
+      /* Fijamos 5 columnas */
+      grid-template-columns: repeat(5, 1fr);
+      /* 
+         Para simular un “masonry” más controlado, 
+         podemos usar un alto de fila fijo. 
+         Por ejemplo, 220px. Ajusta a tu gusto.
+      */
+      grid-auto-rows: 220px;
+      grid-auto-flow: dense; 
+    }
+
+    /* 
+       Aquí hacemos que la primera tarjeta 
+       ocupe 2 columnas y 2 filas.
+    */
+    .masonry__item--0 {
+      grid-column: span 2; 
+      grid-row: span 2;
     }
   }
 }

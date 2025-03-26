@@ -41,7 +41,6 @@
     align-items: center;
     padding: 20px 0;
 
-    // Ajustes para pantallas grandes (desktop)
     @media (min-width: 768px) {
       padding: 50px 0;
     }
@@ -52,7 +51,6 @@
       justify-content: center;
       padding: 10%;
       text-align: center;
-      border-radius: 10px;
 
       .short--text {
         font-size: 1rem;

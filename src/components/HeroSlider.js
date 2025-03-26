@@ -41,7 +41,7 @@ const HeroSlider = () => {
             />
           </picture>
           <div className="slide-content">
-            <h1>Marca tu empresa con estilo</h1>
+            <h1 class="h1">Marca tu empresa con estilo</h1>
             <p>Productos promocionales con tu logo, perfectos para destacar.</p>
             <a href="/productos/todos" className="btn btn-primary">
               ¡Personaliza ahora!
@@ -59,7 +59,7 @@ const HeroSlider = () => {
             />
           </picture>
           <div className="slide-content">
-            <h1>+4000 productos para elegir</h1>
+            <h2 class="h1">+4000 productos para elegir</h2>
             <p>Encuentra lo que necesitas con la mejor calidad y variedad.</p>
             <a href="/productos/todos" className="btn btn-primary">
               Explora ahora

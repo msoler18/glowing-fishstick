@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import useAuth from '../utils/useAuth';
 import enStockLogo from '../assets/logos/logo.svg'; // Importamos el logo
-
-import '../styles/components/ProductCard.scss';
 import defaultImage from '../assets/images/image-not-found.png';
 
+import { truncateString } from '../utils/truncate';
+
+import '../styles/components/ProductCard.scss';
+
 const ProductCard = ({ product }) => {
-  // Si el producto no tiene imagen, no se muestra el card
   if (!product || !product.image_count || product.image_count <= 0) {
     return null;
   }
@@ -19,7 +20,8 @@ const ProductCard = ({ product }) => {
 
   const generateImageUrls = (reference, imageCount, warehouse) => {
     const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
-    const fixedReference = warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
+    const fixedReference =
+      warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
     return {
       thumbnail1: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
       thumbnail2: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_2_of_${imageCount}.jpg`,
@@ -28,7 +30,11 @@ const ProductCard = ({ product }) => {
 
   useEffect(() => {
     if (product && product.reference && product.image_count) {
-      const { thumbnail1, thumbnail2 } = generateImageUrls(product.reference, product.image_count, product.warehouse);
+      const { thumbnail1, thumbnail2 } = generateImageUrls(
+        product.reference,
+        product.image_count,
+        product.warehouse
+      );
       setThumbnail1(thumbnail1);
       setThumbnail2(thumbnail2);
     } else {
@@ -47,6 +53,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="ProductCard">
+      {/* Imagen principal con hover */}
       <div className="ProductCard__image">
         <Link to={`/productos/${product.slug}`}>
           <div className="ProductCard__image-wrapper">
@@ -58,31 +65,43 @@ const ProductCard = ({ product }) => {
               onMouseOver={(e) => (e.currentTarget.src = hoverImage)}
               onMouseOut={(e) => (e.currentTarget.src = thumbnail1)}
             />
-            {/* Logo inyectado en la esquina de la imagen */}
             <img
               src={enStockLogo}
               alt="Logo del sitio"
               className="ProductCard__logo"
+              loading="lazy"
             />
           </div>
         </Link>
       </div>
+
       <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
-        <h3 className="ProductCard__title">{product.title}</h3>
+        <h3 className="ProductCard__title">
+          {truncateString(product.title, 40)}
+        </h3>
       </Link>
-      <span className="ProductCard__reference">
-        Referencia: {product.reference}
-      </span>
-      {isAuthenticated && (
-        <p className="ProductCard__warehouse">
-          <span className="ProductCard__warehouse--title">Bodega:</span>
-          <span className="ProductCard__warehouse--value">
-            <a href={product.warehouseUrl} rel="noopener noreferrer" target="_blank">
-              {product.warehouse}
-            </a>
-          </span>
-        </p>
-      )}
+
+      {/* Footer con botón y bodega */}
+      <div className="ProductCard__footer">
+        <Link
+          to={`/productos/${product.slug}`}
+          onClick={handleScrollToTop}
+          className="btn btn-primary"
+        >
+          Cotizar
+        </Link>
+
+        {isAuthenticated && (
+          <p className="ProductCard__warehouse">
+            <span className="ProductCard__warehouse--title">Bodega:</span>
+            <span className="ProductCard__warehouse--value">
+              <a href={product.warehouseUrl} rel="noopener noreferrer" target="_blank">
+                {product.warehouse}
+              </a>
+            </span>
+          </p>
+        )}
+      </div>
     </div>
   );
 };

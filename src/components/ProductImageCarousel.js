@@ -3,7 +3,7 @@ import Modal from 'react-modal';
 import { FaSearchPlus } from 'react-icons/fa';
 import '../styles/components/ProductImageCarousel.scss';
 
-Modal.setAppElement('#root'); // Ensure modal accessibility
+Modal.setAppElement('#root');
 
 /**
  * ProductImageCarousel component displays product images passed as props.

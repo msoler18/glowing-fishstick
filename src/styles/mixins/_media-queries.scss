@@ -10,6 +10,9 @@
   @else if $breakpoint == desktop {
     @media (min-width:breakpoints.$breakpoint-desktop) { @content; }
   }
+  @else if $breakpoint == maxmobile {
+    @media (max-width:breakpoints.$breakpoint-desktop) { @content; }
+  }
   @else if($breakpoint == $large-desktop) {
     @media (min-width: breakpoints.$breakpoint-lg-desktop) { @content; }
   }

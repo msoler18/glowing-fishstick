@@ -1,4 +1,5 @@
 @use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
 
 .ProductPage {
   .row {
@@ -31,6 +32,9 @@
     }
   }
   &__title {
+    @include media.respond-to(maxmobile) {
+      margin-top: 1.5rem;
+    }
   }
   &__reference {
     display: block;
@@ -65,7 +69,7 @@
   }
   &__variations-list {
     ul {
-      list-style: none;      /* Elimina los puntos por defecto */
+      list-style: none; 
       margin: 0;
       padding: 0;
       li {
@@ -80,7 +84,7 @@
           margin-bottom: 0;
         }
         &:hover {
-          background-color: #fff1f1;  /* Fondo ligeramente azulado */
+          background-color: #fff1f1; 
           transform: translateX(4px); 
         }
       }

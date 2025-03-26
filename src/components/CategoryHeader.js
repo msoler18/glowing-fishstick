@@ -1,6 +1,6 @@
 
 import React from 'react';
-import banner from '../assets/slider/banner_categories.png';
+import banner from '../assets/slider/slider_1.webp';
 import '../styles/components/CategoryHeader.scss';
 
 const CategoryHeader = ({title,subtitle}) => {
