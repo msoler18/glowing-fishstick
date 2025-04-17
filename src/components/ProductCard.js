@@ -21,7 +21,7 @@ const ProductCard = ({ product }) => {
   const generateImageUrls = (reference, imageCount, warehouse) => {
     const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
     const fixedReference =
-      warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
+      warehouse === 'PromoOpcion' ? reference.replace(/\s/g, '_') : reference;
     return {
       thumbnail1: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
       thumbnail2: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_2_of_${imageCount}.jpg`,
@@ -86,12 +86,23 @@ const ProductCard = ({ product }) => {
           <span className="ProductCard__price--public">
             Precio público: {product.publicPrice}
           </span>
-          {isAuthenticated && product.warehousePrice && (
+          {product.warehousePrice && (
             <span className="ProductCard__price--warehouse">
               Precio bodega: {product.warehousePrice}
             </span>
           )}
         </div>
+      )}
+
+      {isAuthenticated && (
+        <p className="ProductCard__warehouse">
+          <span className="ProductCard__warehouse--title">Bodega:</span>
+          <span className="ProductCard__warehouse--value">
+            <a href={product.warehouseUrl} rel="noopener noreferrer" target="_blank">
+              {product.warehouse}
+            </a>
+          </span>
+        </p>
       )}
 
       {/* Footer con botón y bodega */}
@@ -104,16 +115,6 @@ const ProductCard = ({ product }) => {
           Cotizar
         </Link>
 
-        {isAuthenticated && (
-          <p className="ProductCard__warehouse">
-            <span className="ProductCard__warehouse--title">Bodega:</span>
-            <span className="ProductCard__warehouse--value">
-              <a href={product.warehouseUrl} rel="noopener noreferrer" target="_blank">
-                {product.warehouse}
-              </a>
-            </span>
-          </p>
-        )}
       </div>
     </div>
   );

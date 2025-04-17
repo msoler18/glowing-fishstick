@@ -136,13 +136,14 @@ const ProductPage = () => {
             </p>
           )}
 
-          {isAuthenticated && product.publicPrice && (
+          {isAuthenticated && (
             <p className="ProductPage__price">
-              Precio público: {product.publicPrice}
-              {isAuthenticated && product.warehousePrice && (
+              {product.publicPrice && (
+                <>Precio público: {product.publicPrice}</>
+              )}
+              {product.warehousePrice && (
                 <>
-                  {' '}
-                  ·{' '}
+                  {' '}·{' '}
                   <span className="ProductPage__price--warehouse">
                     Precio bodega: {product.warehousePrice}
                   </span>
