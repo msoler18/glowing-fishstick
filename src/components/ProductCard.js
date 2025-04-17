@@ -105,7 +105,6 @@ const ProductCard = ({ product }) => {
         </p>
       )}
 
-      {/* Footer con botón y bodega */}
       <div className="ProductCard__footer">
         <Link
           to={`/productos/${product.slug}`}

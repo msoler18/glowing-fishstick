@@ -40,6 +40,18 @@
     display: block;
     margin-bottom: 0.5rem;
   }
+  &__warehouse {
+    margin-bottom: 1rem;
+    &--title {
+      color:colors.$primary-color;
+    }
+  }
+  &__price {
+    > span {
+      display:block;
+      margin:1rem 0;
+    }
+  }
   &__description {
     margin-bottom: 0.5rem;
     line-height: 1.2rem;

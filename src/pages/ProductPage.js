@@ -17,11 +17,6 @@ import '../styles/pages/ProductPage.scss';
 const API_URL = process.env.REACT_APP_API_URL;
 const S3_BASE_URL = process.env.REACT_APP_S3_BASE_URL || '';
 
-/**
- * Genera las URLs de imágenes usando la convención establecida.
- * Si el warehouse es "PromoOpcion", se corrige la referencia reemplazando
- * espacios por guiones bajos.
- */
 const generateImageUrls = (reference, totalImages = 10, warehouse) => {
   const fixedReference =
     warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
@@ -128,9 +123,9 @@ const ProductPage = () => {
           <h1 className="ProductPage__title">{product.title}</h1>
           <span className="ProductPage__reference">{product.reference}</span>
           {isAuthenticated && (
-            <p className="ProductCard__warehouse">
-              <span className="ProductCard__warehouse--title">Bodega:</span>
-              <span className="ProductCard__warehouse--value">
+            <p className="ProductPage__warehouse">
+              <span className="ProductPage__warehouse--title">Bodega:</span>
+              <span className="ProductPage__warehouse--value">
                 <a href={product.warehouseUrl}>{product.warehouse}</a>
               </span>
             </p>
@@ -143,7 +138,6 @@ const ProductPage = () => {
               )}
               {product.warehousePrice && (
                 <>
-                  {' '}·{' '}
                   <span className="ProductPage__price--warehouse">
                     Precio bodega: {product.warehousePrice}
                   </span>

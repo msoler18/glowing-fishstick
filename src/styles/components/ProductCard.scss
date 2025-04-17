@@ -39,13 +39,22 @@
     margin: 0.5rem 0;
   }
 
+  &__prices {
+    > span {
+      display: block;
+      &:last-child {
+        margin-top:1rem;
+      }
+    }
+  }
+
   &__footer {
     margin-top: auto;
     text-align: center;
   }
 
   &__warehouse {
-    margin-top: 1rem;
+    margin: 1rem 0;
     text-align: center;
     &--title {
       margin-right: 0.3rem;
