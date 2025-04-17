@@ -13,6 +13,23 @@
     margin-bottom: 0.5rem;
   }
 
+  &__stock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:#eeeeee;
+    color:colors.$secondary-color;
+    padding:0.5rem 0;
+    min-height: 2.5rem;
+    max-height: 2.5rem;
+    &--label {
+      font-family: 'UniversPro65Bold';
+    }
+    &--empty {
+      font-size:0.9rem;
+    }
+  }
+
   &__image-wrapper {
     position: relative;
     display: inline-block;
@@ -35,8 +52,8 @@
   }
 
   &__title {
-    font-size: 1.2rem;
-    margin: 0.5rem 0;
+    font-size: 1.1rem;
+    margin: 1rem 0;
   }
 
   &__prices {

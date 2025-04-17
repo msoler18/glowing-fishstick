@@ -53,7 +53,6 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="ProductCard">
-      {/* Imagen principal con hover */}
       <div className="ProductCard__image">
         <Link to={`/productos/${product.slug}`}>
           <div className="ProductCard__image-wrapper">
@@ -75,9 +74,24 @@ const ProductCard = ({ product }) => {
         </Link>
       </div>
 
+      <div
+        className={`ProductCard__stock${
+          product.inventoryTotal <= 0 ? ' ProductCard__stock--empty' : ''
+        }`}
+      >
+        {product.inventoryTotal > 0
+          ? <>
+              <span className="ProductCard__stock--label">Existencias:</span>
+              <span className="ProductCard__stock--value">
+                {product.inventoryTotal.toLocaleString('es-CO')}
+              </span>
+            </>
+          : 'En‑stock: en actualización'}
+      </div>
+
       <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
         <h3 className="ProductCard__title">
-          {truncateString(product.title, 40)}
+          {truncateString(product.title, 32)}
         </h3>
       </Link>
 
