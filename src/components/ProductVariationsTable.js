@@ -8,7 +8,7 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
       <div className="ProductVariationsTable">
         <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
         <p class="empty_inventory">
-          Existencias no disponibles para este producto
+          En‑stock: en tránsito interno - Pregunta a nuestros asesores.
         </p>
       </div>
     );
