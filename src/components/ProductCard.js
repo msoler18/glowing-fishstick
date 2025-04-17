@@ -81,6 +81,19 @@ const ProductCard = ({ product }) => {
         </h3>
       </Link>
 
+      {isAuthenticated && product.publicPrice && (
+        <div className="ProductCard__prices">
+          <span className="ProductCard__price--public">
+            Precio público: {product.publicPrice}
+          </span>
+          {isAuthenticated && product.warehousePrice && (
+            <span className="ProductCard__price--warehouse">
+              Precio bodega: {product.warehousePrice}
+            </span>
+          )}
+        </div>
+      )}
+
       {/* Footer con botón y bodega */}
       <div className="ProductCard__footer">
         <Link

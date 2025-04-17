@@ -135,6 +135,22 @@ const ProductPage = () => {
               </span>
             </p>
           )}
+
+          {isAuthenticated && product.publicPrice && (
+            <p className="ProductPage__price">
+              Precio público: {product.publicPrice}
+              {isAuthenticated && product.warehousePrice && (
+                <>
+                  {' '}
+                  ·{' '}
+                  <span className="ProductPage__price--warehouse">
+                    Precio bodega: {product.warehousePrice}
+                  </span>
+                </>
+              )}
+            </p>
+          )}
+
           <div className="ProductPage__details">
             <div className="ProductPage__description">
               <div dangerouslySetInnerHTML={productDescription} />
