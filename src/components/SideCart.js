@@ -5,59 +5,62 @@ import QuotationForm from './QuotationForm';
 import '../styles/components/SideCart.scss';
 import closeIcon from '../assets/icons/close.svg';
 import basketIcon from '../assets/icons/basket.svg';
-import emptytIcon from '../assets/icons/empty.svg';
+import emptyIcon from '../assets/icons/empty.svg';
 
 const SideCart = () => {
-  const { cartItems, isCartOpen, toggleCart, removeFromCart, updateQuantity } = useCart();
+  const {
+    cartItems,
+    isCartOpen,
+    toggleCart,
+    removeFromCart,
+    updateQuantity,
+  } = useCart();
   const [step, setStep] = useState(1);
   const [images, setImages] = useState({});
-  // images: { [reference]: thumbnailMiniUrl | null }
 
   const handleNextStep = () => setStep(2);
   const handlePreviousStep = () => setStep(1);
 
   useEffect(() => {
-    if (isCartOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
+    document.body.style.overflow = isCartOpen ? 'hidden' : 'auto';
     return () => {
       document.body.style.overflow = 'auto';
     };
   }, [isCartOpen]);
 
-  // Efecto para cargar las imágenes thumbnails_mini de los productos del carrito
   useEffect(() => {
     if (cartItems.length > 0) {
-      const newImages = {};
       const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
-      
+      const newImages = {};
       cartItems.forEach((item) => {
         if (item.reference) {
-          const totalImages = item.image_count || 10; // Valor predeterminado: 10
-          // Si el producto pertenece a "PromoOpcion", se reemplazan los espacios en la referencia por underscores.
-          const fixedReference = item.warehouse === 'PromoOpcion'
-            ? item.reference.replace(/\s+/g, '_')
-            : item.reference;
+          const totalImages = item.image_count || 10;
+          const fixedReference =
+            item.warehouse === 'PromoOpcion'
+              ? item.reference.replace(/\s+/g, '_')
+              : item.reference;
           newImages[item.reference] = `${BASE_URL}/thumbnails_mini/_ref_${fixedReference}_img_1_of_${totalImages}.jpg`;
         }
       });
-
       setImages(newImages);
     }
   }, [cartItems]);
 
   return (
     <>
-      {/* Overlay */}
-      <div className={`SideCart__overlay ${isCartOpen ? 'active' : ''}`} onClick={toggleCart}></div>
-
+      <div
+        className={`SideCart__overlay ${isCartOpen ? 'active' : ''}`}
+        onClick={toggleCart}
+      />
       <div className={`SideCart ${isCartOpen ? 'open' : ''}`}>
         <div className="SideCart__header">
           <h2>Cesta de artículos</h2>
-          <button className="SideCart__close-button" onClick={toggleCart}>
-            <img src={closeIcon} alt="Cerrar" className="SideCart__close-icon" />
+          <button
+            className="SideCart__close-button"
+            onClick={toggleCart}
+            aria-label="Cerrar"
+          >
+            <img src={closeIcon} alt="Cerrar" />
           </button>
         </div>
 
@@ -65,11 +68,7 @@ const SideCart = () => {
           <>
             {cartItems.length === 0 ? (
               <div className="SideCart__empty">
-                <img 
-                  src={emptytIcon} 
-                  alt="Carrito de cotización vacío" 
-                  className="SideCart__remove-icon" 
-                />
+                <img src={emptyIcon} alt="Vacío" />
                 <h3>Cesta vacía</h3>
                 <Button
                   text="Ver productos"
@@ -80,7 +79,6 @@ const SideCart = () => {
               <div className="SideCart__content">
                 {cartItems.map((item, index) => {
                   const thumbnailUrl = images[item.reference];
-
                   return (
                     <div key={index} className="SideCart__item">
                       {thumbnailUrl ? (
@@ -90,23 +88,42 @@ const SideCart = () => {
                           className="SideCart__item-image"
                         />
                       ) : (
-                        <div className="SideCart__item-image SideCart__item-image--placeholder">
-                          {/* Aquí puedes mostrar un ícono o texto indicando que no hay imagen */}
-                        </div>
+                        <div className="SideCart__item-image placeholder" />
                       )}
                       <div className="SideCart__item-details">
                         <h4>{item.title}</h4>
+                        {/* <-- Aquí mostramos la variación --> */}
+                        {item.variation && (
+                          <p className="SideCart__item-variation">
+                            Variación: {item.variation}
+                          </p>
+                        )}
                       </div>
                       <div className="SideCart__quantity">
-                        <button onClick={() => updateQuantity(item, item.quantity - 1)}>-</button>
+                        <button
+                          onClick={() =>
+                            updateQuantity(item, item.quantity - 1)
+                          }
+                          aria-label="Disminuir"
+                        >
+                          −
+                        </button>
                         <span>{item.quantity}</span>
-                        <button onClick={() => updateQuantity(item, item.quantity + 1)}>+</button>
+                        <button
+                          onClick={() =>
+                            updateQuantity(item, item.quantity + 1)
+                          }
+                          aria-label="Aumentar"
+                        >
+                          +
+                        </button>
                       </div>
                       <button
                         className="SideCart__remove"
                         onClick={() => removeFromCart(item)}
+                        aria-label="Eliminar"
                       >
-                        <img src={basketIcon} alt="Eliminar" className="SideCart__remove-icon" />
+                        <img src={basketIcon} alt="Eliminar" />
                       </button>
                     </div>
                   );

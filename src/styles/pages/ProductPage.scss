@@ -25,10 +25,21 @@
     }
     &__input {
       font-size:1rem;
-      border: none;
+      border: 1px solid colors.$neutral-gray;
       text-align: center;
       -webkit-appearance: none;
+      -moz-appearance: textfield;
       margin: 0;
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      &:focus {
+        outline: none;
+        border-color: colors.$primary-color; 
+        box-shadow: 0 0 0 2px rgba(colors.$neutral-gray, 0.2);
+      }
     }
   }
   &__title {
@@ -79,6 +90,22 @@
       }
     }
   }
+
+  &__variation-block {
+    position:relative;
+    h3 {
+      font-family: "UniversPro65Bold";
+      margin:0.5rem 0;
+    }
+  }
+
+  &__variation-error {
+    position: absolute;
+    margin: 0.5rem 0;
+    font-size: 0.8rem;
+    color:colors.$primary-color;
+  }
+
   &__variations-list {
     ul {
       list-style: none; 

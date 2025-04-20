@@ -1,4 +1,5 @@
 @use '../mixins/media-queries' as media;
+@use '../variables/colors' as colors;
 
 .SideCart {
   position: fixed;
@@ -20,8 +21,14 @@
     width: 520px;
   } 
 
+  &__item-variation {
+    color:colors.$neutral-gray;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+  }
+
   &.open {
-    transform: translateX(0); /* Mueve el carrito hacia dentro de la pantalla */
+    transform: translateX(0);
   }
 }
 
@@ -38,7 +45,7 @@
 }
 
 .SideCart__overlay.active {
-  display: block; /* Mostrar cuando el overlay está activo */
+  display: block; 
 }
 
 .SideCart__header {
@@ -136,7 +143,7 @@
   border: none;
   cursor: pointer;
 
-  .SideCart__remove-icon {
+  img {
     width: 30px;
     height: 30px;
   }

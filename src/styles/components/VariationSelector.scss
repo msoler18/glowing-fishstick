@@ -19,28 +19,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
+    min-width: 30px;
     height: 30px;
-    border-radius: 50%;
-    margin: 0;
-    padding: 0;
+    padding: 0 0.5rem;
+    border-radius: 5px;
     border: 2px solid transparent;
     background-color: #f0f0f0;
     color: #333;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     text-transform: capitalize;
     transition: border-color 0.3s;
 
     &.color {
-      background-color: #ddd; // Color de fondo predeterminado si no se encuentra en el mapa de colores
+      padding: 0;
+      width: 30px;
     }
 
     &.text {
-      width: 100px;
-      border-radius: 5px;
-      padding: 0 0.5rem;
-      border: 1px solid #ddd;
-      background-color: #f0f0f0;
+      width: auto;
     }
 
     &:hover,
@@ -49,7 +45,6 @@
     }
   }
 
-  // Aplica el borde azul cuando está seleccionado
   input[type='radio']:checked + .VariationSelector__option {
     border-color: colors.$secondary-color;
   }

@@ -1,3 +1,5 @@
+// frontend/src/pages/ProductPage.js
+
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -38,6 +40,7 @@ const ProductPage = () => {
   const [imagesLoading, setImagesLoading] = useState(true);
   const [selectedVariation, setSelectedVariation] = useState(null);
   const [selectedQuantity, setSelectedQuantity] = useState(1);
+  const [variationError, setVariationError] = useState('');
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
 
@@ -45,14 +48,13 @@ const ProductPage = () => {
     const fetchProduct = async () => {
       try {
         const token = localStorage.getItem('token');
-        const { data: fetchedProduct } = await axios.get(`${API_URL}/products/${slug}`, {
-          headers: { authorization: token },
-        });
+        const { data: fetchedProduct } = await axios.get(
+          `${API_URL}/products/${slug}`,
+          { headers: { authorization: token } }
+        );
         setProduct(fetchedProduct);
 
-        // Usar image_count o 10 como valor por defecto
         const imageCount = fetchedProduct.image_count || 10;
-        // Generar URLs pasando también la bodega para corregir la referencia si es "PromoOpcion"
         const images = generateImageUrls(
           fetchedProduct.reference,
           imageCount,
@@ -66,7 +68,6 @@ const ProductPage = () => {
         setImagesLoading(false);
       }
     };
-
     fetchProduct();
   }, [slug]);
 
@@ -74,12 +75,28 @@ const ProductPage = () => {
   if (!product) return <div>Product not found</div>;
   if (imagesLoading) return <div>Loading images...</div>;
 
-  // Verificamos si la bodega es "CDO promocionales"
-  const isCDOPromocionales = product.warehouse === 'CDO promocionales';
+  const hasVariations =
+    (Array.isArray(product.variations) && product.variations.length > 0) ||
+    (!Array.isArray(product.variations) && product.variations && Object.keys(product.variations).length > 0);
 
-  const handleVariationSelect = (variation) => setSelectedVariation(variation);
-  const handleQuantityChange = (quantity) => setSelectedQuantity(quantity);
-  const handleAddToCart = () => addToCart(product, selectedVariation, selectedQuantity);
+  const handleVariationSelect = (variation) => {
+    setSelectedVariation(variation);
+    setVariationError('');
+  };
+
+  const handleQuantityChange = (quantity) => {
+    setSelectedQuantity(quantity);
+  };
+
+  const handleRequestQuotation = () => {
+    // Solo validamos si realmente hay variaciones
+    if (hasVariations && !selectedVariation) {
+      setVariationError('Por favor, selecciona una variación antes de cotizar.');
+      return;
+    }
+    // Si no hay variaciones, enviamos null
+    addToCart(product, selectedVariation, selectedQuantity);
+  };
 
   const faqs = [
     {
@@ -100,10 +117,7 @@ const ProductPage = () => {
     },
   ];
 
-  // Renderizamos la descripción usando dangerouslySetInnerHTML
   const productDescription = { __html: product.description };
-
-  // Usamos la primera imagen de thumbnails o un placeholder para el encabezado
   const variationHeaderImage =
     productImages.thumbnails.length > 0
       ? productImages.thumbnails[0]
@@ -112,19 +126,23 @@ const ProductPage = () => {
   return (
     <div className="ProductPage container">
       <div className="row">
-        <div className="ProductPage__Gallery col-12 col-sm-12 col-lg-6">
+        {/* Galería */}
+        <div className="ProductPage__Gallery col-12 col-lg-6">
           <ProductImageCarousel
             productReference={product.reference}
             thumbnails={productImages.thumbnails}
             fullSize={productImages.fullSize}
           />
         </div>
-        <div className="ProductPage__Info col-12 col-sm-12 col-lg-6">
+
+        {/* Información */}
+        <div className="ProductPage__Info col-12 col-lg-6">
           <h1 className="ProductPage__title">{product.title}</h1>
           <span className="ProductPage__reference">{product.reference}</span>
+
           {isAuthenticated && (
             <p className="ProductPage__warehouse">
-              <span className="ProductPage__warehouse--title">Bodega:</span>
+              <span className="ProductPage__warehouse--title">Bodega:</span>{' '}
               <span className="ProductPage__warehouse--value">
                 <a href={product.warehouseUrl}>{product.warehouse}</a>
               </span>
@@ -133,79 +151,93 @@ const ProductPage = () => {
 
           {isAuthenticated && (
             <p className="ProductPage__price">
-              {product.publicPrice && (
-                <>Precio público: {product.publicPrice}</>
-              )}
+              {product.publicPrice && <>Precio público: {product.publicPrice}</>}
               {product.warehousePrice && (
-                <>
-                  <span className="ProductPage__price--warehouse">
-                    Precio bodega: {product.warehousePrice}
-                  </span>
-                </>
+                <span className="ProductPage__price--warehouse">
+                  Precio bodega: {product.warehousePrice}
+                </span>
               )}
             </p>
           )}
 
           <div className="ProductPage__details">
+            {/* Descripción */}
             <div className="ProductPage__description">
               <div dangerouslySetInnerHTML={productDescription} />
             </div>
+
+            {/* Empaque */}
             <div className="ProductPage__packinginfo">
-            <ProductPackagingInfo
-              unitsPerPackage={product.cleanUnitsPerPackage}
-              packageDetails={product.cleanPackage}
-              warehouse={product.warehouse}
-            />
+              <ProductPackagingInfo
+                unitsPerPackage={product.cleanUnitsPerPackage}
+                packageDetails={product.cleanPackage}
+                warehouse={product.warehouse}
+              />
             </div>
-            { ((product.warehouse === 'Boton Promo' || product.warehouse === 'Marpico') && Array.isArray(product.variations) && product.variations.length > 0) ||
-            (!Array.isArray(product.variations) && Object.keys(product.variations).length > 0) ? (
-              <div className="ProductPage__variations-list">
-                <span 
-                  className="info__title title__spacing">
-                    Opciones disponibles:
-                </span>
-                <ul>
-                {product.warehouse === 'Boton Promo' && Array.isArray(product.variations) ? (
-                    product.variations.map((item, index) => (
-                      <li key={index}>{item.Variedad}</li>
-                    ))
-                    ) : product.warehouse === 'Marpico' && Array.isArray(product.variations) ? (
-                      product.variations.map((item, index) => (
-                      <li key={item.Codigo || index}>
-                        {item.Variedad.replace(/-/g, '').trim()}
-                      </li>
-                      ))
-                    ) : (
-                      Object.keys(product.variations).map((color) => (
-                        <li key={color}>{color}</li>
-                      ))
-                    )}  
-                </ul>
+
+            {/* Selector de variaciones */}
+            {hasVariations && (
+              <div className="ProductPage__variation-block">
+                <h3>Variaciones disponibles</h3>
+                <VariationSelector
+                  variations={product.variations}
+                  selectedVariation={selectedVariation}
+                  onSelectVariation={handleVariationSelect}
+                />
+                {variationError && (
+                  <p className="ProductPage__variation-error">{variationError}</p>
+                )}
               </div>
-            ) : null }
+            )}
+
+            {/* Selector de cantidad */}
             <div className="ProductPage__quantity-selector">
-              <QuantitySelector min={50} max={10000} onQuantityChange={handleQuantityChange} />
+              <QuantitySelector
+                min={1}
+                max={10000}
+                onQuantityChange={handleQuantityChange}
+              />
             </div>
+
+            {/* Botón de cotizar */}
             <div className="ProductPage__cta">
-              <Button text="Solicitar una cotización" className="btn-primary" onClick={handleAddToCart} />
+              <Button
+                text="Solicitar una cotización"
+                className="btn-primary"
+                onClick={handleRequestQuotation}
+                disabled={hasVariations && !selectedVariation}
+              />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Tabla de variaciones */}
       <div className="row">
         <div className="ProductPage__VariationsHeader col-12">
-          <img src={variationHeaderImage} alt={product.title} className="ProductPage__Variations-image" />
+          <img
+            src={variationHeaderImage}
+            alt={product.title}
+            className="ProductPage__Variations-image"
+          />
           <h2 className="ProductPage__Variations-title">{product.title}</h2>
         </div>
         <div className="ProductPage__VariationsTable col-12">
-          <ProductVariationsTable variations={product.variations} warehouse={product.warehouse} />
+          <ProductVariationsTable
+            variations={product.variations}
+            warehouse={product.warehouse}
+          />
         </div>
       </div>
+
+      {/* FAQ */}
       <div className="row">
         <div className="ProductPage__FAQ col-12">
           <Faq faqs={faqs} />
         </div>
       </div>
+
+      {/* Productos recomendados */}
       <div className="row">
         <ProductCarousel
           sectionTitle="Productos Recomendados"
