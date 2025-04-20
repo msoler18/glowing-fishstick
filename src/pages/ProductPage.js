@@ -175,10 +175,9 @@ const ProductPage = () => {
               />
             </div>
 
-            {/* Selector de variaciones */}
             {hasVariations && (
               <div className="ProductPage__variation-block">
-                <h3>Variaciones disponibles</h3>
+                <h3 class="h6">Variaciones disponibles</h3>
                 <VariationSelector
                   variations={product.variations}
                   selectedVariation={selectedVariation}
@@ -190,7 +189,6 @@ const ProductPage = () => {
               </div>
             )}
 
-            {/* Selector de cantidad */}
             <div className="ProductPage__quantity-selector">
               <QuantitySelector
                 min={1}
@@ -199,7 +197,6 @@ const ProductPage = () => {
               />
             </div>
 
-            {/* Botón de cotizar */}
             <div className="ProductPage__cta">
               <Button
                 text="Solicitar una cotización"
