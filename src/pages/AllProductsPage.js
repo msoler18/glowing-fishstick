@@ -103,7 +103,7 @@ const AllProductsPage = () => {
             next={() => fetchProducts(page)}
             hasMore={hasMore}
             loader={<h4 className="Pagination__status">Cargando...</h4>}
-            endMessage={<p className="Pagination__status">No hay más.</p>}
+            endMessage={<p className="Pagination__status">No hay productos disponibles.</p>}
           >
             <div className="row">
               {products.map((p) => (

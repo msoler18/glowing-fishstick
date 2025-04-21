@@ -15,11 +15,9 @@ const FilterSidebar = ({ initial, onChange }) => {
   const [options, setOptions] = useState([]);       // lista dinámica de variaciones
   const [selected, setSelected] = useState(initial.variations || []);
 
-  // rangos fijos (puedes parametrizar si quieres)
   const rangeMin = 0;
   const rangeMax = 100000;
 
-  // Extraer todas las variaciones únicas de todos los productos
   useEffect(() => {
     const uniq = new Set();
     (initial.allProducts || []).forEach((p) => {
