@@ -62,4 +62,19 @@
       }
     }
   }
+
+  .search-result-advanced {
+    padding: 10px;
+    text-align: center;
+    background: #fafafa;
+    a {
+      color: colors.$primary-color;
+      font-weight: bold;
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
 }

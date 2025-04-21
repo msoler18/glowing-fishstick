@@ -6,9 +6,9 @@ import searchIcon from '../assets/icons/search.svg';
 const API_URL = process.env.REACT_APP_API_URL;
 
 const SearchBar = () => {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
-  const [images, setImages] = useState({}); // { [reference]: thumbnailUrl }
+  const [query, setQuery]       = useState('');
+  const [results, setResults]   = useState([]);
+  const [images, setImages]     = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const searchBarRef = useRef(null);
@@ -26,7 +26,7 @@ const SearchBar = () => {
         const token = localStorage.getItem('token');
         const response = await axios.get(`${API_URL}/products/search`, {
           headers: { authorization: token },
-          params: { query },
+          params: { query, limit: 8 },    
         });
         setResults(response.data);
         setShowResults(true);
@@ -37,14 +37,12 @@ const SearchBar = () => {
       }
     };
 
-    const delayDebounceFn = setTimeout(fetchResults, 300);
-    return () => clearTimeout(delayDebounceFn);
-  }, [query, API_URL]);
+    const delay = setTimeout(fetchResults, 300);
+    return () => clearTimeout(delay);
+  }, [query]);
 
-  // Función para generar las URLs de las imágenes
   const generateImageUrls = (reference, imageCount, warehouse) => {
     const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
-    // Comparar en minúsculas y sin espacios para evitar problemas de coincidencia
     const isPromoOpcion =
       warehouse &&
       warehouse.toLowerCase().replace(/\s+/g, '') === 'promoopcion';
@@ -53,18 +51,15 @@ const SearchBar = () => {
       : reference;
     return {
       thumbnail1: `${BASE_URL}/thumbnails_mini/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
-      // Puedes generar otras imágenes si lo requieres
     };
   };
 
-  // Efecto para actualizar las imágenes cuando cambian los resultados
   useEffect(() => {
     if (results.length > 0) {
       const newImages = {};
       results.forEach((product) => {
         if (product.reference) {
-          const totalImages = product.image_count || 10; // Valor por defecto: 10
-          // Generar URL usando la función, pasando también el warehouse del producto
+          const totalImages = product.image_count || 10;
           const { thumbnail1 } = generateImageUrls(
             product.reference,
             totalImages,
@@ -77,16 +72,14 @@ const SearchBar = () => {
     }
   }, [results]);
 
-  // Efecto para cerrar los resultados si se hace clic fuera del search bar
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (searchBarRef.current && !searchBarRef.current.contains(event.target)) {
+    const onClickOutside = (e) => {
+      if (searchBarRef.current && !searchBarRef.current.contains(e.target)) {
         setShowResults(false);
       }
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
   }, []);
 
   return (
@@ -98,27 +91,31 @@ const SearchBar = () => {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      {isLoading && <p>Cargando...</p>}
+      {isLoading && <p className="search-bar__loading">Cargando…</p>}
       {showResults && results.length > 0 && (
         <div className="search-results">
           {results.map((product) => {
-            const thumbnailUrl = images[product.reference];
-
+            const thumb = images[product.reference];
             return (
               <div key={product.id} className="search-result-item">
-                {thumbnailUrl ? (
+                {thumb ? (
                   <img
-                    src={thumbnailUrl}
+                    src={thumb}
                     alt={product.title}
-                    className="SideCart__item-image"
+                    className="search-result-item__img"
                   />
                 ) : (
-                  <div className="SideCart__item-image--placeholder" />
+                  <div className="search-result-item__img--placeholder" />
                 )}
-                <a href={`/productos/${product.slug}`}>{product.title}</a>
+                <a href={`/productos/${product.slug}`} className="search-result-item__link">
+                  {product.title}
+                </a>
               </div>
             );
           })}
+          <div className="search-result-advanced">
+            <a href="/productos/todos">Búsqueda avanzada</a>
+          </div>
         </div>
       )}
     </div>
