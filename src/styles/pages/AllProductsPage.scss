@@ -1,5 +1,40 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+
 .AllProductsPage {
-  .products__row{
-    margin-bottom:3rem;
+  .row {
+    margin: 0;
+  }
+
+  &__mobile-filter-btn {
+    display: none;
+    background: colors.$primary-color;
+    color: white;
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+
+    @include media.respond-to(maxmobile) {
+      display: block;
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__sidebar {
+    @include media.respond-to(maxmobile) {
+      display: none;
+    }
+  }
+
+  &__content {
+    @include media.respond-to(maxmobile) {
+      width: 100%;
+      padding: 0;
+    }
+  }
+
+  &__status {
+    margin-bottom: 1rem;
+    font-weight: bold;
   }
 }

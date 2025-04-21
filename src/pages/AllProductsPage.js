@@ -1,40 +1,58 @@
-// src/pages/AllProductsPage.js
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import ProductCard from '../components/ProductCard';
+import ProductCard   from '../components/ProductCard';
 import CategoryHeader from '../components/CategoryHeader';
+import FilterSidebar from '../components/FilterSidebar';
+import FilterModal   from '../components/FilterModal';
 import '../styles/pages/AllProductsPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
 const AllProductsPage = () => {
-  const [products, setProducts] = useState([]);
-  const [page, setPage] = useState(1);
+  const [allProducts, setAllProducts] = useState([]);     // para poblar opciones de filtro
+  const [products, setProducts] = useState([]);           // página actual
+  const [page, setPage]       = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  const [totalCount, setTotalCount] = useState(0);
 
-  // Cargar productos al montar la página y cada vez que se solicitan nuevos datos
+  // filtros
+  const [filters, setFilters] = useState({
+    minPrice: 0, maxPrice: 1000000, variations: []
+  });
+  const [showModal, setShowModal] = useState(false);
+
+  // 1) Cargar sin filtros todas las páginas (sólo al montar) para poblar
   useEffect(() => {
-    // Reiniciar al cargar la página
-    setProducts([]);
-    setPage(1);
-    setHasMore(true);
-    fetchProducts(1);
+    axios.get(`${API_URL}/products/all`, {
+      headers: { authorization: localStorage.getItem('token') },
+      params: { page: 1, limit: 1000 }  // límite alto para poblar sidebar
+    }).then(({ data }) => {
+      setAllProducts(data.products);
+    });
   }, []);
 
-  const fetchProducts = async (pageNumber) => {
+  // 2) Cada vez que cambian filtros o page, recargar
+  useEffect(() => {
+    setProducts([]); setPage(1); setHasMore(true);
+    fetchProducts(1, filters);
+  }, [filters]);
+
+  const fetchProducts = async (pageNumber, f = filters) => {
     try {
-      const token = localStorage.getItem('token');
       const response = await axios.get(`${API_URL}/products/all`, {
-        headers: { authorization: token },
-        params: { page: pageNumber, limit: 10 }
+        headers: { authorization: localStorage.getItem('token') },
+        params: {
+          page: pageNumber,
+          limit: 12,
+          priceMin: f.minPrice,
+          priceMax: f.maxPrice,
+          variations: f.variations.join(',')
+        }
       });
-      const { products: newProducts, totalPages } = response.data;
-      // Filtrar productos válidos: aquellos que tengan título y referencia
-      const validProducts = newProducts.filter(
-        (product) => product && product.title && product.reference
-      );
-      setProducts((prev) => [...prev, ...validProducts]);
+      const { products: newProducts, totalPages, totalCount } = response.data;
+      setProducts((prev) => [...prev, ...newProducts]);
+      setTotalCount(totalCount);
       setHasMore(pageNumber < totalPages);
       setPage(pageNumber + 1);
     } catch (error) {
@@ -42,32 +60,61 @@ const AllProductsPage = () => {
     }
   };
 
-  // Filtrar globalmente la lista de productos para renderizar solo los válidos
-  const validProducts = products.filter(
-    (product) => product && product.title && product.reference
-  );
-
   return (
     <div className="AllProductsPage container">
       <CategoryHeader
         title="Todos los productos"
-        subtitle="Descubre nuestra selección de productos cuidadosamente elegidos para brindarte la mejor combinación de funcionalidad y estilo. Ya sea que busques soluciones prácticas para tu hogar y estilo de vida, aquí encontrarás opciones de alta calidad y confiabilidad."
+        subtitle="Descubre nuestra selección..."
       />
-      <InfiniteScroll
-        dataLength={validProducts.length}
-        next={() => fetchProducts(page)}
-        hasMore={hasMore}
-        loader={<h4 className="Pagination__status">Cargando productos...</h4>}
-        endMessage={<p className="Pagination__status">No hay más productos disponibles.</p>}
+
+      {/* Botón móvil */}
+      <button
+        className="AllProductsPage__mobile-filter-btn"
+        onClick={() => setShowModal(true)}
       >
-        <div className="row">
-          {validProducts.map((product) => (
-            <div key={product.id} className="col-12 col-md-3 products__row">
-              <ProductCard product={product} />
-            </div>
-          ))}
+        Filtrar
+      </button>
+      <FilterModal
+        show={showModal}
+        onClose={() => setShowModal(false)}
+        initial={{ ...filters, allProducts }}
+        onApply={setFilters}
+      />
+
+      <div className="row">
+        {/* Sidebar desktop */}
+        <div className="col-3 AllProductsPage__sidebar">
+          <FilterSidebar
+            initial={{ ...filters, allProducts }}
+            onChange={setFilters}
+          />
         </div>
-      </InfiniteScroll>
+
+        <div className="col-9 AllProductsPage__content">
+        {(filters.minPrice > 0 ||
+          filters.maxPrice < 100000 ||
+          filters.variations.length > 0) && (
+          <div className="AllProductsPage__status">
+            {totalCount} productos encontrados
+          </div>
+        )}
+          <InfiniteScroll
+            dataLength={products.length}
+            next={() => fetchProducts(page)}
+            hasMore={hasMore}
+            loader={<h4 className="Pagination__status">Cargando...</h4>}
+            endMessage={<p className="Pagination__status">No hay más.</p>}
+          >
+            <div className="row">
+              {products.map((p) => (
+                <div key={p.id} className="col-12 col-md-4 mb-4">
+                  <ProductCard product={p} />
+                </div>
+              ))}
+            </div>
+          </InfiniteScroll>
+        </div>
+      </div>
     </div>
   );
 };

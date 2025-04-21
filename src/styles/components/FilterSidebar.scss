@@ -1,0 +1,124 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+
+.FilterSidebar {
+  padding: 1rem;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  &__range {
+    .slider-outer {
+      position: relative;
+      width: 100%;
+      height: 2.5rem;
+      margin-bottom: 1rem;
+
+      input[type='range'] {
+        pointer-events: none;
+        position: absolute;
+        top: 1rem;
+        left: 0;
+        width: 100%;
+        height: 0.4rem;
+        -webkit-appearance: none;
+        background: transparent;
+        margin: 0;
+
+        &::-webkit-slider-runnable-track {
+          height: 0.4rem;
+          border-radius: 0.2rem;
+          background: #ccc;
+        }
+        &::-webkit-slider-thumb {
+          pointer-events: all;
+          width: 1.2rem;
+          height: 1.2rem;
+          border-radius: 50%;
+          background: colors.$primary-color;
+          border: 2px solid white;
+          -webkit-appearance: none;
+          margin-top: -0.4rem;
+        }
+      }
+
+      .slider-labels {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        span {
+          position: absolute;
+          transform: translateX(-50%);
+          font-size: 0.75rem;
+          background: white;
+          padding: 0 0.25rem;
+        }
+      }
+    }
+  }
+
+  &__options {
+    // Declaraciones antes de reglas anidadas
+    max-height: 200px;
+    overflow-y: auto;
+
+    label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      
+      input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      span {
+        position: relative;
+        padding-left: 1.8rem;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 1rem;
+          height: 1rem;
+          border: 2px solid colors.$primary-color;
+          border-radius: 0.25rem;
+          background: white;
+        }
+      }
+
+      input:checked + span::before {
+        background: colors.$primary-color;
+        content: '✓';
+        color: white;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        text-align: center;
+      }
+    }
+  }
+
+  .btn-apply {
+    width: 100%;
+    background: colors.$primary-color;
+    color: white;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    margin-top: 1rem;
+  }
+
+  @include media.respond-to(tablet) {
+    display: block;
+  }
+}
