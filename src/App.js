@@ -12,12 +12,16 @@ import ProductPage from './pages/ProductPage';
 import LoginPage from './pages/LoginPage';
 import SideCart from './components/SideCart';
 
+import TawkToLoader from './components/TawkToLoader';
+
 const App = () => {
   return (
     <CartProvider> 
       <Router>
         <Header />
         <SideCart /> 
+
+        <TawkToLoader />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/79834yhbdgyt562xa" element={<LoginPage />} />
