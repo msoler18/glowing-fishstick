@@ -139,6 +139,12 @@
   &__quantity-selector {
     margin-bottom: 2rem;
   }
+  &__predictive-quote {
+    margin-bottom: 1rem;
+    strong {
+      color:colors.$primary-color;
+    }
+  }
   &__VariationsHeader {
     display: flex;
     align-items: center;

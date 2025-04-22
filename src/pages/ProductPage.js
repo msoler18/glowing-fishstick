@@ -1,5 +1,3 @@
-// frontend/src/pages/ProductPage.js
-
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -40,6 +38,7 @@ const ProductPage = () => {
   const [imagesLoading, setImagesLoading] = useState(true);
   const [selectedVariation, setSelectedVariation] = useState(null);
   const [selectedQuantity, setSelectedQuantity] = useState(1);
+  const [predictive, setPredictive] = useState(null);
   const [variationError, setVariationError] = useState('');
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
@@ -70,6 +69,30 @@ const ProductPage = () => {
     };
     fetchProduct();
   }, [slug]);
+
+  useEffect(() => {
+    if (!product) return;
+    const fetchEstimate = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const params = {
+          variation: selectedVariation || '',
+          quantity: selectedQuantity,
+        };
+        const { data } = await axios.get(
+          `${API_URL}/products/${slug}/estimate`,
+          {
+            headers: { authorization: token },
+            params,
+          }
+        );
+        setPredictive(data);
+      } catch (err) {
+        console.error('Error fetching estimate:', err);
+      }
+    };
+    fetchEstimate();
+  }, [slug, selectedVariation, selectedQuantity]);
 
   if (loading) return <div>Loading...</div>;
   if (!product) return <div>Product not found</div>;
@@ -197,6 +220,14 @@ const ProductPage = () => {
               />
             </div>
 
+            {predictive && (
+              <p className="ProductPage__predictive-quote">
+                Este producto en esas cantidades tiene un valor aproximado entre{' '}
+                <strong>{predictive.min}</strong> y <strong>{predictive.max}</strong>.{' '}
+                <em>¡No te quedes con la duda: solicita tu cotización ahora y asegura el mejor precio!</em>
+              </p>
+            )}
+
             <div className="ProductPage__cta">
               <Button
                 text="Solicitar una cotización"
@@ -209,7 +240,6 @@ const ProductPage = () => {
         </div>
       </div>
 
-      {/* Tabla de variaciones */}
       <div className="row">
         <div className="ProductPage__VariationsHeader col-12">
           <img

@@ -1,8 +1,6 @@
-// frontend/src/components/FilterSidebar.jsx
 import React, { useState, useEffect, useMemo } from 'react';
 import '../styles/components/FilterSidebar.scss';
 
-// Formateador COP
 const currencyFormatter = new Intl.NumberFormat('es-CO', {
   style: 'currency',
   currency: 'COP',
@@ -29,7 +27,6 @@ const FilterSidebar = ({ initial, onChange }) => {
     setOptions(Array.from(uniq));
   }, [initial.allProducts]);
 
-  // Cálculo de porcentajes para el background track
   const minPercent = useMemo(
     () => ((minPrice - rangeMin) * 100) / (rangeMax - rangeMin),
     [minPrice]
@@ -64,7 +61,6 @@ const FilterSidebar = ({ initial, onChange }) => {
       <h3>Precio</h3>
       <div className="FilterSidebar__range">
         <div className="slider-outer">
-          {/* slider min */}
           <input
             type="range"
             min={rangeMin}
@@ -75,7 +71,6 @@ const FilterSidebar = ({ initial, onChange }) => {
             }
             style={{ background: trackBackground }}
           />
-          {/* slider max */}
           <input
             type="range"
             min={rangeMin}
@@ -86,7 +81,6 @@ const FilterSidebar = ({ initial, onChange }) => {
             }
             style={{ background: trackBackground }}
           />
-          {/* etiquetas sobre los thumbs */}
           <div className="slider-labels">
             <span style={{ left: `${minPercent}%` }}>
               {currencyFormatter.format(minPrice)}
