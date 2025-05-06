@@ -15,6 +15,18 @@ const Megamenu = () => {
     setActiveCategory(null);
   };
 
+  const scrollToDeals = (e) => {
+    e.preventDefault();
+    const target = document.getElementById('deals');
+    if (!target) return;
+    const HEADER_OFFSET = 400;
+    const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+    window.scrollTo({
+      top: elementPosition - HEADER_OFFSET,
+      behavior: 'smooth',
+    });
+  };
+
   // const categories = [
   //   {
   //     name: 'Todo para el hogar',
@@ -186,6 +198,13 @@ const Megamenu = () => {
           </li>
         ))}
       </ul> */}
+      <a
+        href="#deals"
+        className="btn btn-primary mr-5"
+        onClick={scrollToDeals}
+      >
+        Ofertas
+      </a>
       <a
        href="/productos/todos"
        class="btn btn-primary highlighted mr-5">

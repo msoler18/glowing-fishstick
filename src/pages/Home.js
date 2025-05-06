@@ -81,8 +81,16 @@ const Home = () => {
         texts={['💥 ¡OFERTAS IMPERDIBLES! 💥 → Desde 300 pesos','STOCK LIMITADO, NO LO DEJES PASAR','⚡ DESCUENTOS EXCLUSIVOS ⚡']}
       />
       <ProductCarousel
+        id="deals"
+        sectionTitle="Ofertas - 🏆 Favoritos Imperdibles"
+        sectionSubtitle="Productos únicos que encantan y sorprenden."
+        endpoint="deals"
+      />
+      <ProductCarousel
+        id="first-random"
         sectionTitle="Los más vendidos!"
         sectionSubtitle="Elija de nuestra enorme colección personalizable de bolígrafos, vasos y botellas, tecnología y más."
+        endpoint="random-products"
       />
       <SimpleBanner
         totalProducts="4.160"
@@ -90,8 +98,10 @@ const Home = () => {
       >
       </SimpleBanner>
       <ProductCarousel
+        id="second-random"
         sectionTitle="¡Novedades Imperdibles!"
         sectionSubtitle="Descubre nuestra más reciente colección de bolígrafos, vasos, botellas, tecnología y mucho más, listos para personalizar."
+        endpoint="random-products"
       />
       <MasonryGrid/>
       <DualSectionSlider

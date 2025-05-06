@@ -10,14 +10,19 @@ import '../styles/components/ProductCarousel.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
-const ProductCarousel = ({ sectionTitle, sectionSubtitle }) => {
+ const ProductCarousel = ({
+    id,
+    sectionTitle,
+    sectionSubtitle,
+    endpoint,
+   }) => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const token = await login();
-        const response = await axios.get(`${API_URL}/products/random-products`, {
+        const response = await axios.get(`${API_URL}/products/${endpoint}`, {
           headers: {
             Authorization: `${token}`,
           },
@@ -66,7 +71,7 @@ const ProductCarousel = ({ sectionTitle, sectionSubtitle }) => {
   );
 
   return (
-    <div className="ProductCarousel container General__container">
+    <div id={id} className="ProductCarousel container General__container">
       <div class="ProductCarousel__header">
         <div class="ProductCarousel__header--text">
           <h2 className="ProductCarousel__title">

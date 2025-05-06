@@ -1,3 +1,5 @@
+// frontend/src/pages/ProductPage.js
+
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -43,6 +45,7 @@ const ProductPage = () => {
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
 
+  // Fetch product data
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -70,6 +73,7 @@ const ProductPage = () => {
     fetchProduct();
   }, [slug]);
 
+  // Fetch predictive quote
   useEffect(() => {
     if (!product) return;
     const fetchEstimate = async () => {
@@ -92,7 +96,7 @@ const ProductPage = () => {
       }
     };
     fetchEstimate();
-  }, [slug, selectedVariation, selectedQuantity]);
+  }, [slug, selectedVariation, selectedQuantity, product]);
 
   if (loading) return <div>Loading...</div>;
   if (!product) return <div>Product not found</div>;
@@ -112,44 +116,32 @@ const ProductPage = () => {
   };
 
   const handleRequestQuotation = () => {
-    // Solo validamos si realmente hay variaciones
     if (hasVariations && !selectedVariation) {
       setVariationError('Por favor, selecciona una variación antes de cotizar.');
       return;
     }
-    // Si no hay variaciones, enviamos null
     addToCart(product, selectedVariation, selectedQuantity);
   };
 
-  const faqs = [
-    {
-      question: '¿Cómo cuidar adecuadamente este producto?',
-      answer: 'Para cuidar este producto, asegúrate de seguir las instrucciones específicas de lavado y mantenimiento.',
-    },
-    {
-      question: '¿Cuánto tiempo tarda en llegar mi pedido?',
-      answer: 'El tiempo de entrega varía según la ubicación, pero generalmente es entre 5 a 10 días hábiles.',
-    },
-    {
-      question: '¿Puedo personalizar el producto?',
-      answer: 'Sí, ofrecemos opciones de personalización. Por favor, contáctanos para más detalles.',
-    },
-    {
-      question: '¿Qué métodos de pago aceptan?',
-      answer: 'Aceptamos tarjetas de crédito, débito y otros métodos de pago electrónico.',
-    },
-  ];
+  // Determine displayed public price per new rule
+  let displayPublicPrice = null;
+  if (product.warehouse === 'En-stock') {
+    displayPublicPrice = product.warehousePrice;
+  } else if (isAuthenticated) {
+    displayPublicPrice = product.publicPrice;
+  }
 
-  const productDescription = { __html: product.description };
-  const variationHeaderImage =
-    productImages.thumbnails.length > 0
-      ? productImages.thumbnails[0]
-      : '/path/to/placeholder.jpg';
+  const faqs = [
+    { question: '¿Cómo cuidar adecuadamente este producto?', answer: 'Para cuidar este producto, asegúrate de seguir las instrucciones específicas de lavado y mantenimiento.' },
+    { question: '¿Cuánto tiempo tarda en llegar mi pedido?', answer: 'El tiempo de entrega varía según la ubicación, pero generalmente es entre 5 a 10 días hábiles.' },
+    { question: '¿Puedo personalizar el producto?', answer: 'Sí, ofrecemos opciones de personalización. Por favor, contáctanos para más detalles.' },
+    { question: '¿Qué métodos de pago aceptan?', answer: 'Aceptamos tarjetas de crédito, débito y otros métodos de pago electrónico.' },
+  ];
 
   return (
     <div className="ProductPage container">
       <div className="row">
-        {/* Galería */}
+        {/* Gallery */}
         <div className="ProductPage__Gallery col-12 col-lg-6">
           <ProductImageCarousel
             productReference={product.reference}
@@ -158,49 +150,46 @@ const ProductPage = () => {
           />
         </div>
 
-        {/* Información */}
+        {/* Info */}
         <div className="ProductPage__Info col-12 col-lg-6">
           <h1 className="ProductPage__title">{product.title}</h1>
           <span className="ProductPage__reference">{product.reference}</span>
 
-          {isAuthenticated && (
-            <p className="ProductPage__warehouse">
-              <span className="ProductPage__warehouse--title">Bodega:</span>{' '}
-              <span className="ProductPage__warehouse--value">
-                <a href={product.warehouseUrl}>{product.warehouse}</a>
+          {/* Prices */}
+          <div className="ProductPage__price">
+            {displayPublicPrice && (
+              <span className="ProductPage__price--public">
+                <strong>Precio público:</strong> {displayPublicPrice}
               </span>
-            </p>
-          )}
-
-          {isAuthenticated && (
-            <p className="ProductPage__price">
-              {product.publicPrice && <>Precio público: {product.publicPrice}</>}
-              {product.warehousePrice && (
-                <span className="ProductPage__price--warehouse">
-                  Precio bodega: {product.warehousePrice}
-                </span>
-              )}
-            </p>
-          )}
+            )}
+            {isAuthenticated && product.warehousePrice && (
+              <span className="ProductPage__price--warehouse">
+                <strong>Precio bodega:</strong> {product.warehousePrice}
+              </span>
+            )}
+          </div>
 
           <div className="ProductPage__details">
-            {/* Descripción */}
+            {/* Description */}
             <div className="ProductPage__description">
-              <div dangerouslySetInnerHTML={productDescription} />
+              <div dangerouslySetInnerHTML={{ __html: product.description }} />
             </div>
 
-            {/* Empaque */}
-            <div className="ProductPage__packinginfo">
-              <ProductPackagingInfo
-                unitsPerPackage={product.cleanUnitsPerPackage}
-                packageDetails={product.cleanPackage}
-                warehouse={product.warehouse}
-              />
-            </div>
+            {/* Packaging Info */}
+            {product.warehouse !== 'En-stock' && (
+              <div className="ProductPage__packinginfo">
+                <ProductPackagingInfo
+                  unitsPerPackage={product.cleanUnitsPerPackage}
+                  packageDetails={product.cleanPackage}
+                  warehouse={product.warehouse}
+                />
+              </div>
+            )}
 
+            {/* Variations */}
             {hasVariations && (
               <div className="ProductPage__variation-block">
-                <h3 class="h6">Variaciones disponibles</h3>
+                <h3 className="h6">Variaciones disponibles</h3>
                 <VariationSelector
                   variations={product.variations}
                   selectedVariation={selectedVariation}
@@ -212,6 +201,7 @@ const ProductPage = () => {
               </div>
             )}
 
+            {/* Quantity */}
             <div className="ProductPage__quantity-selector">
               <QuantitySelector
                 min={1}
@@ -220,7 +210,8 @@ const ProductPage = () => {
               />
             </div>
 
-            {predictive && (
+            {/* Predictive quote */}
+            {product.warehouse !== 'En-stock' && predictive && (
               <p className="ProductPage__predictive-quote">
                 Este producto en esas cantidades tiene un valor aproximado entre{' '}
                 <strong>{predictive.min}</strong> y <strong>{predictive.max}</strong>.{' '}
@@ -228,6 +219,7 @@ const ProductPage = () => {
               </p>
             )}
 
+            {/* CTA */}
             <div className="ProductPage__cta">
               <Button
                 text="Solicitar una cotización"
@@ -240,10 +232,11 @@ const ProductPage = () => {
         </div>
       </div>
 
+      {/* Variations Table */}
       <div className="row">
         <div className="ProductPage__VariationsHeader col-12">
           <img
-            src={variationHeaderImage}
+            src={productImages.thumbnails[0]}
             alt={product.title}
             className="ProductPage__Variations-image"
           />
@@ -264,11 +257,12 @@ const ProductPage = () => {
         </div>
       </div>
 
-      {/* Productos recomendados */}
+      {/* Recommended Products */}
       <div className="row">
         <ProductCarousel
           sectionTitle="Productos Recomendados"
           sectionSubtitle="Elige entre nuestra enorme colección personalizable de bolígrafos, vasos, botellas, tecnología y mucho más."
+          endpoint="random-products"
         />
       </div>
     </div>

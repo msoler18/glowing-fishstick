@@ -52,14 +52,30 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
               Teléfonos contacto
             </span>
           </div>
-          <div className="header__contact-content dual">
-            <a href="tel:3028593318">
-              302 859 3318
-            </a>
-               -   
-            <a href="tel:3005572000">
-                300 557 2000
-            </a>
+          <div className="header__contact-content">
+            <div className="Single--dual">
+              <a href="tel:3028593318">
+                302 859 3318
+              </a>
+                -   
+              <a href="tel:3005572000">
+                  300 557 2000
+              </a>
+            </div>
+            <div className="Single--dual">
+              <a href="tel:3102368310">
+                310 236 8310
+              </a>
+                -   
+              <a href="tel:3236580129">
+                323 658 0129
+              </a>
+            </div>
+            <div className="Single--single">
+              <a href="tel:3005571857">
+                300 557 1857
+              </a>
+            </div>            
           </div>
         </div> 
         <div className="header__icons col-sm-1">

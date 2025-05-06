@@ -1,11 +1,10 @@
+// frontend/src/components/ProductCard.js
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import useAuth from '../utils/useAuth';
-import enStockLogo from '../assets/logos/logo.svg'; // Importamos el logo
+import enStockLogo from '../assets/logos/logo.svg';
 import defaultImage from '../assets/images/image-not-found.png';
-
 import { truncateString } from '../utils/truncate';
-
 import '../styles/components/ProductCard.scss';
 
 const ProductCard = ({ product }) => {
@@ -13,37 +12,39 @@ const ProductCard = ({ product }) => {
     return null;
   }
 
-  const [thumbnail1, setThumbnail1] = useState(null);
+  const [thumbnail1, setThumbnail1] = useState(defaultImage);
   const [thumbnail2, setThumbnail2] = useState(null);
   const { isAuthenticated } = useAuth();
   const location = useLocation();
 
+  // Genera URLs de las dos imágenes
   const generateImageUrls = (reference, imageCount, warehouse) => {
     const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
     const fixedReference =
-      warehouse === 'PromoOpcion' ? reference.replace(/\s/g, '_') : reference;
+      warehouse === 'PromoOpcion'
+        ? reference.replace(/\s/g, '_')
+        : reference;
     return {
       thumbnail1: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
       thumbnail2: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_2_of_${imageCount}.jpg`,
     };
   };
 
+  // Carga sólo la segunda imagen si hay al menos 2
   useEffect(() => {
-    if (product && product.reference && product.image_count) {
+    if (product.reference && product.image_count) {
       const { thumbnail1, thumbnail2 } = generateImageUrls(
         product.reference,
         product.image_count,
         product.warehouse
       );
       setThumbnail1(thumbnail1);
-      setThumbnail2(thumbnail2);
-    } else {
-      setThumbnail1(defaultImage);
-      setThumbnail2(defaultImage);
+      setThumbnail2(product.image_count > 1 ? thumbnail2 : null);
     }
   }, [product.reference, product.image_count, product.warehouse]);
 
-  const hoverImage = thumbnail2 || thumbnail1;
+  const hasMultipleImages = Boolean(thumbnail2);
+  const hoverImage = hasMultipleImages ? thumbnail2 : thumbnail1;
 
   const handleScrollToTop = () => {
     if (location.pathname.startsWith('/productos')) {
@@ -51,18 +52,38 @@ const ProductCard = ({ product }) => {
     }
   };
 
+  // Nueva lógica de precio:
+  // Si la bodega es "En-stock", mostramos siempre "Precio público" usando warehousePrice.
+  // En otro caso, usamos publicPrice (y sólo si está autenticado)
+  const displayPublicPrice =
+    product.warehouse === 'En-stock'
+      ? product.warehousePrice
+      : (isAuthenticated ? product.publicPrice : null);
+
   return (
     <div className="ProductCard">
       <div className="ProductCard__image">
         <Link to={`/productos/${product.slug}`}>
           <div className="ProductCard__image-wrapper">
+            {/* Badge Oferta si es deal */}
+            {product.type === 'deal' && (
+              <span className="ProductCard__badge">Oferta</span>
+            )}
             <img
               src={thumbnail1}
               alt={product.title || 'Imagen por defecto'}
               className="ProductCard__img"
               onClick={handleScrollToTop}
-              onMouseOver={(e) => (e.currentTarget.src = hoverImage)}
-              onMouseOut={(e) => (e.currentTarget.src = thumbnail1)}
+              onMouseOver={
+                hasMultipleImages
+                  ? (e) => (e.currentTarget.src = hoverImage)
+                  : undefined
+              }
+              onMouseOut={
+                hasMultipleImages
+                  ? (e) => (e.currentTarget.src = thumbnail1)
+                  : undefined
+              }
             />
             <img
               src={enStockLogo}
@@ -79,14 +100,16 @@ const ProductCard = ({ product }) => {
           product.inventoryTotal <= 0 ? ' ProductCard__stock--empty' : ''
         }`}
       >
-        {product.inventoryTotal > 0
-          ? <>
-              <span className="ProductCard__stock--label">Existencias:</span>
-              <span className="ProductCard__stock--value">
-                {product.inventoryTotal.toLocaleString('es-CO')}
-              </span>
-            </>
-          : 'En‑stock: en actualización'}
+        {product.inventoryTotal > 0 ? (
+          <>
+            <span className="ProductCard__stock--label">Existencias:</span>
+            <span className="ProductCard__stock--value">
+              {product.inventoryTotal.toLocaleString('es-CO')}
+            </span>
+          </>
+        ) : (
+          'En-stock: en actualización'
+        )}
       </div>
 
       <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
@@ -95,30 +118,16 @@ const ProductCard = ({ product }) => {
         </h3>
       </Link>
 
-      {isAuthenticated && product.publicPrice && (
+      {/* Mostrar siempre "Precio público" según la nueva lógica */}
+      {displayPublicPrice && (
         <div className="ProductCard__prices">
           <span className="ProductCard__price--public">
-            Precio público: {product.publicPrice}
+            Precio público: {displayPublicPrice}
           </span>
-          {product.warehousePrice && (
-            <span className="ProductCard__price--warehouse">
-              Precio bodega: {product.warehousePrice}
-            </span>
-          )}
         </div>
       )}
 
-      {isAuthenticated && (
-        <p className="ProductCard__warehouse">
-          <span className="ProductCard__warehouse--title">Bodega:</span>
-          <span className="ProductCard__warehouse--value">
-            <a href={product.warehouseUrl} rel="noopener noreferrer" target="_blank">
-              {product.warehouse}
-            </a>
-          </span>
-        </p>
-      )}
-
+      {/* Mantener el footer de cotización */}
       <div className="ProductCard__footer">
         <Link
           to={`/productos/${product.slug}`}
@@ -127,7 +136,6 @@ const ProductCard = ({ product }) => {
         >
           Cotizar
         </Link>
-
       </div>
     </div>
   );

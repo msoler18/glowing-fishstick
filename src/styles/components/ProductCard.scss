@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   min-height: 400px;
-  margin:0 10px;
+  margin: 0 10px;
   background-color: #fff;
   padding: 1rem;
   text-align: center;
@@ -13,27 +13,24 @@
     margin-bottom: 0.5rem;
   }
 
-  &__stock {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:#eeeeee;
-    color:colors.$secondary-color;
-    padding:0.5rem 0;
-    min-height: 2.5rem;
-    max-height: 2.5rem;
-    &--label {
-      font-family: 'UniversPro65Bold';
-    }
-    &--empty {
-      font-size:0.9rem;
-    }
-  }
-
   &__image-wrapper {
     position: relative;
     display: inline-block;
     width: 100%;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: colors.$primary-color;
+    color: #fff;
+    padding: 0.5rem 0.8rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-family: 'UniversPro65Bold';
+    text-transform: uppercase;
+    z-index: 20;
   }
 
   &__img {
@@ -51,16 +48,52 @@
     z-index: 10;
   }
 
+  &__stock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eeeeee;
+    color: colors.$secondary-color;
+    padding: 0.5rem 0;
+    min-height: 2.5rem;
+    max-height: 2.5rem;
+
+    &--label {
+      font-family: 'UniversPro65Bold';
+    }
+    &--empty {
+      font-size: 0.9rem;
+    }
+  }
+
   &__title {
     font-size: 1.1rem;
     margin: 1rem 0;
   }
 
   &__prices {
+    margin-bottom:10px;
     > span {
       display: block;
       &:last-child {
-        margin-top:1rem;
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  &__warehouse {
+    margin: 1rem 0;
+    text-align: center;
+
+    &--title {
+      margin-right: 0.3rem;
+      font-weight: bold;
+    }
+    &--value a {
+      color: colors.$primary-color;
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
       }
     }
   }
@@ -68,21 +101,5 @@
   &__footer {
     margin-top: auto;
     text-align: center;
-  }
-
-  &__warehouse {
-    margin: 1rem 0;
-    text-align: center;
-    &--title {
-      margin-right: 0.3rem;
-      font-weight: bold;
-    }
-    &--value a {
-      color: colors.$primary-color; 
-      text-decoration: none;
-      &:hover {
-        text-decoration: underline;
-      }
-    }
   }
 }
