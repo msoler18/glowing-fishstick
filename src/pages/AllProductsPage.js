@@ -99,13 +99,16 @@ const AllProductsPage = () => {
     ? 'Productos Promocionales Personalizados | Promocionales en Stock Colombia'
     : `Productos Promocionales - Página ${currentPage} de ${totalPages} | Promocionales en Stock`;
     
-  const pageDesc = currentPage === 1
-    ? 'Catálogo completo de productos promocionales personalizables en Colombia. Llaveros, gorras, bolsas, USB, termos y más. Entrega rápida en Bogotá y todo el país. Precios al por mayor.'
-    : `Explora nuestra colección de productos promocionales personalizables. Página ${currentPage} de ${totalPages}. ${totalCount} productos disponibles para personalización con tu logo.`;
+  const canonicalBase = `/productos/todos`;
+  const canonical = currentPageNumber === 1 ? canonicalBase : `${canonicalBase}?page=${currentPageNumber}`;
 
-  const canonical = `/productos/todos?page=${currentPage}`;
-  const prevPageUrl = currentPage > 1 ? `/productos/todos?page=${currentPage - 1}` : null;
-  const nextPageUrl = currentPage < totalPages ? `/productos/todos?page=${currentPage + 1}` : null;
+  const prevPageUrl = currentPageNumber > 1
+    ? (currentPageNumber === 2 ? canonicalBase : `${canonicalBase}?page=${currentPageNumber - 1}`)
+    : null;
+
+  const nextPageUrl = currentPageNumber < totalPages
+    ? `${canonicalBase}?page=${currentPageNumber + 1}`
+    : null;
 
   const ogImage = '/assets/categories/BannerPrincipal.jpeg';
 

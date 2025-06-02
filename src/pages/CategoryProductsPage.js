@@ -141,21 +141,18 @@ const CategoryProductsPage = () => {
     ? seoInfo.description
     : `${seoInfo.description} Página ${currentPage} de ${totalPages}. ${totalCount} productos disponibles.`;
 
-  // URLs canónicas
-  const canonical = subcategoryName
-    ? `/categorias/${categoryName}/${subcategoryName}?page=${currentPage}`
-    : `/categorias/${categoryName}?page=${currentPage}`;
-    
+  const canonicalBase = subcategoryName
+    ? `/categorias/${categoryName}/${subcategoryName}`
+    : `/categorias/${categoryName}`;
+
+  const canonical = currentPage === 1 ? canonicalBase : `${canonicalBase}?page=${currentPage}`;
+
   const prevPageUrl = currentPage > 1
-    ? (subcategoryName 
-        ? `/categorias/${categoryName}/${subcategoryName}?page=${currentPage - 1}`
-        : `/categorias/${categoryName}?page=${currentPage - 1}`)
+    ? (currentPage === 2 ? canonicalBase : `${canonicalBase}?page=${currentPage - 1}`)
     : null;
-    
+
   const nextPageUrl = currentPage < totalPages
-    ? (subcategoryName
-        ? `/categorias/${categoryName}/${subcategoryName}?page=${currentPage + 1}`
-        : `/categorias/${categoryName}?page=${currentPage + 1}`)
+    ? `${canonicalBase}?page=${currentPage + 1}`
     : null;
 
   const ogImage = `/images/categorias/${seoInfo.slug}.jpg`;
