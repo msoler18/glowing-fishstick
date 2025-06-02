@@ -10,6 +10,8 @@ import CategoryProductsPage from './pages/CategoryProductsPage';
 import AllProductsPage from './pages/AllProductsPage';
 import ProductPage from './pages/ProductPage';
 import LoginPage from './pages/LoginPage';
+import NotFound from './pages/NotFound';
+
 import SideCart from './components/SideCart';
 
 import TawkToLoader from './components/TawkToLoader';
@@ -30,6 +32,7 @@ const App = () => {
           <Route path="/categorias/:categoryName/:subcategoryName" element={<CategoryProductsPage />} />
           <Route path="/productos/todos" element={<AllProductsPage />} />
           <Route path="/productos/:slug" element={<ProductPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
       </Router>
