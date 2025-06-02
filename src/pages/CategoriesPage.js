@@ -1,13 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import '../styles/pages/CategoryPage.scss';
-import loadCategoryImages from '../utils/loadCategoriesImages';
+
+import Seo from '../components/Seo';
 import CategoryHeader from '../components/CategoryHeader';
-
-
+import loadCategoryImages from '../utils/loadCategoriesImages';
+import {
+  generateCollectionPageSchema,
+  generateBreadcrumbSchema
+} from '../utils/schemaGenerators';
+import '../styles/pages/CategoryPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
+const SITE_URL = process.env.REACT_APP_SITE_URL || 'https://www.promocionalesenstock.com';
 
 const normalizeSlug = (slug) => {
   return slug.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -17,14 +22,13 @@ const CategoriesPage = () => {
   const [categories, setCategories] = useState([]);
   const categoryImages = loadCategoryImages();
 
+  // 1) Fetch de categorías (+ subcategorías) al montar
   useEffect(() => {
     const fetchCategories = async () => {
       try {
         const token = localStorage.getItem('token');
         const response = await axios.get(`${API_URL}/categories`, {
-          headers: {
-            authorization: token,
-          },
+          headers: { authorization: token },
         });
         setCategories(response.data);
       } catch (error) {
@@ -35,6 +39,7 @@ const CategoriesPage = () => {
     fetchCategories();
   }, []);
 
+  // 2) Agrupar en filas de 4 categorías cada una
   const chunkArray = (array, size) => {
     const result = [];
     for (let i = 0; i < array.length; i += size) {
@@ -42,18 +47,57 @@ const CategoriesPage = () => {
     }
     return result;
   };
-
   const categoryChunks = chunkArray(categories, 4);
+
+  const pageTitle = 'Categorías – Promocionales en Stock';
+  const pageDescription =
+    'Explora nuestra amplia selección de productos promocionales diseñados para satisfacer tus necesidades en cada aspecto de tu vida. Desde artículos para el hogar y herramientas prácticas, hasta tecnología innovadora y soluciones de cuidado personal.';
+  const canonicalUrl = '/categorias';
+  const breadcrumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Categorías', url: '/categorias' },
+  ];
+  const breadcrumbJsonLd = generateBreadcrumbSchema(breadcrumbs);
+  const collectionJsonLd = generateCollectionPageSchema({
+    title: pageTitle,
+    description: pageDescription,
+    url: canonicalUrl,
+    breadcrumbs,
+    currentPage: 1,
+    totalPages: 1,
+  });
+  const additionalMetaTags = [
+    { name: 'robots', content: 'index,follow' },
+    {
+      name: 'keywords',
+      content:
+        'categorías promocionales, productos promocionales, merchandising corporativo, regalos empresariales',
+    },
+    { name: 'author', content: 'Promocionales en Stock' },
+  ];
 
   return (
     <div className="CategoriesPage container">
-      <CategoryHeader
-        title="Categorías"
-        subtitle="Explora nuestra amplia selección de productos diseñados para satisfacer tus necesidades en cada aspecto de tu vida. Desde artículos para el hogar y herramientas prácticas, hasta tecnología innovadora y soluciones de cuidado personal, en nuestra tienda encontrarás
-            todo lo que necesitas para facilitar tu día a día con calidad y estilo."
+      {/* == SEO y JSON-LD == */}
+      <Seo
+        title={pageTitle}
+        description={pageDescription}
+        canonicalUrl={canonicalUrl}
+        prevPageUrl={null}
+        nextPageUrl={null}
+        ogImage="/images/og-default.jpg"
+        ogType="website"
+        jsonLd={collectionJsonLd}
+        additionalMeta={additionalMetaTags}
+        siteUrl={SITE_URL}
       />
-      {categoryChunks.map((chunk, index) => (
-        <div key={index} className="categories-row">
+
+      {/* == Encabezado visual == */}
+      <CategoryHeader title="Categorías" subtitle={pageDescription} />
+
+      {/* == Render de categorías en cuadrícula 4xN == */}
+      {categoryChunks.map((chunk, rowIndex) => (
+        <div key={rowIndex} className="categories-row">
           <div className="row">
             {chunk.map((category) => {
               const imageKey = `${normalizeSlug(category.slug)}.svg`;

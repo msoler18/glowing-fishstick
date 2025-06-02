@@ -1,8 +1,8 @@
-// frontend/src/pages/ProductPage.js
-
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
+
+import Seo from '../components/Seo';
 import ProductImageCarousel from '../components/ProductImageCarousel';
 import VariationSelector from '../components/VariationSelector';
 import QuantitySelector from '../components/QuantitySelector';
@@ -14,10 +14,18 @@ import ProductCarousel from '../components/ProductCarousel';
 import { useCart } from '../context/CartContext';
 import useAuth from '../utils/useAuth';
 
+import {
+  generateWebsiteSchema,
+  generateOrganizationSchema,
+  generateBreadcrumbSchema,
+  generateProductSchema
+} from '../utils/schemaGenerators';
+
 import '../styles/pages/ProductPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
 const S3_BASE_URL = process.env.REACT_APP_S3_BASE_URL || '';
+const SITE_URL = process.env.REACT_APP_SITE_URL || 'https://www.promocionalesenstock.com';
 
 const generateImageUrls = (reference, totalImages = 10, warehouse) => {
   const fixedReference =
@@ -45,7 +53,6 @@ const ProductPage = () => {
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
 
-  // Fetch product data
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -73,7 +80,6 @@ const ProductPage = () => {
     fetchProduct();
   }, [slug]);
 
-  // Fetch predictive quote
   useEffect(() => {
     if (!product) return;
     const fetchEstimate = async () => {
@@ -123,7 +129,6 @@ const ProductPage = () => {
     addToCart(product, selectedVariation, selectedQuantity);
   };
 
-  // Determine displayed public price per new rule
   let displayPublicPrice = null;
   if (product.warehouse === 'En-stock') {
     displayPublicPrice = product.warehousePrice;
@@ -131,15 +136,116 @@ const ProductPage = () => {
     displayPublicPrice = product.publicPrice;
   }
 
+  const pageTitle = `${product.title} | Promocionales en Stock`;
+  const pageDescription =
+    product.description ||
+    `${product.title} - Producto promocional personalizable en Colombia.`;
+  const canonicalUrl = `/productos/${slug}`;
+  // Breadcrumbs: Inicio > [Primera categoría] > Producto
+  const productCategory = product.Categories?.[0] || null;
+  const breadcrumbs = [
+    { name: 'Inicio', url: '/' },
+    productCategory
+      ? {
+          name: productCategory.name,
+          url: `/categorias/${productCategory.slug}`,
+        }
+      : null,
+    { name: product.title, url: canonicalUrl },
+  ].filter(Boolean);
+  const breadcrumbJsonLd = generateBreadcrumbSchema(breadcrumbs);
+
+  const productJsonLd = generateProductSchema({
+    id: product.id,
+    slug: product.slug,
+    name: product.title,
+    description: product.description,
+    images: productImages.fullSize,
+    sku: product.reference,
+    mpn: product.reference,
+    brand: product.brand || 'Promocionales en Stock',
+    manufacturer: product.manufacturer || 'Promocionales en Stock',
+    price: product.price?.Precio || '0',
+    rating: product.rating || null,
+    stock: product.stock || 0,
+    category: productCategory ? productCategory.name : 'Productos Promocionales',
+    variations: product.variations || [],
+    minQuantity: product.cleanUnitsPerPackage || 1,
+  });
+
+  const jsonLdSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      generateWebsiteSchema(),
+      generateOrganizationSchema(),
+      breadcrumbJsonLd,
+      productJsonLd,
+    ],
+  };
+
+  const additionalMetaTags = [
+    { name: 'robots', content: 'index,follow,max-image-preview:large' },
+    { name: 'keywords', content: product.title },
+    { name: 'author', content: 'Promocionales en Stock' },
+    { name: 'geo.region', content: 'CO-DC' },
+    { name: 'geo.placename', content: 'Bogotá' },
+  ];
+
   const faqs = [
-    { question: '¿Cómo cuidar adecuadamente este producto?', answer: 'Para cuidar este producto, asegúrate de seguir las instrucciones específicas de lavado y mantenimiento.' },
-    { question: '¿Cuánto tiempo tarda en llegar mi pedido?', answer: 'El tiempo de entrega varía según la ubicación, pero generalmente es entre 5 a 10 días hábiles.' },
-    { question: '¿Puedo personalizar el producto?', answer: 'Sí, ofrecemos opciones de personalización. Por favor, contáctanos para más detalles.' },
-    { question: '¿Qué métodos de pago aceptan?', answer: 'Aceptamos tarjetas de crédito, débito y otros métodos de pago electrónico.' },
+    {
+      question: '¿Cómo cuidar adecuadamente este producto?',
+      answer:
+        'Para cuidar este producto, asegúrate de seguir las instrucciones específicas de lavado y mantenimiento.',
+    },
+    {
+      question: '¿Cuánto tiempo tarda en llegar mi pedido?',
+      answer:
+        'El tiempo de entrega varía según la ubicación, pero generalmente es entre 5 a 10 días hábiles.',
+    },
+    {
+      question: '¿Puedo personalizar el producto?',
+      answer: 'Sí, ofrecemos opciones de personalización. Por favor, contáctanos para más detalles.',
+    },
+    {
+      question: '¿Qué métodos de pago aceptan?',
+      answer:
+        'Aceptamos tarjetas de crédito, débito y otros métodos de pago electrónico.',
+    },
   ];
 
   return (
     <div className="ProductPage container">
+      {/* == SEO Component == */}
+      <Seo
+        title={pageTitle}
+        description={pageDescription}
+        canonicalUrl={canonicalUrl}
+        prevPageUrl={null}
+        nextPageUrl={null}
+        ogImage={productImages.fullSize[0] || '/images/og-default.jpg'}
+        ogType="product"
+        jsonLd={jsonLdSchema}
+        additionalMeta={additionalMetaTags}
+        siteUrl={SITE_URL}
+      />
+
+      {/* == Microdata fallback invisible == */}
+      <div
+        itemScope
+        itemType="https://schema.org/Product"
+        style={{ display: 'none' }}
+        aria-hidden="true"
+      >
+        <meta itemProp="name" content={product.title} />
+        <meta itemProp="description" content={pageDescription} />
+        <meta itemProp="sku" content={product.reference} />
+        <meta
+          itemProp="url"
+          content={`${SITE_URL}${canonicalUrl}`}
+        />
+      </div>
+
+      {/* == Contenido principal == */}
       <div className="row">
         {/* Gallery */}
         <div className="ProductPage__Gallery col-12 col-lg-6">
