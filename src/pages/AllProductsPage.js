@@ -5,6 +5,7 @@ import axios from 'axios';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import Seo            from '../components/Seo';            // <---- nuestro nuevo componente SEO
 import ProductCard    from '../components/ProductCard';
 import CategoryHeader from '../components/CategoryHeader';
 import FilterSidebar  from '../components/FilterSidebar';
@@ -32,7 +33,7 @@ const AllProductsPage = () => {
   });
   const [showModal, setShowModal] = useState(false);
 
-  
+  // 1) Traer todos los productos (limit 1000) para poblar filtros
   useEffect(() => {
     axios.get(`${API_URL}/products/all`, {
       headers: { authorization: localStorage.getItem('token') },
@@ -46,14 +47,19 @@ const AllProductsPage = () => {
     });
   }, []);
 
+  // 2) Si cambian filtros, reiniciar paginación y URL
   useEffect(() => {
     setProducts([]);
     setPage(1);
     setHasMore(true);
+
+    // Forzamos la query string a page=1
     navigate(`/productos/todos?page=1`, { replace: true });
+
     fetchProducts(1, filters);
   }, [filters]);
 
+  // Observer para infinite scroll
   const observer = useRef();
   const lastProductRef = useCallback(node => {
     if (observer.current) observer.current.disconnect();
@@ -65,6 +71,7 @@ const AllProductsPage = () => {
     if (node) observer.current.observe(node);
   }, [hasMore, page, filters]);
 
+  // Función para pedir productos paginados y actualizar URL
   const fetchProducts = async (pageNumber, f = filters) => {
     try {
       const response = await axios.get(`${API_URL}/products/all`, {
@@ -86,15 +93,61 @@ const AllProductsPage = () => {
       const nextPage = pageNumber + 1;
       setPage(nextPage);
 
+      // Actualizamos la query string sin recargar la página
       navigate(`/productos/todos?page=${pageNumber}`, { replace: true });
-
     } catch (error) {
       console.error('Error fetching products:', error);
     }
   };
 
+  // ─────────────────────────────────────────────────────────────────────
+  // === SEO dinámico con <Seo> ===
+  // ─────────────────────────────────────────────────────────────────────
+  const currentPage = Math.max(initialPageFromQuery, page - 1);
+
+  // 2a) Definimos metadatos básicos
+  const pageTitle   = `Todos los productos – Página ${currentPage}`;
+  const pageDesc    = `Catálogo completo de productos promocionales. Página ${currentPage}.`;
+  const canonical   = `/productos/todos?page=${currentPage}`;
+  const prevPageUrl = currentPage > 1
+    ? `/productos/todos?page=${currentPage - 1}`
+    : null;
+  const nextPageUrl = hasMore
+    ? `/productos/todos?page=${currentPage + 1}`
+    : null;
+
+  // 2b) Creamos un JSON-LD simple de tipo ItemList para paginación:
+  //     Esto ayuda a Google a entender que es una lista paginada
+  const itemListElements = products.map((p, index) => ({
+    '@type': 'ListItem',
+    position: index + 1 + (currentPage - 1) * 12, // número secuencial en toda la lista
+    url: `${canonical}#producto-${p.id}`,        // ancla opcional
+  }));
+
+  const paginationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: itemListElements
+  };
+
   return (
     <div className="AllProductsPage container">
+      {/* Inyectamos todos los metadatos SEO con nuestro componente Seo */}
+      <Seo
+        title={pageTitle}
+        description={pageDesc}
+        canonicalUrl={canonical}
+        prevPageUrl={prevPageUrl}
+        nextPageUrl={nextPageUrl}
+        ogImage=""           // aquí podrías pasar una imagen genérica si la tuvieras
+        ogType="website"
+        jsonLd={paginationJsonLd}
+        additionalMeta={[
+          { name: 'robots', content: 'index,follow' },
+          // aquí podrías agregar más meta tags (keywords, author, etc.)
+        ]}
+      />
+
       <CategoryHeader
         title="Todos los productos"
         subtitle="Descubre nuestra selección..."
