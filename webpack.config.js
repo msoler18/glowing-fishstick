@@ -4,7 +4,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const Dotenv = require('dotenv-webpack');
 const TerserPlugin = require('terser-webpack-plugin');
-const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
+// const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 
 module.exports = (env, argv) => {
   const isProduction = argv.mode === 'production';
@@ -15,7 +15,7 @@ module.exports = (env, argv) => {
       path: path.resolve(__dirname, 'dist'),
       filename: isProduction ? '[name].[contenthash].js' : '[name].js',
       publicPath: '/',
-      clean: true,
+      clean: true
     },
     devtool: isProduction ? 'source-map' : 'inline-source-map',
     module: {
@@ -23,34 +23,34 @@ module.exports = (env, argv) => {
         {
           test: /\.jsx?$/,
           exclude: /node_modules/,
-          use: 'babel-loader',
+          use: 'babel-loader'
         },
         {
           test: /\.s?css$/,
           use: [
             isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
             'css-loader',
-            'sass-loader',
-          ],
+            'sass-loader'
+          ]
         },
         {
           test: /\.(png|jpe?g|gif|svg|webp)$/i,
           type: 'asset/resource',
           generator: {
-            filename: 'assets/images/[name][ext][query]',
-          },
+            filename: 'assets/images/[name][ext][query]'
+          }
         },
         {
           test: /\.(woff(2)?|eot|ttf|otf)$/,
           type: 'asset/resource',
           generator: {
-            filename: 'assets/fonts/[name][ext][query]',
-          },
-        },
-      ],
+            filename: 'assets/fonts/[name][ext][query]'
+          }
+        }
+      ]
     },
     resolve: {
-      extensions: ['.js', '.jsx'],
+      extensions: ['.js', '.jsx']
     },
     optimization: {
       minimize: isProduction,
@@ -58,14 +58,14 @@ module.exports = (env, argv) => {
         new TerserPlugin({
           terserOptions: {
             compress: {
-              drop_console: true,
-            },
-          },
-        }),
+              drop_console: true
+            }
+          }
+        })
       ],
       splitChunks: {
-        chunks: 'all',
-      },
+        chunks: 'all'
+      }
     },
     plugins: [
       new HtmlWebpackPlugin({
@@ -73,26 +73,27 @@ module.exports = (env, argv) => {
         favicon: './public/favicon.ico'
       }),
       new MiniCssExtractPlugin({
-        filename: isProduction ? '[name].[contenthash].css' : '[name].css',
+        filename: isProduction ? '[name].[contenthash].css' : '[name].css'
       }),
       new Dotenv({
-        path: './.env', // Ruta al archivo .env
-        safe: false, // Opcional: Si tienes un .env.example
-        systemvars: true, // No carga variables de entorno del sistema
+        path: './.env',       // Lee las variables desde .env en la raíz
+        safe: false,          // Si tuvieras .env.example, podrías poner true y definirlo
+        systemvars: true      // Inyecta también variables del entorno del sistema
       })
+      // Si quieres analizar el bundle, descomenta estas líneas:
       // new BundleAnalyzerPlugin({
-      //   analyzerMode: 'static', // Genera un archivo HTML con el análisis
-      //   openAnalyzer: false,    // Abre automáticamente el análisis en el navegador
+      //   analyzerMode: 'static',
+      //   openAnalyzer: false
       // })
     ],
     devServer: {
       static: {
-        directory: path.join(__dirname, 'public'),
+        directory: path.join(__dirname, 'public')
       },
-      historyApiFallback: true, // Soporta React Router
+      historyApiFallback: true, // Imprescindible para React Router v6 con BrowserRouter
       compress: true,
       port: 2000,
-      open: true,
-    },
+      open: true
+    }
   };
 };

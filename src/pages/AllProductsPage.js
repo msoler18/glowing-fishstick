@@ -1,42 +1,69 @@
-import React, { useEffect, useState } from 'react';
+// src/pages/AllProductsPage.jsx
+
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import axios from 'axios';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import ProductCard   from '../components/ProductCard';
+import { useLocation, useNavigate } from 'react-router-dom';
+
+import ProductCard    from '../components/ProductCard';
 import CategoryHeader from '../components/CategoryHeader';
-import FilterSidebar from '../components/FilterSidebar';
-import FilterModal   from '../components/FilterModal';
+import FilterSidebar  from '../components/FilterSidebar';
+import FilterModal    from '../components/FilterModal';
 import '../styles/pages/AllProductsPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
 const AllProductsPage = () => {
-  const [allProducts, setAllProducts] = useState([]);     // para poblar opciones de filtro
-  const [products, setProducts] = useState([]);           // página actual
-  const [page, setPage]       = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const [totalCount, setTotalCount] = useState(0);
+  const navigate = useNavigate();
+  const { search } = useLocation();
+  const query     = new URLSearchParams(search);
+  const initialPageFromQuery = parseInt(query.get('page'), 10) || 1;
 
-  // filtros
+  const [allProducts, setAllProducts] = useState([]);  
+  const [products, setProducts]       = useState([]); 
+  const [page, setPage]               = useState(initialPageFromQuery);
+  const [hasMore, setHasMore]         = useState(true);
+  const [totalCount, setTotalCount]   = useState(0);
+
   const [filters, setFilters] = useState({
-    minPrice: 0, maxPrice: 1000000, variations: []
+    minPrice: 0,
+    maxPrice: 1000000,
+    variations: []
   });
   const [showModal, setShowModal] = useState(false);
 
-  // 1) Cargar sin filtros todas las páginas (sólo al montar) para poblar
+  
   useEffect(() => {
     axios.get(`${API_URL}/products/all`, {
       headers: { authorization: localStorage.getItem('token') },
-      params: { page: 1, limit: 1000 }  // límite alto para poblar sidebar
-    }).then(({ data }) => {
+      params: { page: 1, limit: 1000 }
+    })
+    .then(({ data }) => {
       setAllProducts(data.products);
+    })
+    .catch(err => {
+      console.error('Error fetching all products for filters:', err);
     });
   }, []);
 
-  // 2) Cada vez que cambian filtros o page, recargar
   useEffect(() => {
-    setProducts([]); setPage(1); setHasMore(true);
+    setProducts([]);
+    setPage(1);
+    setHasMore(true);
+    navigate(`/productos/todos?page=1`, { replace: true });
     fetchProducts(1, filters);
   }, [filters]);
+
+  const observer = useRef();
+  const lastProductRef = useCallback(node => {
+    if (observer.current) observer.current.disconnect();
+    observer.current = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && hasMore) {
+        fetchProducts(page, filters);
+      }
+    });
+    if (node) observer.current.observe(node);
+  }, [hasMore, page, filters]);
 
   const fetchProducts = async (pageNumber, f = filters) => {
     try {
@@ -51,10 +78,16 @@ const AllProductsPage = () => {
         }
       });
       const { products: newProducts, totalPages, totalCount } = response.data;
-      setProducts((prev) => [...prev, ...newProducts]);
+
+      setProducts(prev => [...prev, ...newProducts]);
       setTotalCount(totalCount);
       setHasMore(pageNumber < totalPages);
-      setPage(pageNumber + 1);
+
+      const nextPage = pageNumber + 1;
+      setPage(nextPage);
+
+      navigate(`/productos/todos?page=${pageNumber}`, { replace: true });
+
     } catch (error) {
       console.error('Error fetching products:', error);
     }
@@ -67,7 +100,7 @@ const AllProductsPage = () => {
         subtitle="Descubre nuestra selección..."
       />
 
-      {/* Botón móvil */}
+      {/* Botón móvil para filtros */}
       <button
         className="AllProductsPage__mobile-filter-btn"
         onClick={() => setShowModal(true)}
@@ -91,26 +124,46 @@ const AllProductsPage = () => {
         </div>
 
         <div className="col-9 AllProductsPage__content">
-        {(filters.minPrice > 0 ||
-          filters.maxPrice < 100000 ||
-          filters.variations.length > 0) && (
-          <div className="AllProductsPage__status">
-            {totalCount} productos encontrados
-          </div>
-        )}
+          {(filters.minPrice > 0 ||
+            filters.maxPrice < 1000000 ||
+            filters.variations.length > 0
+          ) && (
+            <div className="AllProductsPage__status">
+              {totalCount} productos encontrados
+            </div>
+          )}
+
           <InfiniteScroll
             dataLength={products.length}
-            next={() => fetchProducts(page)}
+            next={() => fetchProducts(page, filters)}
             hasMore={hasMore}
             loader={<h4 className="Pagination__status">Cargando...</h4>}
-            endMessage={<p className="Pagination__status">No hay productos disponibles.</p>}
+            endMessage={
+              <p className="Pagination__status">
+                No hay productos disponibles.
+              </p>
+            }
           >
             <div className="row">
-              {products.map((p) => (
-                <div key={p.id} className="col-12 col-md-4 mb-4">
-                  <ProductCard product={p} />
-                </div>
-              ))}
+              {products.map((p, index) => {
+                if (index + 1 === products.length) {
+                  return (
+                    <div
+                      ref={lastProductRef}
+                      key={p.id}
+                      className="col-12 col-md-4 mb-4"
+                    >
+                      <ProductCard product={p} />
+                    </div>
+                  );
+                } else {
+                  return (
+                    <div key={p.id} className="col-12 col-md-4 mb-4">
+                      <ProductCard product={p} />
+                    </div>
+                  );
+                }
+              })}
             </div>
           </InfiniteScroll>
         </div>
