@@ -29,8 +29,8 @@ export const generateOrganizationSchema = () => ({
   logo: {
     '@type': 'ImageObject',
     '@id': `${SITE_URL}/#logo`,
-    url: `${SITE_URL}/images/logo.png`,
-    contentUrl: `${SITE_URL}/images/logo.png`,
+    url: `${SITE_URL}/assets/images/logo.svg`,
+    contentUrl: `${SITE_URL}/assets/images/logo.svg`,
     width: 250,
     height: 60,
     caption: 'Promocionales en Stock'
@@ -40,7 +40,7 @@ export const generateOrganizationSchema = () => ({
   },
   contactPoint: [{
     '@type': 'ContactPoint',
-    telephone: '+57-1-XXX-XXXX',
+    telephone: '302 859 3318 - 300 557 2000 - 300 557 1857',
     contactType: 'sales',
     contactOption: 'TollFree',
     areaServed: 'CO',
@@ -48,10 +48,10 @@ export const generateOrganizationSchema = () => ({
   }],
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Tu dirección',
+    streetAddress: 'Cl. 75 #13-51, Chapinero, Bogotá',
     addressLocality: 'Bogotá',
     addressRegion: 'Bogotá D.C.',
-    postalCode: '110111',
+    postalCode: '110231',
     addressCountry: 'CO'
   },
   sameAs: [
@@ -68,7 +68,6 @@ export const generateOrganizationSchema = () => ({
   }]
 });
 
-// Schema de breadcrumb
 export const generateBreadcrumbSchema = (items) => ({
   '@type': 'BreadcrumbList',
   '@id': `${SITE_URL}${items[items.length - 1].url}#breadcrumb`,
