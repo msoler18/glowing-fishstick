@@ -88,7 +88,6 @@ const dualSlidesData = [
 ];
 
 const Home = () => {
-  // SEO variables para Home
   const pageTitle = 'Promocionales en Stock – Inicio';
   const pageDescription =
     'Catálogo de productos promocionales personalizados en Colombia. Merchandising corporativo, regalos empresariales y artículos publicitarios.';

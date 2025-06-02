@@ -23,42 +23,29 @@ const CategoryProductsPage = () => {
   const { search } = useLocation();
   const query = new URLSearchParams(search);
 
-  // 1) Leemos el valor inicial de ?page= o asumimos 1
   const initialPageFromQuery = parseInt(query.get('page'), 10) || 1;
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // Estados de datos y paginación
-  // ──────────────────────────────────────────────────────────────────────────
-  const [products, setProducts] = useState([]);   // Lista acumulada de productos
+  const [products, setProducts] = useState([]);   
   const [page, setPage] = useState(initialPageFromQuery);
   const [hasMore, setHasMore] = useState(true);
   const [sortOrder, setSortOrder] = useState('');
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // 2) Cada vez que cambian category/subcategory o el orden de sort
-  //    reseteamos la lista y arrancamos en página 1
-  // ──────────────────────────────────────────────────────────────────────────
   useEffect(() => {
     setProducts([]);
     setPage(1);
     setHasMore(true);
     setTotalCount(0);
 
-    // Actualizamos la query string a page=1
     const basePath = subcategoryName
       ? `/categorias/${categoryName}/${subcategoryName}`
       : `/categorias/${categoryName}`;
     navigate(`${basePath}?page=1`, { replace: true });
 
-    // Disparamos el primer fetch
     fetchProducts(1, sortOrder);
   }, [categoryName, subcategoryName, sortOrder]);
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // Observer para infinite scroll (último producto en pantalla)
-  // ──────────────────────────────────────────────────────────────────────────
   const observer = useRef();
   const lastRef = useCallback(node => {
     if (observer.current) observer.current.disconnect();
@@ -71,16 +58,13 @@ const CategoryProductsPage = () => {
     if (node) observer.current.observe(node);
   }, [hasMore, page, sortOrder, loading]);
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // fetchProducts: solicita la página `pageNumber` al backend y actualiza URL
-  // ──────────────────────────────────────────────────────────────────────────
+
   const fetchProducts = async (pageNumber, order = '') => {
     if (loading) return;
     setLoading(true);
     
     try {
       const token = localStorage.getItem('token');
-      // Construimos el endpoint sin query en la URL (la query la pasamos por params):
       const baseEndpoint = subcategoryName
         ? `${API_URL}/categories/${categoryName}/${subcategoryName}/products`
         : `${API_URL}/categories/${categoryName}/products`;
@@ -99,13 +83,11 @@ const CategoryProductsPage = () => {
         p => p && p.reference && p.title
       );
 
-      // Acumulamos la página actual
       setProducts(prev => [...prev, ...validProducts]);
       setHasMore(pageNumber < totalPages);
       setPage(pageNumber + 1);
       setTotalCount(total || validProducts.length);
 
-      // Actualizamos la query string en la barra de direcciones
       const basePath = subcategoryName
         ? `/categorias/${categoryName}/${subcategoryName}`
         : `/categorias/${categoryName}`;
@@ -118,16 +100,10 @@ const CategoryProductsPage = () => {
     }
   };
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // Handler para cuando cambia el sort order (desde SortDropdown)
-  // ──────────────────────────────────────────────────────────────────────────
   const handleSortChange = (order) => {
     setSortOrder(order);
   };
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // Obtener título dinámico de la página (nombre de category/subcategory)
-  // ──────────────────────────────────────────────────────────────────────────
   const getPageTitle = () => {
     if (products.length > 0) {
       const firstProduct = products[0];
@@ -139,9 +115,6 @@ const CategoryProductsPage = () => {
     return (subcategoryName || categoryName).replace(/-/g, ' ');
   };
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // Para agrupar productos en filas de 4 (grilla)
-  // ──────────────────────────────────────────────────────────────────────────
   const chunkArray = (arr, size) => {
     const result = [];
     for (let i = 0; i < arr.length; i += size) {
@@ -155,16 +128,11 @@ const CategoryProductsPage = () => {
   );
   const productChunks = chunkArray(filteredProducts, 4);
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // === CONFIGURACIÓN SEO MEJORADA ===
-  // ──────────────────────────────────────────────────────────────────────────
   const currentPage = Math.max(initialPageFromQuery, page - 1);
   const totalPages = Math.ceil(totalCount / 12) || 1;
   
-  // Obtener información SEO de la categoría desde el utility
   const seoInfo = getCategorySeoInfo(categoryName, subcategoryName);
   
-  // Títulos y descripciones optimizados
   const pageTitle = currentPage === 1 
     ? `${seoInfo.title} | Promocionales en Stock`
     : `${seoInfo.title} - Página ${currentPage} de ${totalPages} | Promocionales en Stock`;
@@ -190,13 +158,10 @@ const CategoryProductsPage = () => {
         : `/categorias/${categoryName}?page=${currentPage + 1}`)
     : null;
 
-  // Imagen OG (podrías tener una imagen específica por categoría)
   const ogImage = `/images/categorias/${seoInfo.slug}.jpg`;
 
-  // Breadcrumbs usando el utility
   const breadcrumbs = generateCategoryBreadcrumbs(categoryName, subcategoryName);
 
-  // Schema.org completo
   const jsonLdSchema = generateFullProductPageSchema({
     products: filteredProducts,
     currentPage,
@@ -208,7 +173,6 @@ const CategoryProductsPage = () => {
     breadcrumbs
   });
 
-  // Meta tags adicionales
   const additionalMetaTags = [
     { name: 'robots', content: 'index,follow,max-image-preview:large' },
     { name: 'keywords', content: seoInfo.keywords },
@@ -257,7 +221,7 @@ const CategoryProductsPage = () => {
       <CategoryTags />
 
       {/* Breadcrumbs visibles para UX */}
-      <nav aria-label="Breadcrumb" className="breadcrumb-nav">
+      {/* <nav aria-label="Breadcrumb" className="breadcrumb-nav">
         <ol className="breadcrumb">
           {breadcrumbs.map((crumb, index) => (
             <li key={index} className="breadcrumb-item">
@@ -269,7 +233,7 @@ const CategoryProductsPage = () => {
             </li>
           ))}
         </ol>
-      </nav>
+      </nav> */}
 
       <div className="CategoryProductsPage__sortbar">
         {/* Contador de resultados */}
@@ -281,7 +245,7 @@ const CategoryProductsPage = () => {
             <span> - Página {currentPage} de {totalPages}</span>
           )}
         </div>
-        <SortDropdown onChange={handleSortChange} />
+        {/* <SortDropdown onChange={handleSortChange} /> */}
       </div>
 
       <div className="CategoryProductsPage__results row">

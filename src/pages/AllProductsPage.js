@@ -33,7 +33,6 @@ const AllProductsPage = () => {
   });
   const [showModal, setShowModal] = useState(false);
 
-  // Traer todos los productos para filtros
   useEffect(() => {
     axios.get(`${API_URL}/products/all`, {
       headers: { authorization: localStorage.getItem('token') },
@@ -178,7 +177,7 @@ const AllProductsPage = () => {
       />
 
       {/* Breadcrumbs visibles para UX */}
-      <nav aria-label="Breadcrumb" className="breadcrumb-nav">
+      {/* <nav aria-label="Breadcrumb" className="breadcrumb-nav">
         <ol className="breadcrumb">
           {breadcrumbs.map((crumb, index) => (
             <li key={index} className="breadcrumb-item">
@@ -190,7 +189,7 @@ const AllProductsPage = () => {
             </li>
           ))}
         </ol>
-      </nav>
+      </nav> */}
 
       {/* Botón móvil para filtros */}
       <button

@@ -141,7 +141,6 @@ const ProductPage = () => {
     product.description ||
     `${product.title} - Producto promocional personalizable en Colombia.`;
   const canonicalUrl = `/productos/${slug}`;
-  // Breadcrumbs: Inicio > [Primera categoría] > Producto
   const productCategory = product.Categories?.[0] || null;
   const breadcrumbs = [
     { name: 'Inicio', url: '/' },
