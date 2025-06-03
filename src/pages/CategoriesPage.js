@@ -49,7 +49,7 @@ const CategoriesPage = () => {
   };
   const categoryChunks = chunkArray(categories, 4);
 
-  const pageTitle = 'Categorías – Promocionales en Stock';
+  const pageTitle = 'Categorías – Promocionales en Stock – Catálogo de productos promocionales personalizados en Colombia.';
   const pageDescription =
     'Explora nuestra amplia selección de productos promocionales diseñados para satisfacer tus necesidades en cada aspecto de tu vida. Desde artículos para el hogar y herramientas prácticas, hasta tecnología innovadora y soluciones de cuidado personal.';
   const canonicalUrl = '/categorias';
