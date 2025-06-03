@@ -127,13 +127,16 @@ const CategoriesPage = () => {
                                 ? 'subcategory-todos'
                                 : ''
                             }
+                            aria-label={`Ver detalles de ${subcategory.name}`}
                           >
                             {subcategory.name}
                           </Link>
                         </li>
                       ))}
                       <li>
-                        <Link to={`/categorias/${category.slug}`}>Todos</Link>
+                        <Link 
+                        to={`/categorias/${category.slug}`}
+                        aria-label={`Ver detalles de ${category.name}`}>Todos</Link>
                       </li>
                     </ul>
                   </div>

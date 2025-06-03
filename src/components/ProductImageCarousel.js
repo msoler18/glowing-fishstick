@@ -61,6 +61,7 @@ const ProductImageCarousel = ({ productReference, thumbnails = [], fullSize = []
               alt={`Thumbnail ${index + 1}`}
               onClick={() => handleThumbnailClick(index)}
               className="ProductImageCarousel__thumbnail"
+              loading="lazy"
             />
           ))}
         </div>
@@ -74,6 +75,7 @@ const ProductImageCarousel = ({ productReference, thumbnails = [], fullSize = []
               alt="Selected Product"
               className="ProductImageCarousel__main-image"
               onClick={openModal}
+              loading="lazy"
             />
             <button
               className="ProductImageCarousel__zoom-button"

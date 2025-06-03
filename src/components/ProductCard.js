@@ -63,7 +63,9 @@ const ProductCard = ({ product }) => {
   return (
     <div className="ProductCard">
       <div className="ProductCard__image">
-        <Link to={`/productos/${product.slug}`}>
+        <Link 
+          to={`/productos/${product.slug}`}
+          aria-label={`Ver detalles de ${product.title}`}>
           <div className="ProductCard__image-wrapper">
             {/* Badge Oferta si es deal */}
             {product.type === 'deal' && (
@@ -84,6 +86,7 @@ const ProductCard = ({ product }) => {
                   ? (e) => (e.currentTarget.src = thumbnail1)
                   : undefined
               }
+              loading="lazy"
             />
             <img
               src={enStockLogo}

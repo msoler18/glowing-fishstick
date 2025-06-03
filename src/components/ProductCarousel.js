@@ -81,7 +81,8 @@ const API_URL = process.env.REACT_APP_API_URL;
             {sectionSubtitle}
           </p>
         </div>
-        <a href="/productos/todos" className="btn btn-secondary">
+        <a 
+          href="/productos/todos" className="btn btn-secondary">
           Ver productos
         </a>
       </div>

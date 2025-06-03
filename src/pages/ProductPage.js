@@ -1,3 +1,5 @@
+// src/pages/ProductPage.jsx
+
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -20,6 +22,7 @@ import {
   generateBreadcrumbSchema,
   generateProductSchema
 } from '../utils/schemaGenerators';
+import { generateFaqPageSchema } from '../utils/faqSchema';
 
 import '../styles/pages/ProductPage.scss';
 
@@ -53,6 +56,7 @@ const ProductPage = () => {
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
 
+  // 1) Fetch product data
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -80,6 +84,7 @@ const ProductPage = () => {
     fetchProduct();
   }, [slug]);
 
+  // 2) Fetch predictive quote when variation or quantity changes
   useEffect(() => {
     if (!product) return;
     const fetchEstimate = async () => {
@@ -108,6 +113,7 @@ const ProductPage = () => {
   if (!product) return <div>Product not found</div>;
   if (imagesLoading) return <div>Loading images...</div>;
 
+  // Variaciones
   const hasVariations =
     (Array.isArray(product.variations) && product.variations.length > 0) ||
     (!Array.isArray(product.variations) && product.variations && Object.keys(product.variations).length > 0);
@@ -129,6 +135,7 @@ const ProductPage = () => {
     addToCart(product, selectedVariation, selectedQuantity);
   };
 
+  // Precio a mostrar
   let displayPublicPrice = null;
   if (product.warehouse === 'En-stock') {
     displayPublicPrice = product.warehousePrice;
@@ -136,11 +143,14 @@ const ProductPage = () => {
     displayPublicPrice = product.publicPrice;
   }
 
+  // Construcción de metadatos SEO
   const pageTitle = `${product.title} | Promocionales en Stock`;
   const pageDescription =
     product.description ||
     `${product.title} - Producto promocional personalizable en Colombia.`;
   const canonicalUrl = `/productos/${slug}`;
+
+  // Breadcrumbs
   const productCategory = product.Categories?.[0] || null;
   const breadcrumbs = [
     { name: 'Inicio', url: '/' },
@@ -154,6 +164,7 @@ const ProductPage = () => {
   ].filter(Boolean);
   const breadcrumbJsonLd = generateBreadcrumbSchema(breadcrumbs);
 
+  // Esquema de producto (schema.org/Product)
   const productJsonLd = generateProductSchema({
     id: product.id,
     slug: product.slug,
@@ -172,24 +183,7 @@ const ProductPage = () => {
     minQuantity: product.cleanUnitsPerPackage || 1,
   });
 
-  const jsonLdSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      generateWebsiteSchema(),
-      generateOrganizationSchema(),
-      breadcrumbJsonLd,
-      productJsonLd,
-    ],
-  };
-
-  const additionalMetaTags = [
-    { name: 'robots', content: 'index,follow,max-image-preview:large' },
-    { name: 'keywords', content: product.title },
-    { name: 'author', content: 'Promocionales en Stock' },
-    { name: 'geo.region', content: 'CO-DC' },
-    { name: 'geo.placename', content: 'Bogotá' },
-  ];
-
+  // Preguntas frecuentes para FAQPage schema
   const faqs = [
     {
       question: '¿Cómo cuidar adecuadamente este producto?',
@@ -212,6 +206,30 @@ const ProductPage = () => {
     },
   ];
 
+  // Construir esquema JSON-LD para FAQPage (pasa directamente el arreglo `faqs`)
+  const faqJsonLdBlock = generateFaqPageSchema(faqs);
+
+  // Unir todo en un único JSON-LD con @graph
+  const jsonLdSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      generateWebsiteSchema(),
+      generateOrganizationSchema(),
+      breadcrumbJsonLd,
+      productJsonLd,
+      faqJsonLdBlock
+    ]
+  };
+
+  // Metatags adicionales
+  const additionalMetaTags = [
+    { name: 'robots', content: 'index,follow,max-image-preview:large' },
+    { name: 'keywords', content: product.title },
+    { name: 'author', content: 'Promocionales en Stock' },
+    { name: 'geo.region', content: 'CO-DC' },
+    { name: 'geo.placename', content: 'Bogotá' },
+  ];
+
   return (
     <div className="ProductPage container">
       {/* == SEO Component == */}
@@ -228,7 +246,7 @@ const ProductPage = () => {
         siteUrl={SITE_URL}
       />
 
-      {/* == Microdata fallback invisible == */}
+      {/* == Microdata fallback invisible para Product == */}
       <div
         itemScope
         itemType="https://schema.org/Product"
@@ -238,15 +256,12 @@ const ProductPage = () => {
         <meta itemProp="name" content={product.title} />
         <meta itemProp="description" content={pageDescription} />
         <meta itemProp="sku" content={product.reference} />
-        <meta
-          itemProp="url"
-          content={`${SITE_URL}${canonicalUrl}`}
-        />
+        <meta itemProp="url" content={`${SITE_URL}${canonicalUrl}`} />
       </div>
 
       {/* == Contenido principal == */}
       <div className="row">
-        {/* Gallery */}
+        {/* Galería */}
         <div className="ProductPage__Gallery col-12 col-lg-6">
           <ProductImageCarousel
             productReference={product.reference}
@@ -255,12 +270,12 @@ const ProductPage = () => {
           />
         </div>
 
-        {/* Info */}
+        {/* Información */}
         <div className="ProductPage__Info col-12 col-lg-6">
           <h1 className="ProductPage__title">{product.title}</h1>
           <span className="ProductPage__reference">{product.reference}</span>
 
-          {/* Prices */}
+          {/* Precios */}
           <div className="ProductPage__price">
             {displayPublicPrice && (
               <span className="ProductPage__price--public">
@@ -275,12 +290,12 @@ const ProductPage = () => {
           </div>
 
           <div className="ProductPage__details">
-            {/* Description */}
+            {/* Descripción */}
             <div className="ProductPage__description">
               <div dangerouslySetInnerHTML={{ __html: product.description }} />
             </div>
 
-            {/* Packaging Info */}
+            {/* Info de empaquetado */}
             {product.warehouse !== 'En-stock' && (
               <div className="ProductPage__packinginfo">
                 <ProductPackagingInfo
@@ -291,7 +306,7 @@ const ProductPage = () => {
               </div>
             )}
 
-            {/* Variations */}
+            {/* Variaciones */}
             {hasVariations && (
               <div className="ProductPage__variation-block">
                 <h3 className="h6">Variaciones disponibles</h3>
@@ -306,7 +321,7 @@ const ProductPage = () => {
               </div>
             )}
 
-            {/* Quantity */}
+            {/* Cantidad */}
             <div className="ProductPage__quantity-selector">
               <QuantitySelector
                 min={1}
@@ -315,7 +330,7 @@ const ProductPage = () => {
               />
             </div>
 
-            {/* Predictive quote */}
+            {/* Cotización predictiva */}
             {product.warehouse !== 'En-stock' && predictive && (
               <p className="ProductPage__predictive-quote">
                 Este producto en esas cantidades tiene un valor aproximado entre{' '}
@@ -324,7 +339,7 @@ const ProductPage = () => {
               </p>
             )}
 
-            {/* CTA */}
+            {/* Botón CTA */}
             <div className="ProductPage__cta">
               <Button
                 text="Solicitar una cotización"
@@ -337,7 +352,7 @@ const ProductPage = () => {
         </div>
       </div>
 
-      {/* Variations Table */}
+      {/* Tabla de variaciones */}
       <div className="row">
         <div className="ProductPage__VariationsHeader col-12">
           <img
@@ -362,7 +377,7 @@ const ProductPage = () => {
         </div>
       </div>
 
-      {/* Recommended Products */}
+      {/* Productos recomendados */}
       <div className="row">
         <ProductCarousel
           sectionTitle="Productos Recomendados"

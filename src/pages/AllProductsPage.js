@@ -33,6 +33,7 @@ const AllProductsPage = () => {
   });
   const [showModal, setShowModal] = useState(false);
 
+  // 1) Cargar todos los productos (solo para poblar filtros)
   useEffect(() => {
     axios.get(`${API_URL}/products/all`, {
       headers: { authorization: localStorage.getItem('token') },
@@ -46,14 +47,17 @@ const AllProductsPage = () => {
     });
   }, []);
 
+  // 2) Cuando cambian los filtros, reiniciar paginación
   useEffect(() => {
     setProducts([]);
     setPage(1);
     setHasMore(true);
+    // Forzar ?page=1 en la URL
     navigate(`/productos/todos?page=1`, { replace: true });
     fetchProducts(1, filters);
   }, [filters]);
 
+  // Observer para infinite scroll: detecta cuando llega al último producto
   const observer = useRef();
   const lastProductRef = useCallback(node => {
     if (observer.current) observer.current.disconnect();
@@ -65,6 +69,7 @@ const AllProductsPage = () => {
     if (node) observer.current.observe(node);
   }, [hasMore, page, filters]);
 
+  // 3) Función que trae la página `pageNumber` y actualiza URL
   const fetchProducts = async (pageNumber, f = filters) => {
     try {
       const response = await axios.get(`${API_URL}/products/all`, {
@@ -77,47 +82,65 @@ const AllProductsPage = () => {
           variations: f.variations.join(',')
         }
       });
-      const { products: newProducts, totalPages, totalCount } = response.data;
+      const { products: newProducts, totalPages, totalCount: total } = response.data;
 
       setProducts(prev => [...prev, ...newProducts]);
-      setTotalCount(totalCount);
+      setTotalCount(total);
       setHasMore(pageNumber < totalPages);
 
       const nextPage = pageNumber + 1;
       setPage(nextPage);
 
+      // Actualizar query string sin recargar
       navigate(`/productos/todos?page=${pageNumber}`, { replace: true });
     } catch (error) {
       console.error('Error fetching products:', error);
     }
   };
 
+  // Cálculos de paginación SEO
   const currentPage = Math.max(initialPageFromQuery, page - 1);
   const totalPages = Math.ceil(totalCount / 12) || 1;
-  
+
+  // Construir título y descripción
   const pageTitle = currentPage === 1 
     ? 'Productos Promocionales Personalizados | Promocionales en Stock Colombia'
     : `Productos Promocionales - Página ${currentPage} de ${totalPages} | Promocionales en Stock`;
-    
-  const canonicalBase = `/productos/todos`;
-  const canonical = currentPageNumber === 1 ? canonicalBase : `${canonicalBase}?page=${currentPageNumber}`;
 
-  const prevPageUrl = currentPageNumber > 1
-    ? (currentPageNumber === 2 ? canonicalBase : `${canonicalBase}?page=${currentPageNumber - 1}`)
+  // Descripción para SEO
+  const pageDescription = currentPage === 1
+    ? 'Catálogo completo de productos promocionales personalizables en Colombia.'
+    : `Catálogo completo: Página ${currentPage} de ${totalPages}. ${totalCount} productos disponibles.`;
+
+  // Necesitamos pasarexactamente pageDescription a <Seo>
+  const pageDesc = pageDescription;
+
+  // URLs canónicas y paginación en la barra
+  const canonicalBase = `/productos/todos`;
+  const canonical = currentPage === 1 
+    ? canonicalBase 
+    : `${canonicalBase}?page=${currentPage}`;
+
+  const prevPageUrl = currentPage > 1
+    ? (currentPage === 2 
+        ? canonicalBase 
+        : `${canonicalBase}?page=${currentPage - 1}`)
     : null;
 
-  const nextPageUrl = currentPageNumber < totalPages
-    ? `${canonicalBase}?page=${currentPageNumber + 1}`
+  const nextPageUrl = currentPage < totalPages
+    ? `${canonicalBase}?page=${currentPage + 1}`
     : null;
 
   const ogImage = '/assets/categories/BannerPrincipal.jpeg';
 
+  // Breadcrumbs para SEO/UX
   const breadcrumbs = [
     { name: 'Inicio', url: '/' },
     { name: 'Productos', url: '/productos' },
     { name: `Todos los Productos - Página ${currentPage}`, url: canonical }
   ];
 
+  // JSON-LD para toda la colección de productos en esta página
   const jsonLdSchema = generateFullProductPageSchema({
     products,
     currentPage,
@@ -125,10 +148,11 @@ const AllProductsPage = () => {
     pageSize: 12,
     pageUrl: canonical,
     pageTitle,
-    pageDescription: pageDesc,
+    pageDescription,
     breadcrumbs
   });
 
+  // Meta tags adicionales
   const additionalMetaTags = [
     { name: 'robots', content: 'index,follow,max-image-preview:large' },
     { name: 'author', content: 'Promocionales en Stock' },
@@ -161,7 +185,7 @@ const AllProductsPage = () => {
         siteName="Promocionales en Stock"
       />
 
-      {/* Microdata adicional para respaldo */}
+      {/* Microdata adicional para respaldo (invisible) */}
       <div 
         itemScope 
         itemType="https://schema.org/CollectionPage" 
@@ -179,22 +203,7 @@ const AllProductsPage = () => {
         subtitle="Descubre nuestra selección completa de productos promocionales personalizables"
       />
 
-      {/* Breadcrumbs visibles para UX */}
-      {/* <nav aria-label="Breadcrumb" className="breadcrumb-nav">
-        <ol className="breadcrumb">
-          {breadcrumbs.map((crumb, index) => (
-            <li key={index} className="breadcrumb-item">
-              {index < breadcrumbs.length - 1 ? (
-                <a href={crumb.url}>{crumb.name}</a>
-              ) : (
-                <span aria-current="page">{crumb.name}</span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav> */}
-
-      {/* Botón móvil para filtros */}
+      {/* Botón móvil para abrir filtros */}
       <button
         className="AllProductsPage__mobile-filter-btn"
         onClick={() => setShowModal(true)}
@@ -219,8 +228,9 @@ const AllProductsPage = () => {
           />
         </aside>
 
+        {/* Contenido principal */}
         <main className="col-9 AllProductsPage__content" role="main">
-          {/* Estado de filtros activos */}
+          {/* Mostrar estado de filtros activos y conteo */}
           {(filters.minPrice > 0 ||
             filters.maxPrice < 1000000 ||
             filters.variations.length > 0
@@ -231,7 +241,7 @@ const AllProductsPage = () => {
             </div>
           )}
 
-          {/* Grid de productos con infinite scroll */}
+          {/* Grid de productos con InfiniteScroll */}
           <InfiniteScroll
             dataLength={products.length}
             next={() => fetchProducts(page, filters)}
