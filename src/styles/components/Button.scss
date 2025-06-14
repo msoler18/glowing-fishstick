@@ -41,6 +41,13 @@ button {
   }
 }
 
+.btn-abstract {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 1rem;
+  text-transform: uppercase;
+}
 
 /* Ripple Out */
 @-webkit-keyframes hvr-ripple-out {

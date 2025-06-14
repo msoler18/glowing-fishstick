@@ -95,4 +95,12 @@
   .megamenu__dropdown-link:hover {
     color: colors.$primary-color;
   }
+
+  .btn-abstract {
+    img {
+      aspect-ratio: 1 / 1;
+      max-width: 2.5rem;
+    }
+  }
+
 }

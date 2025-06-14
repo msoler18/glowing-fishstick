@@ -234,6 +234,7 @@ const Megamenu = () => {
           src={smartCoti}
           alt="Cotización inteligente"
           className="menu-icon"
+          loading="lazy"
         />
         Smart Coti
       </a>

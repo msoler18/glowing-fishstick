@@ -31,7 +31,7 @@
   }
 
   &__logo {
-    max-width: 280px;
+    max-width: 180px;
   }
 
   &__top-row {
@@ -41,6 +41,7 @@
 
   &__contact {
     margin-left:2rem;
+    text-align: center;
     &-content {
       .Single--dual {
         display: flex;
