@@ -3,6 +3,7 @@ import '../styles/components/Megamenu.scss';
 
 import downArrow from '../assets/icons/downArrow.svg';
 import nature from '../assets/icons/nature.svg';
+import smartCoti from '../assets/icons/smartCoti.png';
 
 const Megamenu = () => {
   const [activeCategory, setActiveCategory] = useState(null);
@@ -224,6 +225,17 @@ const Megamenu = () => {
        href="/categorias"
        class="btn btn-primary highlighted green">
         Categorias y productos
+      </a>
+      <a
+       href="/categorias"
+       class="btn-abstract"
+       id="smart-coti">
+        <img
+          src={smartCoti}
+          alt="Cotización inteligente"
+          className="menu-icon"
+        />
+        Smart Coti
       </a>
     </div>
   );
