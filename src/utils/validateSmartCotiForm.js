@@ -13,6 +13,10 @@ const validateSmartCotiForm = (formData) => {
     errors.requiredProduct = 'Por favor describa el producto que necesita';
   }
 
+  if (!formData.company || formData.company.trim() === '') {
+    errors.company = 'La empresa es requerida';
+  }
+
   if (!formData.name || formData.name.trim() === '') {
     errors.name = 'El nombre es requerido';
   }
@@ -23,14 +27,6 @@ const validateSmartCotiForm = (formData) => {
 
   if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
     errors.email = 'El correo electrónico no es válido';
-  }
-
-  if (!formData.company || formData.company.trim() === '') {
-    errors.company = 'La empresa es requerida';
-  }
-
-  if (!formData.budget || formData.budget === '0') {
-    errors.budget = 'El presupuesto es requerido';
   }
 
   return errors;
