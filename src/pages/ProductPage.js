@@ -56,7 +56,6 @@ const ProductPage = () => {
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
 
-  // 1) Fetch product data
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -84,7 +83,6 @@ const ProductPage = () => {
     fetchProduct();
   }, [slug]);
 
-  // 2) Fetch predictive quote when variation or quantity changes
   useEffect(() => {
     if (!product) return;
     const fetchEstimate = async () => {
@@ -113,7 +111,6 @@ const ProductPage = () => {
   if (!product) return <div>Product not found</div>;
   if (imagesLoading) return <div>Loading images...</div>;
 
-  // Variaciones
   const hasVariations =
     (Array.isArray(product.variations) && product.variations.length > 0) ||
     (!Array.isArray(product.variations) && product.variations && Object.keys(product.variations).length > 0);
@@ -135,7 +132,6 @@ const ProductPage = () => {
     addToCart(product, selectedVariation, selectedQuantity);
   };
 
-  // Precio a mostrar
   let displayPublicPrice = null;
   if (product.warehouse === 'En-stock') {
     displayPublicPrice = product.warehousePrice;
@@ -143,14 +139,12 @@ const ProductPage = () => {
     displayPublicPrice = product.publicPrice;
   }
 
-  // Construcción de metadatos SEO
   const pageTitle = `${product.title} | Promocionales en Stock`;
   const pageDescription =
     product.description ||
     `${product.title} - Producto promocional personalizable en Colombia.`;
   const canonicalUrl = `/productos/${slug}`;
 
-  // Breadcrumbs
   const productCategory = product.Categories?.[0] || null;
   const breadcrumbs = [
     { name: 'Inicio', url: '/' },
@@ -164,7 +158,6 @@ const ProductPage = () => {
   ].filter(Boolean);
   const breadcrumbJsonLd = generateBreadcrumbSchema(breadcrumbs);
 
-  // Esquema de producto (schema.org/Product)
   const productJsonLd = generateProductSchema({
     id: product.id,
     slug: product.slug,
@@ -183,7 +176,6 @@ const ProductPage = () => {
     minQuantity: product.cleanUnitsPerPackage || 1,
   });
 
-  // Preguntas frecuentes para FAQPage schema
   const faqs = [
     {
       question: '¿Cómo cuidar adecuadamente este producto?',
@@ -206,10 +198,8 @@ const ProductPage = () => {
     },
   ];
 
-  // Construir esquema JSON-LD para FAQPage (pasa directamente el arreglo `faqs`)
   const faqJsonLdBlock = generateFaqPageSchema(faqs);
 
-  // Unir todo en un único JSON-LD con @graph
   const jsonLdSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -221,7 +211,6 @@ const ProductPage = () => {
     ]
   };
 
-  // Metatags adicionales
   const additionalMetaTags = [
     { name: 'robots', content: 'index,follow,max-image-preview:large' },
     { name: 'keywords', content: product.title },
@@ -232,7 +221,6 @@ const ProductPage = () => {
 
   return (
     <div className="ProductPage container">
-      {/* == SEO Component == */}
       <Seo
         title={pageTitle}
         description={pageDescription}
@@ -246,7 +234,6 @@ const ProductPage = () => {
         siteUrl={SITE_URL}
       />
 
-      {/* == Microdata fallback invisible para Product == */}
       <div
         itemScope
         itemType="https://schema.org/Product"
@@ -259,7 +246,6 @@ const ProductPage = () => {
         <meta itemProp="url" content={`${SITE_URL}${canonicalUrl}`} />
       </div>
 
-      {/* == Contenido principal == */}
       <div className="row">
         {/* Galería */}
         <div className="ProductPage__Gallery col-12 col-lg-6">
@@ -270,12 +256,10 @@ const ProductPage = () => {
           />
         </div>
 
-        {/* Información */}
         <div className="ProductPage__Info col-12 col-lg-6">
           <h1 className="ProductPage__title">{product.title}</h1>
           <span className="ProductPage__reference">{product.reference}</span>
 
-          {/* Precios */}
           <div className="ProductPage__price">
             {displayPublicPrice && (
               <span className="ProductPage__price--public">
@@ -290,12 +274,10 @@ const ProductPage = () => {
           </div>
 
           <div className="ProductPage__details">
-            {/* Descripción */}
             <div className="ProductPage__description">
               <div dangerouslySetInnerHTML={{ __html: product.description }} />
             </div>
 
-            {/* Info de empaquetado */}
             {product.warehouse !== 'En-stock' && (
               <div className="ProductPage__packinginfo">
                 <ProductPackagingInfo
@@ -306,7 +288,6 @@ const ProductPage = () => {
               </div>
             )}
 
-            {/* Variaciones */}
             {hasVariations && (
               <div className="ProductPage__variation-block">
                 <h3 className="h6">Variaciones disponibles</h3>
@@ -321,7 +302,6 @@ const ProductPage = () => {
               </div>
             )}
 
-            {/* Cantidad */}
             <div className="ProductPage__quantity-selector">
               <QuantitySelector
                 min={1}
@@ -330,16 +310,15 @@ const ProductPage = () => {
               />
             </div>
 
-            {/* Cotización predictiva */}
-            {product.warehouse !== 'En-stock' && predictive && (
+            
+            {/* {product.warehouse !== 'En-stock' && predictive && (
               <p className="ProductPage__predictive-quote">
                 Este producto en esas cantidades tiene un valor aproximado entre{' '}
                 <strong>{predictive.min}</strong> y <strong>{predictive.max}</strong>.{' '}
                 <em>¡No te quedes con la duda: solicita tu cotización ahora y asegura el mejor precio!</em>
               </p>
-            )}
+            )} */}
 
-            {/* Botón CTA */}
             <div className="ProductPage__cta">
               <Button
                 text="Solicitar una cotización"
@@ -352,8 +331,7 @@ const ProductPage = () => {
         </div>
       </div>
 
-      {/* Tabla de variaciones */}
-      <div className="row">
+      {/* <div className="row">
         <div className="ProductPage__VariationsHeader col-12">
           <img
             src={productImages.thumbnails[0]}
@@ -368,9 +346,8 @@ const ProductPage = () => {
             warehouse={product.warehouse}
           />
         </div>
-      </div>
+      </div> */}
 
-      {/* FAQ */}
       <div className="row">
         <div className="ProductPage__FAQ col-12">
           <Faq faqs={faqs} />
