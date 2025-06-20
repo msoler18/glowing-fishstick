@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import '../styles/components/SearchBar.scss';
 import searchIcon from '../assets/icons/search.svg';
