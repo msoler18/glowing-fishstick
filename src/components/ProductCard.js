@@ -17,7 +17,6 @@ const ProductCard = ({ product }) => {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
 
-  // Genera URLs de las dos imágenes
   const generateImageUrls = (reference, imageCount, warehouse) => {
     const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
     const fixedReference =
@@ -30,7 +29,6 @@ const ProductCard = ({ product }) => {
     };
   };
 
-  // Carga sólo la segunda imagen si hay al menos 2
   useEffect(() => {
     if (product.reference && product.image_count) {
       const { thumbnail1, thumbnail2 } = generateImageUrls(
@@ -52,9 +50,6 @@ const ProductCard = ({ product }) => {
     }
   };
 
-  // Nueva lógica de precio:
-  // Si la bodega es "En-stock", mostramos siempre "Precio público" usando warehousePrice.
-  // En otro caso, usamos publicPrice (y sólo si está autenticado)
   const displayPublicPrice =
     product.warehouse === 'En-stock'
       ? product.warehousePrice
@@ -67,7 +62,6 @@ const ProductCard = ({ product }) => {
           to={`/productos/${product.slug}`}
           aria-label={`Ver detalles de ${product.title}`}>
           <div className="ProductCard__image-wrapper">
-            {/* Badge Oferta si es deal */}
             {product.type === 'deal' && (
               <span className="ProductCard__badge">Oferta</span>
             )}
@@ -98,7 +92,7 @@ const ProductCard = ({ product }) => {
         </Link>
       </div>
 
-      <div
+      {/* <div
         className={`ProductCard__stock${
           product.inventoryTotal <= 0 ? ' ProductCard__stock--empty' : ''
         }`}
@@ -113,7 +107,7 @@ const ProductCard = ({ product }) => {
         ) : (
           'En-stock: en actualización'
         )}
-      </div>
+      </div> */}
 
       <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
         <h3 className="ProductCard__title">
