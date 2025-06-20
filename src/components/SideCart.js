@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import Button from './Button';
 import QuotationForm from './QuotationForm';
+import SmartCotiForm from './SmartCotiForm';
 import '../styles/components/SideCart.scss';
 import closeIcon from '../assets/icons/close.svg';
 import basketIcon from '../assets/icons/basket.svg';
@@ -11,6 +12,7 @@ const SideCart = () => {
   const {
     cartItems,
     isCartOpen,
+    isSmartCoti,
     toggleCart,
     removeFromCart,
     updateQuantity,
@@ -27,6 +29,18 @@ const SideCart = () => {
       document.body.style.overflow = 'auto';
     };
   }, [isCartOpen]);
+
+  useEffect(() => {
+    if (!isCartOpen) {
+      setStep(1);
+    }
+  }, [isCartOpen]);
+
+  useEffect(() => {
+    if (isSmartCoti && isCartOpen) {
+      setStep(2);
+    }
+  }, [isSmartCoti, isCartOpen]);
 
   useEffect(() => {
     if (cartItems.length > 0) {
@@ -46,6 +60,14 @@ const SideCart = () => {
     }
   }, [cartItems]);
 
+  const handleBackFromForm = () => {
+    if (isSmartCoti) {
+      toggleCart();
+    } else {
+      handlePreviousStep(); 
+    }
+  };
+
   return (
     <>
       <div
@@ -54,7 +76,7 @@ const SideCart = () => {
       />
       <div className={`SideCart ${isCartOpen ? 'open' : ''}`}>
         <div className="SideCart__header">
-          <h2>Cesta de artículos</h2>
+          <h2>{isSmartCoti ? 'Cotización Rápida' : 'Cesta de artículos'}</h2>
           <button
             className="SideCart__close-button"
             onClick={toggleCart}
@@ -64,7 +86,7 @@ const SideCart = () => {
           </button>
         </div>
 
-        {step === 1 ? (
+        {step === 1 && !isSmartCoti ? (
           <>
             {cartItems.length === 0 ? (
               <div className="SideCart__empty">
@@ -92,7 +114,6 @@ const SideCart = () => {
                       )}
                       <div className="SideCart__item-details">
                         <h4>{item.title}</h4>
-                        {/* <-- Aquí mostramos la variación --> */}
                         {item.variation && (
                           <p className="SideCart__item-variation">
                             Variación: {item.variation}
@@ -141,7 +162,11 @@ const SideCart = () => {
             )}
           </>
         ) : (
-          <QuotationForm cartItems={cartItems} onBack={handlePreviousStep} />
+          isSmartCoti ? (
+            <SmartCotiForm onBack={handleBackFromForm} />
+          ) : (
+            <QuotationForm cartItems={cartItems} onBack={handleBackFromForm} />
+          )
         )}
       </div>
     </>
