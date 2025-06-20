@@ -7,6 +7,7 @@ export const useCart = () => useContext(CartContext);
 const initialState = {
   cartItems: [],
   isCartOpen: false,
+  isSmartCoti: false, 
 };
 
 const cartReducer = (state, action) => {
@@ -16,6 +17,7 @@ const cartReducer = (state, action) => {
         ...state,
         cartItems: [...state.cartItems, action.payload],
         isCartOpen: true,
+        isSmartCoti: false, // Reset Smart Coti cuando agregamos productos
       };
     case 'REMOVE_FROM_CART':
       return {
@@ -33,6 +35,13 @@ const cartReducer = (state, action) => {
       return {
         ...state,
         isCartOpen: !state.isCartOpen,
+        isSmartCoti: false, // Reset cuando cerramos
+      };
+    case 'OPEN_SMART_COTI':
+      return {
+        ...state,
+        isCartOpen: true,
+        isSmartCoti: true,
       };
     case 'SET_CART_ITEMS':
       return {
@@ -75,15 +84,21 @@ export const CartProvider = ({ children }) => {
     dispatch({ type: 'TOGGLE_CART' });
   };
 
+  const openSmartCoti = () => {
+    dispatch({ type: 'OPEN_SMART_COTI' });
+  };
+
   return (
     <CartContext.Provider
       value={{
         cartItems: state.cartItems,
         isCartOpen: state.isCartOpen,
+        isSmartCoti: state.isSmartCoti,
         addToCart,
         removeFromCart,
         updateQuantity,
         toggleCart,
+        openSmartCoti,
       }}
     >
       {children}
