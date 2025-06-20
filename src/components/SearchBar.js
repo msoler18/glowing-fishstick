@@ -6,6 +6,7 @@ import searchIcon from '../assets/icons/search.svg';
 const API_URL = process.env.REACT_APP_API_URL;
 
 const SearchBar = () => {
+  const navigate = useNavigate(); 
   const [query, setQuery]       = useState('');
   const [results, setResults]   = useState([]);
   const [images, setImages]     = useState({});
@@ -82,6 +83,16 @@ const SearchBar = () => {
     return () => document.removeEventListener('mousedown', onClickOutside);
   }, []);
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      const term = query.trim();
+      if (term.length > 0) {
+        navigate(`/productos/todos?search=${encodeURIComponent(term)}`);
+        setShowResults(false);
+      }
+    }
+  };
+
   return (
     <div className="search-bar" ref={searchBarRef}>
       <img src={searchIcon} alt="Buscar" className="search-bar__icon" />
@@ -90,6 +101,7 @@ const SearchBar = () => {
         placeholder="Buscar productos..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={handleKeyDown} 
       />
       {isLoading && <p className="search-bar__loading">Cargando…</p>}
       {showResults && results.length > 0 && (
