@@ -8,17 +8,14 @@ const API_URL = process.env.REACT_APP_API_URL;
 
 const SmartCotiForm = ({ onBack }) => {
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    company: '',
-    nit: '',
-    address: '',
-    budget: '',
-    note: '',
     requiredQuantity: '',
     maxUnitPrice: '',
     requiredProduct: '',
+    company: '',
+    name: '',
+    phone: '',
+    email: '',
+    note: '',
   });
 
   const [errors, setErrors] = useState({});
@@ -28,25 +25,14 @@ const SmartCotiForm = ({ onBack }) => {
     const { name, value } = e.target;
     let formattedValue = value;
 
-    if (name === 'phone' || name === 'nit') {
+    if (name === 'phone') {
       formattedValue = value.replace(/\D/g, ''); 
-    } else if (name === 'budget' || name === 'maxUnitPrice' || name === 'requiredQuantity') {
-      formattedValue = value.replace(/[^\d]/g, ''); 
+    } else if (name === 'maxUnitPrice' || name === 'requiredQuantity') {
+      formattedValue = value.replace(/[^\d]/g, ''); // Solo números
     }
 
     setFormData({ ...formData, [name]: formattedValue });
     if (errors[name]) setErrors({ ...errors, [name]: '' });
-  };
-
-  const handleBudgetBlur = () => {
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      budget: prevFormData.budget ? new Intl.NumberFormat('es-CO', {
-        style: 'currency',
-        currency: 'COP',
-        minimumFractionDigits: 0,
-      }).format(Number(prevFormData.budget.replace(/\D/g, ''))) : '',
-    }));
   };
 
   const handleMaxPriceBlur = () => {
@@ -67,7 +53,6 @@ const SmartCotiForm = ({ onBack }) => {
     setErrors(formErrors);
     if (Object.keys(formErrors).length > 0) return;
 
-    const sanitizedBudget = parseInt(formData.budget.replace(/[^0-9]/g, ''), 10) || 0;
     const sanitizedMaxPrice = parseInt(formData.maxUnitPrice.replace(/[^0-9]/g, ''), 10) || 0;
 
     try {
@@ -80,7 +65,6 @@ const SmartCotiForm = ({ onBack }) => {
         },
         body: JSON.stringify({
           ...formData,
-          budget: sanitizedBudget,
           maxUnitPrice: sanitizedMaxPrice,
           requiredQuantity: parseInt(formData.requiredQuantity, 10),
         })
@@ -114,6 +98,7 @@ const SmartCotiForm = ({ onBack }) => {
   return (
     <div className="QuotationForm">
       <form onSubmit={handleSubmit}>
+        {/* Campos Smart Coti */}
         <label>
           Cantidad requerida:
           <input
@@ -121,7 +106,7 @@ const SmartCotiForm = ({ onBack }) => {
             name="requiredQuantity"
             value={formData.requiredQuantity}
             onChange={handleFormChange}
-            placeholder="Solo números"
+            placeholder="Ejemplo: 500"
           />
           {errors.requiredQuantity && <span className="error">{errors.requiredQuantity}</span>}
         </label>
@@ -134,7 +119,7 @@ const SmartCotiForm = ({ onBack }) => {
             value={formData.maxUnitPrice}
             onChange={handleFormChange}
             onBlur={handleMaxPriceBlur}
-            placeholder="Solo números"
+            placeholder="Ejemplo: 15000"
           />
           {errors.maxUnitPrice && <span className="error">{errors.maxUnitPrice}</span>}
         </label>
@@ -145,13 +130,12 @@ const SmartCotiForm = ({ onBack }) => {
             name="requiredProduct"
             value={formData.requiredProduct}
             onChange={handleFormChange}
-            placeholder="Describa el producto que necesita..."
-            rows="3"
+            placeholder="Ejemplo: Necesito USB personalizadas de 16GB con logo de mi empresa en láser, preferiblemente en colores azul o negro, con empaque individual"
+            rows="4"
           />
           {errors.requiredProduct && <span className="error">{errors.requiredProduct}</span>}
         </label>
 
-        {/* Campos estándar */}
         <label>
           Empresa:
           <input
@@ -198,45 +182,13 @@ const SmartCotiForm = ({ onBack }) => {
         </label>
 
         <label>
-          NIT o Cédula (Opcional):
-          <input
-            type="text"
-            name="nit"
-            value={formData.nit}
-            onChange={handleFormChange}
-            placeholder="Solo números"
-          />
-        </label>
-
-        <label>
-          Dirección (Opcional):
-          <input
-            type="text"
-            name="address"
-            value={formData.address}
-            onChange={handleFormChange}
-          />
-        </label>
-
-        <label>
-          Presupuesto (COP):
-          <input
-            type="text"
-            name="budget"
-            value={formData.budget}
-            onChange={handleFormChange}
-            onBlur={handleBudgetBlur}
-            placeholder="Solo números"
-          />
-          {errors.budget && <span className="error">{errors.budget}</span>}
-        </label>
-
-        <label>
           Nota (Opcional):
           <textarea
             name="note"
             value={formData.note}
             onChange={handleFormChange}
+            placeholder="Información adicional sobre su solicitud..."
+            rows="3"
           ></textarea>
         </label>
 
