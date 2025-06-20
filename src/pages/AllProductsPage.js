@@ -19,10 +19,8 @@ const AllProductsPage = () => {
   const { search: rawSearch } = useLocation();
   const params = new URLSearchParams(rawSearch);
 
-  // Param search para el nuevo flujo
   const term = params.get('search') || '';
 
-  // Estados
   const [allProducts, setAllProducts] = useState([]);
   const [products,    setProducts]    = useState([]);
   const [page,        setPage]        = useState(1);
@@ -36,7 +34,6 @@ const AllProductsPage = () => {
   });
   const [showModal, setShowModal] = useState(false);
 
-  // Poblar allProducts (para filtros) — siempre igual
   useEffect(() => {
     axios.get(`${API_URL}/products/all`, {
       headers: { authorization: localStorage.getItem('token') },
@@ -46,7 +43,6 @@ const AllProductsPage = () => {
     .catch(err => console.error(err));
   }, []);
 
-  // Cuando cambia `term`, hago búsqueda única sin paginación
   useEffect(() => {
     if (!term) return;
 
@@ -64,7 +60,6 @@ const AllProductsPage = () => {
     });
   }, [term]);
 
-  // Cuando cambian filtros **y no hay término de búsqueda**, reinicio paginación
   useEffect(() => {
     if (term) return;
 
@@ -75,7 +70,6 @@ const AllProductsPage = () => {
     fetchProducts(1, filters);
   }, [filters, term]); 
 
-  // Observer para infinite scroll
   const observer = useRef();
   const lastProductRef = useCallback(node => {
     if (observer.current) observer.current.disconnect();
@@ -87,7 +81,6 @@ const AllProductsPage = () => {
     if (node) observer.current.observe(node);
   }, [hasMore, page, filters]);
 
-  // Función para traer página `pageNumber`
   const fetchProducts = async (pageNumber, f = filters) => {
     try {
       const resp = await axios.get(`${API_URL}/products/all`, {
@@ -114,7 +107,6 @@ const AllProductsPage = () => {
     }
   };
 
-  // Cálculos SEO y renderizado (igual que antes)...
   const currentPage = Math.max(parseInt(params.get('page'), 10) || 1, page - 1);
   const totalPages  = Math.ceil(totalCount / 12) || 1;
   const pageTitle   = currentPage === 1
