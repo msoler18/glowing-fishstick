@@ -18,7 +18,7 @@ const SimpleBanner = ({totalProducts, totalColors}) => {
         </h2>
         <p className="SimpleBanner__stats">
           Contamos con <strong>{totalProducts}</strong> productos y{' '}
-          <strong>{totalColors}</strong>  listas para personalizar, diseñados 
+          <strong>{totalColors}</strong> variaciones listas para personalizar, diseñados 
           con los más altos estándares de calidad.
           <br />
           ¡Descubre cómo hacer que tu marca brille con lo mejor en promocionales!

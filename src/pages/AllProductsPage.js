@@ -100,7 +100,7 @@ const AllProductsPage = () => {
       const { products: newProducts, totalPages, totalCount: total } = resp.data;
       
       if (!newProducts || !Array.isArray(newProducts)) {
-        console.error('Respuesta inválida del servidor:', resp.data);
+        console.error('Invalid server response:', resp.data);
         return;
       }
 
@@ -136,7 +136,7 @@ const AllProductsPage = () => {
           setPage(pageNumber + 1);
           
         } catch (retryErr) {
-          console.error('Error en segundo intento:', retryErr);
+          console.error('Error triying again:', retryErr);
           setHasMore(false);
         }
       }
