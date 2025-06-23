@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import '../styles/components/Megamenu.scss';
 import { useCart } from '../context/CartContext';
 
@@ -7,9 +8,10 @@ import nature from '../assets/icons/nature.svg';
 import smartCoti from '../assets/icons/smartCoti.png';
 
 const Megamenu = () => {
-
   const { openSmartCoti } = useCart();
-
+  const navigate = useNavigate();
+  const location = useLocation();
+  
   const [activeCategory, setActiveCategory] = useState(null);
 
   const handleMouseEnter = (category) => {
@@ -20,16 +22,34 @@ const Megamenu = () => {
     setActiveCategory(null);
   };
 
-  const scrollToDeals = (e) => {
+  const handleDealsClick = (e) => {
     e.preventDefault();
-    const target = document.getElementById('deals');
-    if (!target) return;
-    const HEADER_OFFSET = 400;
-    const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
-    window.scrollTo({
-      top: elementPosition - HEADER_OFFSET,
-      behavior: 'smooth',
-    });
+    
+    if (location.pathname === '/') {
+      const target = document.getElementById('deals');
+      if (!target) return;
+      
+      const HEADER_OFFSET = 300;
+      const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: elementPosition - HEADER_OFFSET,
+        behavior: 'smooth',
+      });
+    } else {
+      navigate('/#deals');
+      
+      setTimeout(() => {
+        const target = document.getElementById('deals');
+        if (target) {
+          const HEADER_OFFSET = 400;
+          const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({
+            top: elementPosition - HEADER_OFFSET,
+            behavior: 'smooth',
+          });
+        }
+      }, 100);
+    }
   };
 
   return (
@@ -37,33 +57,36 @@ const Megamenu = () => {
       <a
         href="#deals"
         className="btn btn-primary mr-5"
-        onClick={scrollToDeals}
+        onClick={handleDealsClick}
       >
         Ofertas
       </a>
       <a
-       href="/productos/todos"
-       class="btn btn-primary highlighted mr-5">
+        href="/productos/todos"
+        className="btn btn-primary highlighted mr-5"
+      >
         Todos los productos
       </a>
       <a
-       href="/categorias/ecologia-ecopromo"
-       class="btn btn-tertiary highlighted mr-5 btn-icon">
+        href="/categorias/ecologia-ecopromo"
+        className="btn btn-tertiary highlighted mr-5 btn-icon"
+      >
         <img
           src={nature}
           alt="Arrow"
           className="menu-icon"
         />
-          Ecología - EcoPromo
+        Ecología - EcoPromo
       </a>
       <a
-       href="/categorias"
-       class="btn btn-primary highlighted green">
+        href="/categorias"
+        className="btn btn-primary highlighted green"
+      >
         Categorias y productos
       </a>
       <a
         href="#"
-        class="btn-abstract"
+        className="btn-abstract"
         id="smart-coti"
         onClick={(e) => {
           e.preventDefault();
@@ -80,7 +103,6 @@ const Megamenu = () => {
       </a>
     </div>
   );
-
 };
 
 export default Megamenu;
