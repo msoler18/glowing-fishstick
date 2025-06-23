@@ -83,8 +83,11 @@ const AllProductsPage = () => {
 
   const fetchProducts = async (pageNumber, f = filters) => {
     try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { authorization: token } : {};
+      
       const resp = await axios.get(`${API_URL}/products/all`, {
-        headers: { authorization: localStorage.getItem('token') },
+        headers,
         params: {
           page:       pageNumber,
           limit:      12,
@@ -93,17 +96,50 @@ const AllProductsPage = () => {
           variations: f.variations.join(','),
         }
       });
+      
       const { products: newProducts, totalPages, totalCount: total } = resp.data;
+      
+      if (!newProducts || !Array.isArray(newProducts)) {
+        console.error('Respuesta inválida del servidor:', resp.data);
+        return;
+      }
 
       setProducts(prev => [...prev, ...newProducts]);
-      setTotalCount(total);
+      setTotalCount(total || 0);
       setHasMore(pageNumber < totalPages);
 
       const nextPage = pageNumber + 1;
       setPage(nextPage);
       navigate(`/productos/todos?page=${pageNumber}`, { replace: true });
+      
     } catch (err) {
       console.error('Error fetching products:', err);
+      
+      if (err.response?.status === 401 || err.response?.status === 403) {
+        console.log('Reintentando sin autenticación...');
+        try {
+          const resp = await axios.get(`${API_URL}/products/all`, {
+            params: {
+              page:       pageNumber,
+              limit:      12,
+              priceMin:   f.minPrice,
+              priceMax:   f.maxPrice,
+              variations: f.variations.join(','),
+            }
+          });
+          
+          const { products: newProducts, totalPages, totalCount: total } = resp.data;
+          
+          setProducts(prev => [...prev, ...newProducts]);
+          setTotalCount(total || 0);
+          setHasMore(pageNumber < totalPages);
+          setPage(pageNumber + 1);
+          
+        } catch (retryErr) {
+          console.error('Error en segundo intento:', retryErr);
+          setHasMore(false);
+        }
+      }
     }
   };
 
