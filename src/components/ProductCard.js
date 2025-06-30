@@ -1,8 +1,7 @@
-// frontend/src/components/ProductCard.js
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import useAuth from '../utils/useAuth';
-import enStockLogo from '../assets/logos/logo.svg';
+import enStockLogo from '../assets/logos/en_stock_logo.svg';
 import defaultImage from '../assets/images/image-not-found.png';
 import { truncateString } from '../utils/truncate';
 import '../styles/components/ProductCard.scss';

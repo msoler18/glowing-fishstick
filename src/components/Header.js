@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import enStockLogo from '../assets/logos/logo.svg';
+import enStockLogo from '../assets/logos/en_stock_logo.svg';
 import userIcon from '../assets/icons/user.svg';
 import cart from '../assets/icons/cart.svg';
 import wpIcon from '../assets/icons/wp.svg';
