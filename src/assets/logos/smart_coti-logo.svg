@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" style="enable-background:new 0 0 3200 1800;" xml:space="preserve" viewBox="-8.79 133.38 2463.08 416.76">
+<style type="text/css">
+	.st0{fill:url(#SVGID_1_);}
+	.st1{fill:#E83436;}
+	.st2{fill:url(#XMLID_7_);}
+	.st3{fill:#EC8C1D;}
+	.st4{fill:url(#XMLID_8_);}
+	.st5{fill:url(#XMLID_9_);}
+	.st6{fill:url(#XMLID_10_);}
+	.st7{fill:url(#XMLID_11_);}
+	.st8{fill:#FEC613;}
+	.st9{fill:#11BBAF;}
+	.st10{fill:url(#XMLID_12_);}
+	.st11{fill:#7FC6E5;}
+	.st12{fill:#6B7778;}
+	.st13{fill:#F9F2F2;}
+	.st14{font-family:'FuturaCom-Bold';}
+	.st15{font-size:118.261px;}
+</style>
+<g>
+	<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="1598.4912" y1="342.91" x2="2454.2827" y2="342.91">
+		<stop offset="0" style="stop-color:#5B318C"/>
+		<stop offset="1" style="stop-color:#BF026B"/>
+	</linearGradient>
+	<path class="st0" d="M2454.27,342.89L2270.28,220c-0.02-0.01-0.04,0-0.04,0.02v35.11c0,0.01-0.01,0.02-0.02,0.02h-497.76v0h-72.86   c-13.49,0-24.43,10.94-24.43,24.43v0.64c0,13.49,10.94,24.43,24.43,24.43h118.8v-0.08h28.87c4.87,0,8.83,3.95,8.83,8.83v2.1   c0,4.88-3.95,8.83-8.83,8.83h-74.81v0h-32.72c-5.07,0-9.18,4.11-9.18,9.18v0.2c0,5.07,4.11,9.18,9.18,9.18h32.72v0h35.59   c11.9,0,21.56,9.9,21.56,22.13c0,12.32-9.73,22.31-21.74,22.31h-35.4v0h-151.79c-11.86,0-21.87,9.32-22.17,21.18   c-0.31,12.16,9.46,22.12,21.55,22.12h152.41v0h497.76c0.01,0,0.02,0.01,0.02,0.02v35.11c0,0.02,0.02,0.03,0.04,0.02l183.99-122.88   C2454.29,342.92,2454.29,342.9,2454.27,342.89z"/>
+	<g>
+		<g>
+			<g>
+				<g>
+					
+						<ellipse id="XMLID_51_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -180.8966 243.0968)" class="st1" cx="203" cy="339.91" rx="120.87" ry="120.87"/>
+					
+						<ellipse id="XMLID_49_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -184.7556 233.7805)" class="st1" cx="189.82" cy="339.91" rx="140.44" ry="140.44"/>
+					
+						<ellipse id="XMLID_46_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -179.841 236.3716)" class="st1" cx="195.41" cy="335.27" rx="97.84" ry="97.84"/>
+					
+						<ellipse id="XMLID_44_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -183.7967 234.9872)" class="st1" cx="191.76" cy="339.36" rx="136.52" ry="136.52"/>
+				</g>
+			</g>
+			<g>
+				
+					<radialGradient id="XMLID_7_" cx="2638.2666" cy="-970.3391" r="126.2772" gradientTransform="matrix(0 -1 1 0 1491.1638 2945.9021)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" style="stop-color:#414042"/>
+					<stop offset="0.0209" style="stop-color:#49494A"/>
+					<stop offset="0.1501" style="stop-color:#79797A"/>
+					<stop offset="0.283" style="stop-color:#A2A2A3"/>
+					<stop offset="0.4176" style="stop-color:#C4C4C4"/>
+					<stop offset="0.5547" style="stop-color:#DEDEDE"/>
+					<stop offset="0.695" style="stop-color:#F0F0F0"/>
+					<stop offset="0.8406" style="stop-color:#FBFBFB"/>
+					<stop offset="1" style="stop-color:#FFFFFF"/>
+				</radialGradient>
+				<circle id="XMLID_23_" class="st2" cx="520.82" cy="307.64" r="126.28"/>
+				
+					<ellipse id="XMLID_21_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -98.9433 444.645)" class="st3" cx="487.26" cy="341.76" rx="147.35" ry="147.35"/>
+			</g>
+			<g>
+				
+					<radialGradient id="XMLID_8_" cx="2615.334" cy="-684.858" r="120.8682" gradientTransform="matrix(0 -1 1 0 1491.1638 2945.9021)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" style="stop-color:#231F20"/>
+					<stop offset="0.0882" style="stop-color:#413E3F"/>
+					<stop offset="0.2693" style="stop-color:#7A7879"/>
+					<stop offset="0.4446" style="stop-color:#AAA8A9"/>
+					<stop offset="0.6096" style="stop-color:#CFCECE"/>
+					<stop offset="0.7619" style="stop-color:#E9E9E9"/>
+					<stop offset="0.8967" style="stop-color:#F9F9F9"/>
+					<stop offset="1" style="stop-color:#FFFFFF"/>
+				</radialGradient>
+				<circle id="XMLID_20_" class="st4" cx="806.31" cy="330.57" r="120.87"/>
+				
+					<radialGradient id="XMLID_9_" cx="2615.334" cy="-698.0332" r="140.4435" gradientTransform="matrix(0 -1 1 0 1491.1638 2945.9021)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" style="stop-color:#231F20"/>
+					<stop offset="0.0731" style="stop-color:#383536"/>
+					<stop offset="0.328" style="stop-color:#7E7C7C"/>
+					<stop offset="0.5572" style="stop-color:#B6B4B5"/>
+					<stop offset="0.7526" style="stop-color:#DDDDDD"/>
+					<stop offset="0.9065" style="stop-color:#F6F6F6"/>
+					<stop offset="1" style="stop-color:#FFFFFF"/>
+				</radialGradient>
+				<circle id="XMLID_19_" class="st5" cx="793.13" cy="330.57" r="140.44"/>
+				
+					<radialGradient id="XMLID_10_" cx="2619.9709" cy="-692.4482" r="97.8396" gradientTransform="matrix(0 -1 1 0 1491.1638 2945.9021)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" style="stop-color:#414042"/>
+					<stop offset="0.0209" style="stop-color:#49494A"/>
+					<stop offset="0.1501" style="stop-color:#79797A"/>
+					<stop offset="0.283" style="stop-color:#A2A2A3"/>
+					<stop offset="0.4176" style="stop-color:#C4C4C4"/>
+					<stop offset="0.5547" style="stop-color:#DEDEDE"/>
+					<stop offset="0.695" style="stop-color:#F0F0F0"/>
+					<stop offset="0.8406" style="stop-color:#FBFBFB"/>
+					<stop offset="1" style="stop-color:#FFFFFF"/>
+				</radialGradient>
+				<circle id="XMLID_18_" class="st6" cx="798.72" cy="325.93" r="97.84"/>
+				
+					<radialGradient id="XMLID_11_" cx="2593.533" cy="-718.4524" r="80.4617" gradientTransform="matrix(0 -1 1 0 1491.1638 2945.9021)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" style="stop-color:#FFFFFF"/>
+					<stop offset="1" style="stop-color:#F1F2F2"/>
+				</radialGradient>
+				<circle id="XMLID_17_" class="st7" cx="772.71" cy="352.37" r="117.78"/>
+				
+					<ellipse id="XMLID_16_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -7.3936 655.9943)" class="st8" cx="788.16" cy="336.92" rx="143.43" ry="143.43"/>
+			</g>
+			<g>
+				
+					<ellipse id="XMLID_5_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 78.6018 865.1376)" class="st9" cx="1083.61" cy="337.69" rx="141.02" ry="141.02"/>
+			</g>
+			<g>
+				
+					<radialGradient id="XMLID_12_" cx="2642.6326" cy="-88.8451" r="117.0599" gradientTransform="matrix(0 -1 1 0 1491.1638 2945.9021)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" style="stop-color:#414042"/>
+					<stop offset="0.0209" style="stop-color:#49494A"/>
+					<stop offset="0.1501" style="stop-color:#79797A"/>
+					<stop offset="0.283" style="stop-color:#A2A2A3"/>
+					<stop offset="0.4176" style="stop-color:#C4C4C4"/>
+					<stop offset="0.5547" style="stop-color:#DEDEDE"/>
+					<stop offset="0.695" style="stop-color:#F0F0F0"/>
+					<stop offset="0.8406" style="stop-color:#FBFBFB"/>
+					<stop offset="1" style="stop-color:#FFFFFF"/>
+				</radialGradient>
+				<circle id="XMLID_58_" class="st10" cx="1402.32" cy="303.27" r="117.06"/>
+				
+					<ellipse id="XMLID_56_" transform="matrix(0.7071 -0.7071 0.7071 0.7071 164.8063 1067.6793)" class="st11" cx="1371.21" cy="334.9" rx="136.6" ry="136.6"/>
+			</g>
+		</g>
+		<g>
+			<path class="st12" d="M226,393.02c0.17,10.99-2.67,20.36-8.54,28.13c-3.85,5.29-9.29,9-16.31,11.13c-3.8,1.21-8.2,1.81-13.2,1.81     c-9.32,0-17.03-2.3-23.12-6.9c-5.06-3.8-9.09-8.93-12.08-15.4c-2.99-6.47-4.72-13.93-5.18-22.39l22.52-1.55     c1.04,9.15,3.48,15.76,7.33,19.84c2.82,3.11,6.07,4.57,9.75,4.4c5.18-0.17,9.32-2.7,12.42-7.59c1.61-2.47,2.42-5.95,2.42-10.44     c0-6.61-2.96-13.14-8.89-19.58c-4.72-4.43-11.76-11.07-21.14-19.93c-7.88-7.59-13.43-14.41-16.65-20.45     c-3.51-6.79-5.26-14.15-5.26-22.09c0-14.32,4.8-25.16,14.41-32.53c5.92-4.43,13.29-6.64,22.09-6.64c8.45,0,15.7,1.9,21.74,5.69     c4.66,2.93,8.43,7.03,11.3,12.29c2.88,5.26,4.63,11.32,5.26,18.16l-22.78,4.14c-0.63-6.44-2.47-11.44-5.52-15.01     c-2.19-2.64-5.32-3.97-9.4-3.97c-4.31,0-7.62,1.93-9.92,5.78c-1.84,3.11-2.76,6.96-2.76,11.56c0,7.19,3.11,14.52,9.32,22     c2.36,2.82,5.87,6.15,10.53,10.01c5.52,4.6,9.17,7.82,10.96,9.66c5.81,5.87,10.32,11.65,13.55,17.34c1.5,2.65,2.7,5.12,3.62,7.42     C224.7,383.5,225.88,388.53,226,393.02z"/>
+		</g>
+		<g>
+			<path class="st12" d="M450.46,419.18h-23.73V261.82h33.99l22.09,112.85l21.22-112.85h32.7v157.36h-23.73v-98.87l-20.51,98.87     h-19.04l-23-98.61V419.18z"/>
+		</g>
+		<g>
+			<path class="st12" d="M775.92,382.52l-5.78,36.15h-24.67l26.66-157.36h32.7l26.31,157.36h-24.85l-5.61-36.15H775.92z      M788.35,297.37l-8.8,62.03h17.6L788.35,297.37z"/>
+		</g>
+		<g>
+			<path class="st12" d="M1080.58,264.23c13.23,0,22.92,3.65,29.07,10.96c5.46,6.38,8.2,15.24,8.2,26.57v22.86     c0,11.16-4.22,20.56-12.66,28.21l17.58,68.76h-25.59l-14.47-59.44c-0.69,0.06-1.41,0.09-2.15,0.09h-13.61v59.36h-23.73V264.23     H1080.58z M1094.73,302.19c0-9.14-4.5-13.72-13.5-13.72h-14.28v50.3h14.28c3.78,0,6.98-1.34,9.59-4.01     c2.61-2.67,3.91-5.88,3.91-9.62V302.19z"/>
+		</g>
+		<g>
+			<path class="st12" d="M1358,288.96h-25.19v-23.73h74.02v23.73h-25.11V422.6H1358V288.96z"/>
+		</g>
+	</g>
+	<g>
+		<text transform="matrix(0.9999 -0.0115 0.0115 0.9999 1878.0548 385.9061)" class="st13 st14 st15">C O T I</text>
+	</g>
+</g>
+</svg>

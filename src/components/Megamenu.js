@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 
 import downArrow from '../assets/icons/downArrow.svg';
 import nature from '../assets/icons/nature.svg';
-import smartCoti from '../assets/icons/smartCoti.png';
+import smartCoti from '../assets/logos/smart_coti-logo.svg';
 
 const Megamenu = () => {
   const { openSmartCoti } = useCart();
@@ -99,7 +99,6 @@ const Megamenu = () => {
           className="menu-icon"
           loading="lazy"
         />
-        Smart Coti
       </a>
     </div>
   );
