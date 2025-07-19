@@ -2,7 +2,9 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import { CartProvider } from './context/CartContext'; // Asegúrate de que está importado
+import { CartProvider } from './context/CartContext';
+import SideCart from './components/SideCart';
+import TawkToLoader from './components/TawkToLoader';
 
 import Home from './pages/Home';
 import CategoriesPage from './pages/CategoriesPage';
@@ -12,9 +14,8 @@ import ProductPage from './pages/ProductPage';
 import LoginPage from './pages/LoginPage';
 import NotFound from './pages/NotFound';
 
-import SideCart from './components/SideCart';
-
-import TawkToLoader from './components/TawkToLoader';
+import SyncPage from './pages/SyncPage';
+import AdminProtectedRoute from './routes/AdminProtectedRoute';
 
 const App = () => {
   return (
@@ -22,18 +23,26 @@ const App = () => {
       <Router>
         <Header />
         <SideCart /> 
-
         <TawkToLoader />
+
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/79834yhbdgyt562xa" element={<LoginPage />} />
           <Route path="/categorias" element={<CategoriesPage />} />
           <Route path="/categorias/:categoryName" element={<CategoryProductsPage />} />
           <Route path="/categorias/:categoryName/:subcategoryName" element={<CategoryProductsPage />} />
           <Route path="/productos/todos" element={<AllProductsPage />} />
           <Route path="/productos/:slug" element={<ProductPage />} />
+
+          <Route path="/79834yhbdgyt562xa" element={<LoginPage />} />
+
+          <Route element={<AdminProtectedRoute />}>
+            <Route path="/admin/sync" element={<SyncPage />} />
+          </Route>
+          {/* -------------------------------------------------------- */}
+
           <Route path="*" element={<NotFound />} />
         </Routes>
+        
         <Footer />
       </Router>
     </CartProvider>
