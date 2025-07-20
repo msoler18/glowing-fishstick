@@ -331,7 +331,7 @@ const ProductPage = () => {
         </div>
       </div>
 
-      {/* <div className="row">
+      <div className="row">
         <div className="ProductPage__VariationsHeader col-12">
           <img
             src={productImages.thumbnails[0]}
@@ -346,7 +346,7 @@ const ProductPage = () => {
             warehouse={product.warehouse}
           />
         </div>
-      </div> */}
+      </div>
 
       <div className="row">
         <div className="ProductPage__FAQ col-12">

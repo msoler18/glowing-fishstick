@@ -1,20 +1,55 @@
 import React from 'react';
 import '../styles/components/ProductVariationsTable.scss';
 
+/**
+ * @file ProductVariationsTable.jsx
+ * @description A component that displays a table of stock availability for product variations.
+ * It intelligently handles different data structures for variations based on the provider.
+ */
 const ProductVariationsTable = ({ variations, warehouse }) => {
-  // Caso 2: Si la bodega es "CDO promocionales" o "PromoOpcion"
-  if (warehouse === 'CDO promocionales' || warehouse === 'PromoOpcion' || warehouse === 'Boton Promo') {
+
+  // --- Caso Principal: Para bodegas con variaciones en formato de objeto simple ---
+  // Esto funcionará para CDO, PromoOpcion, Catalogos, y cualquier proveedor que
+  // envíe el stock en el formato: { "Color/Variante": Cantidad }
+  if (variations && typeof variations === 'object' && !Array.isArray(variations)) {
+    const variationEntries = Object.entries(variations);
+
+    if (variationEntries.length === 0) {
+      return (
+        <div className="ProductVariationsTable">
+          <h3 className="ProductVariationsTable__title">Existencias</h3>
+          <p className="empty_inventory">No hay información de stock disponible para este producto.</p>
+        </div>
+      );
+    }
+    
+    // Renderiza la tabla con los datos reales de stock.
     return (
       <div className="ProductVariationsTable">
-        <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
-        <p class="empty_inventory">
-          En‑stock: en tránsito interno - Pregunta a nuestros asesores.
-        </p>
+        <h3 className="ProductVariationsTable__title">Existencias Disponibles</h3>
+        <table className="ProductVariationsTable__table">
+          <thead>
+            <tr>
+              <th>Color / Variación</th>
+              <th>Cantidad Disponible</th>
+            </tr>
+          </thead>
+          <tbody>
+            {variationEntries.map(([key, value]) => (
+              <tr key={key}>
+                <td>{key}</td>
+                <td>{String(value)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     );
   }
 
-  if (warehouse === 'Marpico') {
+  // --- Caso Específico: Para bodegas como Marpico que usan un array de objetos ---
+  // Mantenemos esta lógica para cuando construyamos el adaptador de Marpico.
+  if (warehouse === 'Marpico' && Array.isArray(variations)) {
     return (
       <div className="ProductVariationsTable">
         <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
@@ -22,56 +57,31 @@ const ProductVariationsTable = ({ variations, warehouse }) => {
           <thead>
             <tr>
               <th>Variedad</th>
-              <th>Codigo</th>
-              <th>Celta</th>
-              <th>Disponibles en Inventario</th>
-              <th>Estado de Tránsito</th>
-              <th>Unidades en tránsito</th>
-              <th>Ingreso al Sistema</th>
+              <th>Código</th>
+              <th>Disponibles</th>
+              {/* Puedes añadir más columnas específicas para Marpico aquí */}
             </tr>
           </thead>
           <tbody>
-            {Array.isArray(variations) &&
-              variations.map((variation, index) => (
-                <tr key={variation.Codigo || index}>
-                  <td>{variation.Variedad}</td>
-                  <td>{variation.Codigo}</td>
-                  <td>{variation.Celta}</td>
-                  <td>{variation['Disponibles en inventario'] || variation['Disponibles en Inventario']}</td>
-                  <td>{variation['Estado de tránsito'] || variation['Estado de Tránsito']}</td>
-                  <td>{variation['Unidades en tránsito'] || variation['Unidades en Tránsito']}</td>
-                  <td>{variation['Ingreso al sistema'] || variation['Ingreso al Sistema']}</td>
-                </tr>
-              ))}
+            {variations.map((variation, index) => (
+              <tr key={variation.Codigo || index}>
+                <td>{variation.Variedad}</td>
+                <td>{variation.Codigo}</td>
+                <td>{variation['Disponibles en inventario'] || variation['Disponibles en Inventario']}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
     );
   }
 
-  // Caso 1 (por defecto): Para "Catalogos promocionales" u otras bodegas donde variations es un objeto
+  // --- Caso por Defecto (Fallback) ---
+  // Se muestra si 'variations' es nulo, indefinido o tiene un formato no reconocido.
   return (
     <div className="ProductVariationsTable">
-      <h3 className="ProductVariationsTable__title">Existencias en-stock</h3>
-      <table className="ProductVariationsTable__table">
-        <thead>
-          <tr>
-            <th>Color/Variación</th>
-            <th>Total Disponible</th>
-          </tr>
-        </thead>
-        <tbody>
-          {variations &&
-            typeof variations === 'object' &&
-            !Array.isArray(variations) &&
-            Object.entries(variations).map(([key, value]) => (
-              <tr key={key}>
-                <td>{key}</td>
-                <td>{value}</td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
+      <h3 className="ProductVariationsTable__title">Existencias</h3>
+      <p className="empty_inventory">Información de stock no disponible o en formato no reconocido.</p>
     </div>
   );
 };
