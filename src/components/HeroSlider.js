@@ -59,7 +59,7 @@ const HeroSlider = () => {
             />
           </picture>
           <div className="slide-content">
-            <h2 class="h1">+4000 productos para elegir</h2>
+            <h2 class="h1">+8000 productos para elegir</h2>
             <p>Encuentra lo que necesitas con la mejor calidad y variedad.</p>
             <a href="/productos/todos" className="btn btn-primary">
               Explora ahora

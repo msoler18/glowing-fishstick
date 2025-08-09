@@ -114,12 +114,7 @@ const ProductPage = () => {
     addToCart(product, selectedVariation, selectedQuantity);
   };
 
-  let displayPublicPrice = null;
-  if (product.warehouse === 'En-stock') {
-    displayPublicPrice = product.warehousePrice;
-  } else if (isAuthenticated) {
-    displayPublicPrice = product.publicPrice;
-  }
+  let displayPublicPrice = product.publicPrice;
 
   const pageTitle = `${product.title} | Promocionales en Stock`;
   const pageDescription =
@@ -243,11 +238,9 @@ const ProductPage = () => {
           <span className="ProductPage__reference">{product.reference}</span>
 
           <div className="ProductPage__price">
-            {displayPublicPrice && (
-              <span className="ProductPage__price--public">
-                <strong>Precio público:</strong> {displayPublicPrice}
-              </span>
-            )}
+            <span className="ProductPage__price--public">
+              <strong>Precio público:</strong> {displayPublicPrice}
+            </span>
             {isAuthenticated && product.warehousePrice && (
               <span className="ProductPage__price--warehouse">
                 <strong>Precio bodega:</strong> {product.warehousePrice}
@@ -260,7 +253,7 @@ const ProductPage = () => {
               <div dangerouslySetInnerHTML={{ __html: product.description }} />
             </div>
 
-            {product.warehouse !== 'En-stock' && (
+            {/* {product.warehouse !== 'En-stock' && (
               <div className="ProductPage__packinginfo">
                 <ProductPackagingInfo
                   unitsPerPackage={product.cleanUnitsPerPackage}
@@ -268,7 +261,7 @@ const ProductPage = () => {
                   warehouse={product.warehouse}
                 />
               </div>
-            )}
+            )} */}
 
             {hasVariations && (
               <div className="ProductPage__variation-block">

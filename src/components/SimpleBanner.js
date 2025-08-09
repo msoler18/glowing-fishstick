@@ -17,8 +17,7 @@ const SimpleBanner = ({totalProducts, totalColors}) => {
           ¡Lleva tu marca al siguiente nivel con calidad garantizada!
         </h2>
         <p className="SimpleBanner__stats">
-          Contamos con <strong>{totalProducts}</strong> productos y{' '}
-          <strong>{totalColors}</strong> variaciones listas para personalizar, diseñados 
+          Contamos con más de 8.000 productos listos para personalizar, diseñados 
           con los más altos estándares de calidad.
           <br />
           ¡Descubre cómo hacer que tu marca brille con lo mejor en promocionales!
