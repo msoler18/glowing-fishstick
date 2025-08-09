@@ -44,6 +44,11 @@
     }
   }
 
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+  }
+
   .image-preview {
     margin-bottom: 1rem;
     .image-item {
@@ -60,31 +65,19 @@
       }
 
       button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
         margin-left: auto;
-        background: #dc3545;
+        background: colors.$primary-color;
         color: white;
         border: none;
         border-radius: 50%;
         width: 25px;
         height: 25px;
+        padding:0;
         cursor: pointer;
       }
-    }
-  }
-
-  .btn-primary {
-    width: 100%;
-    padding: 0.8rem;
-    font-size: 1.1rem;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-
-    &:hover {
-      background-color: #218838;
     }
   }
 }

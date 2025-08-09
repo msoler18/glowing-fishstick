@@ -7,8 +7,8 @@
   
   &__user-info {
     position: absolute;
-    right: 10px;
-    top: 10px;
+    bottom: 20px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     button {
@@ -28,6 +28,7 @@
 
   &__desktop {
     display: none;
+    position:relative;
   }
 
   &__logo {
