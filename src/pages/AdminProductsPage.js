@@ -92,7 +92,11 @@ const AdminProductsPage = () => {
             {products.map((product) => (
               <tr key={product.id}>
                 <td>{product.id}</td>
-                <td>{product.title}</td>
+                <td>
+                  <a href={`/productos/${product.slug}`} target="_blank" rel="noopener noreferrer">
+                    {product.title}
+                  </a>
+                </td>
                 <td>{product.reference}</td>
                 <td>
                   {product.Categories.map(cat => cat.name).join(', ')}
