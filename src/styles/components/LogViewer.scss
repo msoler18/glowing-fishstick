@@ -3,4 +3,9 @@
 
 .log-viewer {
   margin-top:3rem;
+  padding: 2rem;
+  background: colors.$background-color;
+  &__pre {
+    margin-bottom: 0.2rem;
+  }
 }

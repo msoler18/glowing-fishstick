@@ -3,8 +3,9 @@
 
 
 .sync-page {
-  margin-top:3rem;
-  height: 70vh;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  min-height: 70vh;
   &__header {
     h1 {
       font-size:1.5rem;
