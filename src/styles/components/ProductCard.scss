@@ -5,8 +5,9 @@
   flex-direction: column;
   min-height: 400px;
   margin: 0 10px;
+  border:1px solid #a5a2a2;
+  border-radius: 8px;
   background-color: #fff;
-  padding: 1rem;
   text-align: center;
   box-shadow: -1px 15px 10px -10px rgba(145,145,145,0.75);
   -webkit-box-shadow: -1px 15px 10px -10px rgba(145,145,145,0.75);
@@ -18,7 +19,6 @@
 
   &__image-wrapper {
     position: relative;
-    display: inline-block;
     width: 100%;
   }
 
@@ -46,7 +46,6 @@
   &__img {
     width: 100%;
     height: auto;
-    border-radius: 10px;
   }
 
   &__logo {

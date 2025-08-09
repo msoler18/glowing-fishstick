@@ -88,7 +88,7 @@ const ProductCard = ({ product }) => {
           </div>
 
           <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
-            <h3 className="ProductCard__title">{truncateString(product.title, 20)}...</h3>
+            <h3 className="ProductCard__title">{truncateString(product.title, 30)}...</h3>
           </Link>
 
           {displayPublicPrice && (

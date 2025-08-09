@@ -6,6 +6,12 @@
   padding-top: 2rem;
   padding-bottom: 4rem;
 
+  .actions-group {
+    display: flex;
+    justify-content: space-between;
+    width: 40%;
+  }
+
   &__header {
     display: flex;
     justify-content: space-between;

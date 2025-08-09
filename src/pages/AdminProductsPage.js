@@ -21,7 +21,7 @@ const AdminProductsPage = () => {
       const token = localStorage.getItem('token');
       const response = await axios.get(`${API_URL}/admin/products`, {
         headers: { Authorization: `Bearer ${token}` },
-        params: { page, limit: 15 },
+        params: { page, limit: 40 },
       });
       const { products, totalPages, currentPage, totalCount } = response.data;
       setProducts(products);
@@ -72,9 +72,14 @@ const AdminProductsPage = () => {
     <div className="admin-products-page container">
       <header className="admin-products-page__header">
         <h1>Gestión de Productos ({pagination.totalCount})</h1>
-        <Link to="/admin/products/new" className="btn btn-primary">
-          Crear Nuevo Producto
-        </Link>
+         <div className="actions-group">
+            <Link to="/admin/pricing-rules" className="btn btn-secondary">
+                Reglas de Precios
+            </Link>
+            <Link to="/admin/products/new" className="btn btn-primary">
+                Crear Nuevo Producto
+            </Link>
+        </div>
       </header>
 
       <div className="table-responsive">
