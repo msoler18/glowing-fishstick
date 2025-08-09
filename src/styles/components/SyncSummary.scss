@@ -1,0 +1,14 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+
+.sync-summary {
+  h3 {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+  }
+  &__card {
+    h4 {
+      font-size:1.1rem;
+    }
+  }
+}
