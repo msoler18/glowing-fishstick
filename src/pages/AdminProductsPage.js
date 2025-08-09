@@ -44,6 +44,27 @@ const AdminProductsPage = () => {
     }
   };
 
+    const handleDelete = async (productId, productTitle) => {
+    const isConfirmed = window.confirm(`¿Estás seguro de que quieres eliminar el producto "${productTitle}"? Esta acción no se puede deshacer.`);
+
+    if (isConfirmed) {
+      try {
+        const token = localStorage.getItem('token');
+        await axios.delete(`${API_URL}/admin/products/${productId}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        alert(`Producto "${productTitle}" eliminado exitosamente.`);
+        fetchProducts(pagination.currentPage);
+
+      } catch (err) {
+        alert('Error al eliminar el producto. Por favor, revisa la consola.');
+        console.error('Error deleting product:', err);
+      }
+    }
+  };
+
+
   if (loading) return <div className="container">Cargando productos...</div>;
   if (error) return <div className="container alert alert-danger">{error}</div>;
 
@@ -80,7 +101,10 @@ const AdminProductsPage = () => {
                   <Link to={`/admin/products/edit/${product.id}`} className="btn btn-sm btn-warning">
                     Editar
                   </Link>
-                  <button className="btn btn-sm btn-danger">
+                  <button 
+                    className="btn btn-sm btn-danger"
+                    onClick={() => handleDelete(product.id, product.title)}
+                  >
                     Eliminar
                   </button>
                 </td>
