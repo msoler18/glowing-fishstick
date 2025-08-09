@@ -12,4 +12,8 @@
       text-align: center;
     }
   }
+  &__admin-nav {
+    display: flex;
+    justify-content: end;
+  }
 }

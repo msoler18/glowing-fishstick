@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import useAuth from '../utils/useAuth';
+import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext'; 
 
 import Megamenu from '../components/Megamenu';
@@ -82,6 +83,9 @@ const HeaderDesktop = ({ logo, userIcon, shopIcon, wpIcon, emailIcon }) => {
           {isAuthenticated && (
             <div className="header__user-info">
               <span>Bienvenido, {user}!</span>
+              <Link to={`/admin/sync`} className="btn btn-sm btn-warning">
+               Administrador web site
+              </Link>
               <button onClick={logout} className="header__logout-btn">
                 Cerrar sesión
               </button>

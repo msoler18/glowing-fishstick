@@ -84,6 +84,7 @@ const AdminProductsPage = () => {
               <th>ID</th>
               <th>Título</th>
               <th>Referencia</th>
+               <th>Proveedor</th>
               <th>Categorías</th>
               <th>Acciones</th>
             </tr>
@@ -98,6 +99,7 @@ const AdminProductsPage = () => {
                   </a>
                 </td>
                 <td>{product.reference}</td>
+                <td>{product.warehouse}</td>
                 <td>
                   {product.Categories.map(cat => cat.name).join(', ')}
                 </td>
