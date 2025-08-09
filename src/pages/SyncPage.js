@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { io } from 'socket.io-client';
+import { Link } from 'react-router-dom';
 
 import SyncControls from '../components/sync/SyncControls';
 import LogViewer from '../components/sync/LogViewer';
@@ -55,7 +56,7 @@ const SyncPage = () => {
             setIsSyncing(false); // La sincronización ha terminado
         });
 
-        // 4. Función de limpieza para desconectar el socket cuando el componente se desmonte
+        // 4. Función de limpieza para desconectar el socket cuando el componente se desmonte. 
         return () => {
             socket.disconnect();
         };
@@ -101,6 +102,12 @@ const SyncPage = () => {
             <header className="sync-page__header">
                 <h1>Tablero de sincronización bodegas - Genius En - Stock</h1>
             </header>
+
+            <div className="sync-page__admin-nav">
+                <Link to="/admin/products" className="btn btn-secondary">
+                  Gestionar Productos
+                </Link>
+            </div>
             
             {error && <div className="alert alert-danger">{error}</div>}
 

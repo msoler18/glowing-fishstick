@@ -15,6 +15,7 @@ import LoginPage from './pages/LoginPage';
 import NotFound from './pages/NotFound';
 
 import SyncPage from './pages/SyncPage';
+import AdminProductsPage from './pages/AdminProductsPage'
 import AdminProtectedRoute from './routes/AdminProtectedRoute';
 
 const App = () => {
@@ -37,6 +38,7 @@ const App = () => {
 
           <Route element={<AdminProtectedRoute />}>
             <Route path="/admin/sync" element={<SyncPage />} />
+            <Route path="/admin/products" element={<AdminProductsPage />} />
           </Route>
           {/* -------------------------------------------------------- */}
 

@@ -1,0 +1,103 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+@use 'sass:color';
+
+.admin-products-page {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+    }
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-of-type(odd) {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+    
+    .actions-cell {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+        border-radius: 3px;
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+
+        &.btn-warning {
+          background-color: #ffc107;
+          color: #212529;
+        }
+
+        &.btn-danger {
+          background-color: #dc3545;
+        }
+      }
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ccc;
+      background-color: white;
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+
+    span {
+      font-weight: 500;
+    }
+  }
+}
