@@ -43,10 +43,7 @@ const ProductCard = ({ product }) => {
     }
   };
 
-  const displayPublicPrice =
-    product.warehouse === 'En-stock'
-      ? product.warehousePrice
-      : (isAuthenticated ? product.publicPrice : null);
+  const displayPublicPrice = product.publicPrice;
 
   return (
     <div className="ProductCard">
