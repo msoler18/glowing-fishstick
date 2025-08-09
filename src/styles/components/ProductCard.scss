@@ -8,6 +8,9 @@
   background-color: #fff;
   padding: 1rem;
   text-align: center;
+  box-shadow: -1px 15px 10px -10px rgba(145,145,145,0.75);
+  -webkit-box-shadow: -1px 15px 10px -10px rgba(145,145,145,0.75);
+  -moz-box-shadow: -1px 15px 10px -10px rgba(145,145,145,0.75);
 
   &__image {
     margin-bottom: 0.5rem;
@@ -17,6 +20,13 @@
     position: relative;
     display: inline-block;
     width: 100%;
+  }
+
+  &__data {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
   }
 
   &__badge {
@@ -50,13 +60,12 @@
 
   &__stock {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #eeeeee;
-    color: colors.$secondary-color;
-    padding: 0.5rem 0;
-    min-height: 2.5rem;
-    max-height: 2.5rem;
+    color:colors.$subtitle-gray;
+    font-size: 0.9rem;
+
+    &--value {
+      margin-left:0.2rem;
+    }
 
     &--label {
       font-family: 'UniversPro65Bold';
@@ -67,7 +76,8 @@
   }
 
   &__title {
-    font-size: 1.1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
     margin: 1rem 0;
   }
 
@@ -75,9 +85,8 @@
     margin-bottom:10px;
     > span {
       display: block;
-      &:last-child {
-        margin-top: 1rem;
-      }
+      font-size:0.8rem;
+      color:colors.$subtitle-gray;
     }
   }
 
@@ -96,10 +105,5 @@
         text-decoration: underline;
       }
     }
-  }
-
-  &__footer {
-    margin-top: auto;
-    text-align: center;
   }
 }

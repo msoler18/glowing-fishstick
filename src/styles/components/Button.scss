@@ -6,6 +6,7 @@ button {
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  border-radius: 10px;
 }
 
 .btn {
@@ -15,6 +16,7 @@ button {
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  border-radius: 10px;
 }
 
 .btn-primary {
@@ -45,6 +47,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 10px;
   margin-left: 1rem;
   text-transform: uppercase;
 }
@@ -74,12 +77,14 @@ button {
   -webkit-transform: perspective(1px) translateZ(0);
   transform: perspective(1px) translateZ(0);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+  border-radius: 10px;
   position: relative;
 }
 .btn-primary:before {
   content: '';
   position: absolute;
   border: colors.$primary-color solid 3px;
+  border-radius: 10px;
   top: 0;
   right: 0;
   bottom: 0;
@@ -118,11 +123,13 @@ button {
   transform: perspective(1px) translateZ(0);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0);
   position: relative;
+  border-radius: 10px;
 }
 .btn-secondary:before {
   content: '';
   position: absolute;
   border: colors.$secondary-color solid 3px;
+  border-radius: 10px;
   top: -12px;
   right: -12px;
   bottom: -12px;
@@ -140,6 +147,7 @@ button {
 .btn-tertiary {
   display: inline-block;
   vertical-align: middle;
+  border-radius: 10px;
   -webkit-transform: perspective(1px) translateZ(0);
   transform: perspective(1px) translateZ(0);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0);
@@ -150,6 +158,7 @@ button {
   content: '';
   position: absolute;
   border: colors.$eco-color solid 3px;
+  border-radius: 10px;
   top: -12px;
   right: -12px;
   bottom: -12px;

@@ -69,38 +69,42 @@ const ProductCard = ({ product }) => {
         </Link>
       </div>
 
-      <div
-        className={`ProductCard__stock${
-          product.inventoryTotal <= 0 ? ' ProductCard__stock--empty' : ''
-        }`}
-      >
-        {product.inventoryTotal > 0 ? (
-          <>
-            <span className="ProductCard__stock--label">Existencias:</span>
-            <span className="ProductCard__stock--value">
-              {product.inventoryTotal.toLocaleString('es-CO')}
-            </span>
-          </>
-        ) : (
-          'En-stock: en actualización'
-        )}
+      <div className="ProductCard__data">
+
+          <div
+            className={`ProductCard__stock${
+              product.inventoryTotal <= 0 ? ' ProductCard__stock--empty' : ''
+            }`}>
+            {product.inventoryTotal > 0 ? (
+              <>
+                <span className="ProductCard__stock--label">Existencias:</span>
+                <span className="ProductCard__stock--value">
+                  {product.inventoryTotal.toLocaleString('es-CO')}
+                </span>
+              </>
+            ) : (
+              'En-stock: en actualización'
+            )}
+          </div>
+
+          <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
+            <h3 className="ProductCard__title">{truncateString(product.title, 20)}...</h3>
+          </Link>
+
+          {displayPublicPrice && (
+            <div className="ProductCard__prices">
+              <span className="ProductCard__price--public">Precio público: {displayPublicPrice}</span>
+            </div>
+          )}
+
+          <div className="ProductCard__footer">
+            <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop} className="btn btn-primary">
+              Cotizar
+            </Link>
+          </div>
+
       </div>
 
-      <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
-        <h3 className="ProductCard__title">{truncateString(product.title, 32)}</h3>
-      </Link>
-
-      {displayPublicPrice && (
-        <div className="ProductCard__prices">
-          <span className="ProductCard__price--public">Precio público: {displayPublicPrice}</span>
-        </div>
-      )}
-
-      <div className="ProductCard__footer">
-        <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop} className="btn btn-primary">
-          Cotizar
-        </Link>
-      </div>
     </div>
   );
 };
