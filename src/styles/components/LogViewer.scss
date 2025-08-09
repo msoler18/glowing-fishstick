@@ -1,0 +1,6 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+
+.log-viewer {
+  margin-top:3rem;
+}

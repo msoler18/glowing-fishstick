@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import '../../styles/components/LogViewer.scss';
 
 const LogViewer = ({ logs, isSyncing }) => {
   const logContainerRef = useRef(null);
@@ -11,7 +12,7 @@ const LogViewer = ({ logs, isSyncing }) => {
 
   return (
     <div className="log-viewer">
-      <h3>Live Logs</h3>
+      <h3>Resumen proceso...</h3>
       <pre ref={logContainerRef} className="log-viewer__pre">
         {logs.map((log, index) => (
           <div key={index} className={`log-entry log-entry--${log.level}`}>

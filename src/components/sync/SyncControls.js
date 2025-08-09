@@ -1,18 +1,19 @@
 import React from 'react';
 
+import '../../styles/components/SyncControls.scss';
+
+
 const SyncControls = ({ onSync, isSyncing, isConnected }) => {
   const providers = ['cdo', 'promoopcion', 'marpico', 'shopify', 'catalogos'];
 
   return (
     <div className="sync-controls">
-      {/* Título original del screenshot */}
-      <h2>SELECCIONA EL PROVEEDOR A SINCRONIZAR</h2>
+      <h2>Selecciona la bodega a sincronizar</h2>
       <div className="sync-controls__buttons">
         {providers.map(provider => (
           <button
             key={provider}
             onClick={() => onSync(provider)}
-            // --- LÓGICA DE DESACTIVACIÓN MEJORADA ---
             disabled={isSyncing || !isConnected}
             title={!isConnected ? 'Connecting to server...' : `Sync ${provider}`}
             className="btn btn-primary"

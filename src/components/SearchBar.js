@@ -43,31 +43,13 @@ const SearchBar = () => {
     return () => clearTimeout(delay);
   }, [query]);
 
-  const generateImageUrls = (reference, imageCount, warehouse) => {
-    const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
-    const isPromoOpcion =
-      warehouse &&
-      warehouse.toLowerCase().replace(/\s+/g, '') === 'promoopcion';
-    const fixedReference = isPromoOpcion
-      ? reference.replace(/\s+/g, '_')
-      : reference;
-    return {
-      thumbnail1: `${BASE_URL}/thumbnails_mini/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
-    };
-  };
-
   useEffect(() => {
     if (results.length > 0) {
+      const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
       const newImages = {};
       results.forEach((product) => {
-        if (product.reference) {
-          const totalImages = product.image_count || 10;
-          const { thumbnail1 } = generateImageUrls(
-            product.reference,
-            totalImages,
-            product.warehouse
-          );
-          newImages[product.reference] = thumbnail1;
+        if (product && Array.isArray(product.image_files) && product.image_files.length > 0) {
+          newImages[product.reference] = `${BASE_URL}/thumbnails_mini/${product.image_files[0]}`;
         }
       });
       setImages(newImages);

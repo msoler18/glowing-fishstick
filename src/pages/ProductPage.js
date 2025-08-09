@@ -1,5 +1,3 @@
-// src/pages/ProductPage.jsx
-
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -30,19 +28,6 @@ const API_URL = process.env.REACT_APP_API_URL;
 const S3_BASE_URL = process.env.REACT_APP_S3_BASE_URL || '';
 const SITE_URL = process.env.REACT_APP_SITE_URL || 'https://www.promocionalesenstock.com';
 
-const generateImageUrls = (reference, totalImages = 10, warehouse) => {
-  const fixedReference =
-    warehouse === 'PromoOpcion' ? reference.replace(/\s+/g, '_') : reference;
-  return {
-    thumbnails: Array.from({ length: totalImages }, (_, i) =>
-      `${S3_BASE_URL}/thumbnails/_ref_${fixedReference}_img_${i + 1}_of_${totalImages}.jpg`
-    ),
-    fullSize: Array.from({ length: totalImages }, (_, i) =>
-      `${S3_BASE_URL}/_ref_${fixedReference}_img_${i + 1}_of_${totalImages}.jpg`
-    ),
-  };
-};
-
 const ProductPage = () => {
   const { slug } = useParams();
   const [product, setProduct] = useState(null);
@@ -60,19 +45,16 @@ const ProductPage = () => {
     const fetchProduct = async () => {
       try {
         const token = localStorage.getItem('token');
-        const { data: fetchedProduct } = await axios.get(
-          `${API_URL}/products/${slug}`,
-          { headers: { authorization: token } }
-        );
+        const { data: fetchedProduct } = await axios.get(`${API_URL}/products/${slug}`, { headers: { authorization: token } });
         setProduct(fetchedProduct);
 
-        const imageCount = fetchedProduct.image_count || 10;
-        const images = generateImageUrls(
-          fetchedProduct.reference,
-          imageCount,
-          fetchedProduct.warehouse
-        );
-        setProductImages(images);
+        if (fetchedProduct && Array.isArray(fetchedProduct.image_files) && fetchedProduct.image_files.length > 0) {
+          const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
+          setProductImages({
+            thumbnails: fetchedProduct.image_files.map(file => `${BASE_URL}/thumbnails/${file}`),
+            fullSize: fetchedProduct.image_files.map(file => `${BASE_URL}/${file}`),
+          });
+        }
       } catch (error) {
         console.error('Error fetching product:', error);
       } finally {

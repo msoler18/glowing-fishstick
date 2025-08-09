@@ -7,38 +7,32 @@ import { truncateString } from '../utils/truncate';
 import '../styles/components/ProductCard.scss';
 
 const ProductCard = ({ product }) => {
-  if (!product || !product.image_count || product.image_count <= 0) {
-    return null;
-  }
-
   const [thumbnail1, setThumbnail1] = useState(defaultImage);
   const [thumbnail2, setThumbnail2] = useState(null);
   const { isAuthenticated } = useAuth();
   const location = useLocation();
 
-  const generateImageUrls = (reference, imageCount, warehouse) => {
-    const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
-    const fixedReference =
-      warehouse === 'PromoOpcion'
-        ? reference.replace(/\s/g, '_')
-        : reference;
-    return {
-      thumbnail1: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_1_of_${imageCount}.jpg`,
-      thumbnail2: `${BASE_URL}/thumbnails/_ref_${fixedReference}_img_2_of_${imageCount}.jpg`,
-    };
-  };
-
   useEffect(() => {
-    if (product.reference && product.image_count) {
-      const { thumbnail1, thumbnail2 } = generateImageUrls(
-        product.reference,
-        product.image_count,
-        product.warehouse
-      );
-      setThumbnail1(thumbnail1);
-      setThumbnail2(product.image_count > 1 ? thumbnail2 : null);
+    // La lógica usa el array 'image_files' que viene del backend.
+    if (product && Array.isArray(product.image_files) && product.image_files.length > 0) {
+      const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
+      setThumbnail1(`${BASE_URL}/thumbnails/${product.image_files[0]}`);
+      
+      if (product.image_files.length > 1) {
+        setThumbnail2(`${BASE_URL}/thumbnails/${product.image_files[1]}`);
+      } else {
+        setThumbnail2(null);
+      }
+    } else {
+      // Si no hay imágenes en el array, se usa la imagen por defecto.
+      setThumbnail1(defaultImage);
+      setThumbnail2(null);
     }
-  }, [product.reference, product.image_count, product.warehouse]);
+  }, [product]);
+
+  if (!product) {
+    return null;
+  }
 
   const hasMultipleImages = Boolean(thumbnail2);
   const hoverImage = hasMultipleImages ? thumbnail2 : thumbnail1;
@@ -57,41 +51,25 @@ const ProductCard = ({ product }) => {
   return (
     <div className="ProductCard">
       <div className="ProductCard__image">
-        <Link 
-          to={`/productos/${product.slug}`}
-          aria-label={`Ver detalles de ${product.title}`}>
+        <Link to={`/productos/${product.slug}`} aria-label={`Ver detalles de ${product.title}`}>
           <div className="ProductCard__image-wrapper">
-            {product.type === 'deal' && (
-              <span className="ProductCard__badge">Oferta</span>
-            )}
+            {product.type === 'deal' && <span className="ProductCard__badge">Oferta</span>}
             <img
               src={thumbnail1}
               alt={product.title || 'Imagen por defecto'}
               className="ProductCard__img"
               onClick={handleScrollToTop}
-              onMouseOver={
-                hasMultipleImages
-                  ? (e) => (e.currentTarget.src = hoverImage)
-                  : undefined
-              }
-              onMouseOut={
-                hasMultipleImages
-                  ? (e) => (e.currentTarget.src = thumbnail1)
-                  : undefined
-              }
+              onMouseOver={hasMultipleImages ? (e) => (e.currentTarget.src = hoverImage) : undefined}
+              onMouseOut={hasMultipleImages ? (e) => (e.currentTarget.src = thumbnail1) : undefined}
               loading="lazy"
+              onError={(e) => { e.currentTarget.src = defaultImage; }} // Fallback por si la imagen no carga
             />
-            <img
-              src={enStockLogo}
-              alt="Logo del sitio"
-              className="ProductCard__logo"
-              loading="lazy"
-            />
+            <img src={enStockLogo} alt="Logo del sitio" className="ProductCard__logo" loading="lazy" />
           </div>
         </Link>
       </div>
 
-      {/* <div
+      <div
         className={`ProductCard__stock${
           product.inventoryTotal <= 0 ? ' ProductCard__stock--empty' : ''
         }`}
@@ -106,30 +84,20 @@ const ProductCard = ({ product }) => {
         ) : (
           'En-stock: en actualización'
         )}
-      </div> */}
+      </div>
 
       <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop}>
-        <h3 className="ProductCard__title">
-          {truncateString(product.title, 32)}
-        </h3>
+        <h3 className="ProductCard__title">{truncateString(product.title, 32)}</h3>
       </Link>
 
-      {/* Mostrar siempre "Precio público" según la nueva lógica */}
       {displayPublicPrice && (
         <div className="ProductCard__prices">
-          <span className="ProductCard__price--public">
-            Precio público: {displayPublicPrice}
-          </span>
+          <span className="ProductCard__price--public">Precio público: {displayPublicPrice}</span>
         </div>
       )}
 
-      {/* Mantener el footer de cotización */}
       <div className="ProductCard__footer">
-        <Link
-          to={`/productos/${product.slug}`}
-          onClick={handleScrollToTop}
-          className="btn btn-primary"
-        >
+        <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop} className="btn btn-primary">
           Cotizar
         </Link>
       </div>

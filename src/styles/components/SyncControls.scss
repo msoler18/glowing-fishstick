@@ -1,0 +1,15 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+
+.sync-controls {
+  h2 {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  &__buttons {
+    display:flex;
+    justify-content: space-between;
+    margin-top:3rem;
+  }
+}
+

@@ -1,4 +1,5 @@
 import React from 'react';
+import '../../styles/components/SyncSummary.scss';
 
 const SyncSummary = ({ summary }) => {
   if (!summary) return null;

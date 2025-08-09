@@ -47,13 +47,9 @@ const SideCart = () => {
       const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
       const newImages = {};
       cartItems.forEach((item) => {
-        if (item.reference) {
-          const totalImages = item.image_count || 10;
-          const fixedReference =
-            item.warehouse === 'PromoOpcion'
-              ? item.reference.replace(/\s+/g, '_')
-              : item.reference;
-          newImages[item.reference] = `${BASE_URL}/thumbnails_mini/_ref_${fixedReference}_img_1_of_${totalImages}.jpg`;
+        // La nueva lógica usa el array 'image_files'
+        if (item && Array.isArray(item.image_files) && item.image_files.length > 0) {
+          newImages[item.reference] = `${BASE_URL}/thumbnails_mini/${item.image_files[0]}`;
         }
       });
       setImages(newImages);

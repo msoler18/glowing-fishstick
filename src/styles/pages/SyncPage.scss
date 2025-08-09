@@ -1,0 +1,14 @@
+@use '../variables/colors' as colors;
+@use '../mixins/media-queries' as media;
+
+
+.sync-page {
+  margin-top:3rem;
+  height: 70vh;
+  &__header {
+    h1 {
+      font-size:1.5rem;
+      text-align: center;
+    }
+  }
+}

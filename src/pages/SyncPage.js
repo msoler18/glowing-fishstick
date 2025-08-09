@@ -99,7 +99,7 @@ const SyncPage = () => {
     return (
         <div className="sync-page container">
             <header className="sync-page__header">
-                <h1>BOARD PARA SINCRONIZACIÓN DE PRODUCTOS</h1>
+                <h1>Tablero de sincronización bodegas - Genius En - Stock</h1>
             </header>
             
             {error && <div className="alert alert-danger">{error}</div>}
