@@ -2,6 +2,9 @@
 @use '../mixins/media-queries' as media;
 
 .sync-summary {
+  margin-top:3rem;
+  padding: 2rem;
+  background: colors.$background-color;
   h3 {
     margin-top: 1rem;
     font-size: 1.2rem;
@@ -9,6 +12,12 @@
   &__card {
     h4 {
       font-size:1.1rem;
+    }
+  }
+  &__errors {
+    h5 {
+      margin-top: 1rem;
+      font-size: 1.2rem;
     }
   }
 }

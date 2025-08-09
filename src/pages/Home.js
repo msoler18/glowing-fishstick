@@ -138,12 +138,12 @@ const Home = () => {
         ]}
       />
 
-      <ProductCarousel
+      {/* <ProductCarousel
         id="deals"
         sectionTitle="Ofertas - 🏆 Favoritos Imperdibles"
         sectionSubtitle="Productos únicos que encantan y sorprenden."
         endpoint="deals"
-      />
+      /> */}
 
       <ProductCarousel
         id="first-random"
