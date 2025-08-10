@@ -138,18 +138,18 @@ const Home = () => {
         ]}
       />
 
-      {/* <ProductCarousel
-        id="deals"
-        sectionTitle="Ofertas - 🏆 Favoritos Imperdibles"
-        sectionSubtitle="Productos únicos que encantan y sorprenden."
-        endpoint="deals"
-      /> */}
-
       <ProductCarousel
         id="first-random"
         sectionTitle="Los más vendidos!"
         sectionSubtitle="Elija de nuestra enorme colección personalizable de bolígrafos, vasos y botellas, tecnología y más."
         endpoint="random-products"
+      />
+
+      <ProductCarousel
+        id="deals"
+        sectionTitle="Ofertas - 🏆 Favoritos Imperdibles"
+        sectionSubtitle="Productos únicos que encantan y sorprenden."
+        endpoint="deals"
       />
 
       <SimpleBanner totalProducts="4.160" totalColors="10.116" />
