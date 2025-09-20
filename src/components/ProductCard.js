@@ -41,7 +41,9 @@ const ProductCard = ({ product }) => {
     }
   };
 
-  const displayPublicPrice = product.publicPrice;
+  const displayPublicPrice = product.publicPrice && product.publicPrice !== 'N/A' && product.publicPrice !== 'n/a' 
+    ? product.publicPrice 
+    : 'Precio no disponible';
 
   return (
     <div className="ProductCard">

@@ -115,6 +115,9 @@ const ProductPage = () => {
   };
 
   let displayPublicPrice = product.publicPrice;
+  if (!displayPublicPrice || displayPublicPrice === 'N/A' || displayPublicPrice === 'n/a') {
+    displayPublicPrice = 'Precio no disponible';
+  }
 
   const pageTitle = `${product.title} | Promocionales en Stock`;
   const pageDescription =
