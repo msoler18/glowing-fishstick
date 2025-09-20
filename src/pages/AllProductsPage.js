@@ -223,7 +223,7 @@ const AllProductsPage = () => {
             <FilterSidebar initial={{ ...filters, allProducts }} onChange={setFilters} />
           </aside>
         )}
-        <main className={term ? 'col-12' : 'col-9'}>
+        <main className={`AllProductsPage__grid ${term ? 'col-12' : 'col-9'}`}>
           {(term || filters.minPrice > 0 || filters.maxPrice < 1000000 || filters.variations.length > 0) && (
             <div className="AllProductsPage__status" role="status" aria-live="polite">
               <strong>{totalCount} productos encontrados</strong>

@@ -6,6 +6,12 @@
     margin: 0;
   }
 
+  &__grid {
+    @include media.respond-to(maxmobile) {
+      width: 100%;
+    }
+  }
+  
   &__mobile-filter-btn {
     display: none;
     background: colors.$primary-color;
