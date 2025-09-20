@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import ProductSearchForm from '../components/ProductSearchForm';
@@ -163,6 +163,13 @@ const AdminProductsPage = () => {
     }
   };
 
+  const searchFormProps = useMemo(() => ({
+    onSearch: handleSearch,
+    filters: searchFilters,
+    warehouses: availableWarehouses,
+    categories: availableCategories
+  }), [handleSearch, searchFilters, availableWarehouses, availableCategories]);
+
   useEffect(() => {
     fetchProducts(1);
     fetchFilterOptions();
@@ -185,12 +192,7 @@ const AdminProductsPage = () => {
         </div>
       </header>
 
-      <ProductSearchForm
-        onSearch={handleSearch}
-        filters={searchFilters}
-        warehouses={availableWarehouses}
-        categories={availableCategories}
-      />
+      <ProductSearchForm {...searchFormProps} />
 
       <div className="table-responsive">
         <table className="admin-products-page__table">

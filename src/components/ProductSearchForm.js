@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import '../styles/components/ProductSearchForm.scss';
 
 /**
@@ -102,4 +102,4 @@ const ProductSearchForm = ({ onSearch, filters, warehouses = [], categories = []
   );
 };
 
-export default ProductSearchForm;
+export default memo(ProductSearchForm);
