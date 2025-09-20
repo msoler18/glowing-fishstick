@@ -235,6 +235,11 @@ const ProductPage = () => {
 
         <div className="ProductPage__Info col-12 col-lg-6">
           <h1 className="ProductPage__title">{product.title}</h1>
+          {product.isNew && (
+            <div className="ProductPage__badge">
+              NUEVO
+            </div>
+          )}
           <span className="ProductPage__reference">{product.reference}</span>
 
           <div className="ProductPage__price">

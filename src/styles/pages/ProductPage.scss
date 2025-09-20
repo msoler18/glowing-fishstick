@@ -2,6 +2,15 @@
 @use '../mixins/media-queries' as media;
 
 .ProductPage {
+  &__badge {
+    display: block;
+    margin: 1rem 0;
+    max-width: 84px;
+    background-color: colors.$primary-color;
+    color: #fff;
+    padding: 0.5rem 0.8rem;
+    border-radius: 3px;
+  }
   .row {
     margin:4rem 0;
   }
