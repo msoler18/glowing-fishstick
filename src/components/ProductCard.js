@@ -13,7 +13,6 @@ const ProductCard = ({ product }) => {
   const location = useLocation();
 
   useEffect(() => {
-    // La lógica usa el array 'image_files' que viene del backend.
     if (product && Array.isArray(product.image_files) && product.image_files.length > 0) {
       const BASE_URL = process.env.REACT_APP_S3_BASE_URL;
       setThumbnail1(`${BASE_URL}/thumbnails/${product.image_files[0]}`);
@@ -24,7 +23,6 @@ const ProductCard = ({ product }) => {
         setThumbnail2(null);
       }
     } else {
-      // Si no hay imágenes en el array, se usa la imagen por defecto.
       setThumbnail1(defaultImage);
       setThumbnail2(null);
     }
@@ -47,6 +45,11 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="ProductCard">
+      {product.isNew && (
+        <div className="ProductCard__badge ProductCard__badge--new">
+          NUEVO
+        </div>
+      )}
       <div className="ProductCard__image">
         <Link to={`/productos/${product.slug}`} aria-label={`Ver detalles de ${product.title}`}>
           <div className="ProductCard__image-wrapper">
@@ -59,7 +62,7 @@ const ProductCard = ({ product }) => {
               onMouseOver={hasMultipleImages ? (e) => (e.currentTarget.src = hoverImage) : undefined}
               onMouseOut={hasMultipleImages ? (e) => (e.currentTarget.src = thumbnail1) : undefined}
               loading="lazy"
-              onError={(e) => { e.currentTarget.src = defaultImage; }} // Fallback por si la imagen no carga
+              onError={(e) => { e.currentTarget.src = defaultImage; }} 
             />
             <img src={enStockLogo} alt="Logo del sitio" className="ProductCard__logo" loading="lazy" />
           </div>
