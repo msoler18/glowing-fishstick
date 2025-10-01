@@ -245,7 +245,7 @@ const ProductPage = () => {
           )}
           <span className="ProductPage__reference">{product.reference}</span>
 
-          <div className="ProductPage__price">
+          {/* <div className="ProductPage__price">
             <span className="ProductPage__price--public">
               <strong>Precio público:</strong> {displayPublicPrice}
             </span>
@@ -254,7 +254,7 @@ const ProductPage = () => {
                 <strong>Precio bodega:</strong> {product.warehousePrice}
               </span>
             )}
-          </div>
+          </div> */}
 
           <div className="ProductPage__details">
             <div className="ProductPage__description">

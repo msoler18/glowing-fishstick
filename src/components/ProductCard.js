@@ -93,11 +93,11 @@ const ProductCard = ({ product }) => {
             <h3 className="ProductCard__title">{truncateString(product.title, 30)}...</h3>
           </Link>
 
-          {displayPublicPrice && (
+          {/* {displayPublicPrice && (
             <div className="ProductCard__prices">
               <span className="ProductCard__price--public">Precio público: {displayPublicPrice}</span>
             </div>
-          )}
+          )} */}
 
           <div className="ProductCard__footer">
             <Link to={`/productos/${product.slug}`} onClick={handleScrollToTop} className="btn btn-primary">
