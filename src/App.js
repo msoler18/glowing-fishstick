@@ -19,6 +19,7 @@ import AdminProductsPage from './pages/AdminProductsPage';
 import AdminProductFormPage from './pages/AdminProductFormPage';
 import AdminProtectedRoute from './routes/AdminProtectedRoute';
 import AdminPricingRulesPage from './pages/AdminPricingRulesPage';
+import AdminCategoryMappingsPage from './pages/AdminCategoryMappingsPage';
 
 const App = () => {
   return (
@@ -44,6 +45,7 @@ const App = () => {
             <Route path="/admin/products/new" element={<AdminProductFormPage />} />
             <Route path="/admin/products/edit/:id" element={<AdminProductFormPage />} />
             <Route path="/admin/pricing-rules" element={<AdminPricingRulesPage />} />
+            <Route path="/admin/category-mappings" element={<AdminCategoryMappingsPage />} />
           </Route>
           {/* -------------------------------------------------------- */}
 

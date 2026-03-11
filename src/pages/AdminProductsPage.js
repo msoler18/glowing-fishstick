@@ -183,6 +183,7 @@ const AdminProductsPage = () => {
       <header className="admin-products-page__header">
         <h1>Gestión de Productos ({pagination.totalCount})</h1>
         <div className="actions-group">
+          <Link to="/admin/category-mappings" className="btn btn-secondary me-2">Mapeo categorías</Link>
           <Link to="/admin/pricing-rules" className="btn btn-secondary">
             Reglas de Precios
           </Link>

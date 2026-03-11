@@ -104,6 +104,7 @@ const SyncPage = () => {
             </header>
 
             <div className="sync-page__admin-nav">
+                <Link to="/admin/category-mappings" className="btn btn-secondary me-2">Mapeo categorías</Link>
                 <Link to="/admin/products" className="btn btn-secondary">
                   Gestionar Productos
                 </Link>
