@@ -3,15 +3,12 @@
   padding-bottom: 4rem;
 
   &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
 
     h1 {
       margin: 0;
-      font-size: 1.8rem;
+      font-size: 1.75rem;
+      font-weight: 700;
     }
   }
 
@@ -51,7 +48,14 @@
 
     h3 {
       margin-top: 0;
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    &__help {
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+      color: #495057;
+      line-height: 1.4;
     }
 
     .form-row {

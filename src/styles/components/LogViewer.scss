@@ -2,13 +2,35 @@
 @use '../mixins/media-queries' as media;
 
 .log-viewer {
-  margin-top:3rem;
-  padding: 2rem;
-  background: colors.$background-color;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
   h3 {
-    font-size:1.7rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+    color: #495057;
   }
+
   &__pre {
-    margin-bottom: 0.2rem;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #1e1e1e;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
+}
+
+.log-entry {
+  &--info { color: #9cdcfe; }
+  &--error { color: #f48771; }
+  &--warn { color: #dcdcaa; }
+  &__timestamp { color: #6a9955; margin-right: 0.5rem; }
+  &__provider { color: #c586c0; margin-right: 0.5rem; }
 }

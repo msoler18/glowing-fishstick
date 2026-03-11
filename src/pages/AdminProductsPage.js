@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import ProductSearchForm from '../components/ProductSearchForm';
+import AdminNav from '../components/admin/AdminNav';
 import '../styles/pages/AdminProductsPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
@@ -181,17 +182,16 @@ const AdminProductsPage = () => {
   return (
     <div className="admin-products-page container">
       <header className="admin-products-page__header">
-        <h1>Gestión de Productos ({pagination.totalCount})</h1>
-        <div className="actions-group">
-          <Link to="/admin/category-mappings" className="btn btn-secondary me-2">Mapeo categorías</Link>
-          <Link to="/admin/pricing-rules" className="btn btn-secondary">
-            Reglas de Precios
-          </Link>
-          <Link to="/admin/products/new" className="btn btn-primary">
-            Crear Nuevo Producto
-          </Link>
-        </div>
+        <h1>Gestión de productos ({pagination.totalCount})</h1>
       </header>
+
+      <AdminNav
+        primaryAction={
+          <Link to="/admin/products/new" className="admin-nav__btn-primary">
+            Crear nuevo producto
+          </Link>
+        }
+      />
 
       <ProductSearchForm {...searchFormProps} />
 

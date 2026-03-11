@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { io } from 'socket.io-client';
-import { Link } from 'react-router-dom';
 
 import SyncControls from '../components/sync/SyncControls';
 import LogViewer from '../components/sync/LogViewer';
 import SyncSummary from '../components/sync/SyncSummary';
+import AdminNav from '../components/admin/AdminNav';
 
 import '../styles/pages/SyncPage.scss';
 
-// Asegúrate de que estas variables estén en tu .env del frontend
 const API_URL = process.env.REACT_APP_API_URL;
-const SOCKET_URL = process.env.REACT_APP_SOCKET_URL;
+// Si no hay SOCKET_URL, usar la misma base que la API (mismo backend)
+const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || process.env.REACT_APP_API_URL;
 
 const SyncPage = () => {
     const [logs, setLogs] = useState([]);
@@ -21,15 +21,14 @@ const SyncPage = () => {
     const [isConnected, setIsConnected] = useState(false);
 
     useEffect(() => {
-        // 1. Verificar que la variable de entorno exista antes de conectar
         if (!SOCKET_URL) {
-            setError('Socket URL is not configured. Please check environment variables.');
+            setError('Configura REACT_APP_API_URL o REACT_APP_SOCKET_URL en las variables de entorno.');
             return;
         }
 
-        // 2. Conectar al socket, forzando 'websocket' como transporte principal
         const socket = io(SOCKET_URL, {
-            transports: ['websocket', 'polling'] // <-- La corrección clave
+            transports: ['websocket', 'polling'],
+            path: '/socket.io',
         });
 
         // 3. Configurar todos los listeners de eventos del socket
@@ -100,21 +99,23 @@ const SyncPage = () => {
     return (
         <div className="sync-page container">
             <header className="sync-page__header">
-                <h1>Tablero de sincronización bodegas - Genius En - Stock</h1>
+                <h1>Tablero de sincronización</h1>
+                <p className="sync-page__subtitle">Genius En - Stock · Bodegas</p>
             </header>
 
-            <div className="sync-page__admin-nav">
-                <Link to="/admin/category-mappings" className="btn btn-secondary me-2">Mapeo categorías</Link>
-                <Link to="/admin/products" className="btn btn-secondary">
-                  Gestionar Productos
-                </Link>
-            </div>
-            
+            <AdminNav />
+
             {error && <div className="alert alert-danger">{error}</div>}
 
-            <SyncControls onSync={handleSync} isSyncing={isSyncing} isConnected={isConnected} />
-            <LogViewer logs={logs} isSyncing={isSyncing} />
-            <SyncSummary summary={summary} />
+            <section className="sync-page__section sync-page__section--controls">
+                <SyncControls onSync={handleSync} isSyncing={isSyncing} isConnected={isConnected} />
+            </section>
+            <section className="sync-page__section">
+                <LogViewer logs={logs} isSyncing={isSyncing} />
+            </section>
+            <section className="sync-page__section">
+                <SyncSummary summary={summary} />
+            </section>
         </div>
     );
 };

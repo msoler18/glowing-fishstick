@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import AdminNav from '../components/admin/AdminNav';
 import '../styles/pages/AdminCategoryMappingsPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
@@ -169,10 +169,9 @@ const AdminCategoryMappingsPage = () => {
     <div className="admin-category-mappings-page container">
       <header className="admin-category-mappings-page__header">
         <h1>Mapeo de categorías</h1>
-        <Link to="/admin/products" className="btn btn-secondary">
-          Volver a Productos
-        </Link>
       </header>
+
+      <AdminNav />
 
       <p className="admin-category-mappings-page__intro">
         Asigna las categorías que vienen de cada bodega a las categorías del sitio. Ejecuta una sincronización para que aparezcan aquí las categorías vistas en los productos.
@@ -209,6 +208,9 @@ const AdminCategoryMappingsPage = () => {
       {showAddForm && (
         <form className="mapping-form mapping-form--add" onSubmit={handleAdd}>
           <h3>Nuevo mapeo</h3>
+          <p className="mapping-form__help">
+            Sirve para definir cómo se traduce cada categoría que envía la bodega a una categoría (y opcionalmente subcategoría) del sitio. Así, cuando sincronices productos, quedarán asignados a la taxonomía correcta. Usa el nombre exacto que aparece en la lista de mapeos o el que envía la bodega.
+          </p>
           <div className="form-row">
             <div className="form-group">
               <label>Categoría en la bodega</label>

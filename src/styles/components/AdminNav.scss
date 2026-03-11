@@ -1,0 +1,74 @@
+@use '../variables/colors' as colors;
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #dee2e6;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    margin: 0;
+  }
+
+  &__link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #495057;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: #f8f9fa;
+      color: #212529;
+    }
+
+    &--active {
+      background: colors.$primary-color;
+      color: #fff;
+
+      &:hover {
+        background: darken(colors.$primary-color, 6%);
+        color: #fff;
+      }
+    }
+  }
+
+  &__action {
+    flex-shrink: 0;
+  }
+
+  &__btn-primary {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: colors.$primary-color;
+    color: #fff !important;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s;
+
+    &:hover {
+      background: darken(colors.$primary-color, 6%);
+      color: #fff !important;
+    }
+  }
+}

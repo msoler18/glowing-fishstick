@@ -2,22 +2,29 @@
 @use '../mixins/media-queries' as media;
 
 .sync-summary {
-  margin-top:3rem;
-  padding: 2rem;
-  background: colors.$background-color;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
   h3 {
-    margin-top: 1rem;
-    font-size: 1.2rem;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #495057;
   }
+
   &__card {
     h4 {
-      font-size:1.1rem;
+      font-size: 1rem;
     }
   }
+
   &__errors {
     h5 {
       margin-top: 1rem;
-      font-size: 1.2rem;
+      font-size: 1rem;
     }
   }
 }

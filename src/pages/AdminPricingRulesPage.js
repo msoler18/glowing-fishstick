@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import AdminNav from '../components/admin/AdminNav';
 import '../styles/pages/AdminPricingRulesPage.scss';
 
 const API_URL = process.env.REACT_APP_API_URL;
@@ -103,12 +103,11 @@ const AdminPricingRulesPage = () => {
   return (
     <div className="admin-pricing-rules-page container">
       <header className="admin-pricing-rules-page__header">
-        <h1>Gestión de Reglas de Precios</h1>
-        <Link to="/admin/products" className="btn btn-secondary">
-          Volver a Productos
-        </Link>
+        <h1>Reglas de precios</h1>
       </header>
-      
+
+      <AdminNav />
+
       {error && <div className="alert alert-danger">{error}</div>}
       {success && <div className="alert alert-success">{success}</div>}
 
