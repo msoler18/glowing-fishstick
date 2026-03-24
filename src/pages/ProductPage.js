@@ -125,13 +125,24 @@ const ProductPage = () => {
     `${product.title} - Producto promocional personalizable en Colombia.`;
   const canonicalUrl = `/productos/${slug}`;
 
-  const productCategory = product.Categories?.[0] || null;
+  const categories = Array.isArray(product.Categories) ? product.Categories : [];
+  const subcategories = Array.isArray(product.Subcategories) ? product.Subcategories : [];
+  const productCategory = categories[0] || null;
+  const productSubcategory =
+    subcategories.find((s) => productCategory && s.categoryId === productCategory.id) ||
+    subcategories[0] ||
+    null;
+
   const breadcrumbs = [
     { name: 'Inicio', url: '/' },
-    productCategory
+    { name: 'Categorías', url: '/categorias' },
+    productCategory?.slug
+      ? { name: productCategory.name, url: `/categorias/${productCategory.slug}` }
+      : null,
+    productSubcategory?.slug && productCategory?.slug
       ? {
-          name: productCategory.name,
-          url: `/categorias/${productCategory.slug}`,
+          name: productSubcategory.name,
+          url: `/categorias/${productCategory.slug}/${productSubcategory.slug}`,
         }
       : null,
     { name: product.title, url: canonicalUrl },
@@ -237,12 +248,63 @@ const ProductPage = () => {
         </div>
 
         <div className="ProductPage__Info col-12 col-lg-6">
+          <nav className="ProductPage__breadcrumb" aria-label="Ubicación en el sitio">
+            <Link to="/">Inicio</Link>
+            <span className="ProductPage__breadcrumb-sep" aria-hidden="true">›</span>
+            <Link to="/categorias">Categorías</Link>
+            {productCategory?.slug && (
+              <>
+                <span className="ProductPage__breadcrumb-sep" aria-hidden="true">›</span>
+                <Link to={`/categorias/${productCategory.slug}`}>{productCategory.name}</Link>
+              </>
+            )}
+            {productSubcategory?.slug && productCategory?.slug && (
+              <>
+                <span className="ProductPage__breadcrumb-sep" aria-hidden="true">›</span>
+                <Link
+                  to={`/categorias/${productCategory.slug}/${productSubcategory.slug}`}
+                >
+                  {productSubcategory.name}
+                </Link>
+              </>
+            )}
+            <span className="ProductPage__breadcrumb-sep" aria-hidden="true">›</span>
+            <span className="ProductPage__breadcrumb-current">{product.title}</span>
+          </nav>
+
           <h1 className="ProductPage__title">{product.title}</h1>
-          {product.isNew && (
-            <div className="ProductPage__badge">
-              NUEVO
-            </div>
-          )}
+
+          <div className="ProductPage__badges-row">
+            {product.isNew && <span className="ProductPage__badge">NUEVO</span>}
+            {categories.map((cat) =>
+              cat.slug ? (
+                <Link
+                  key={`tax-cat-${cat.id}`}
+                  className="ProductPage__taxonomy-tag ProductPage__taxonomy-tag--category"
+                  to={`/categorias/${cat.slug}`}
+                >
+                  {cat.name}
+                </Link>
+              ) : null
+            )}
+            {subcategories.map((sub) => {
+              const parent = categories.find((c) => c.id === sub.categoryId) || categories[0];
+              if (!parent?.slug || !sub.slug) return null;
+              return (
+                <Link
+                  key={`tax-sub-${sub.id}`}
+                  className="ProductPage__taxonomy-tag ProductPage__taxonomy-tag--sub"
+                  to={`/categorias/${parent.slug}/${sub.slug}`}
+                >
+                  {sub.name}
+                </Link>
+              );
+            })}
+            {categories.length === 0 && subcategories.length === 0 && (
+              <span className="ProductPage__taxonomy-empty">Sin categoría asignada</span>
+            )}
+          </div>
+
           <span className="ProductPage__reference">{product.reference}</span>
 
           {/* <div className="ProductPage__price">
