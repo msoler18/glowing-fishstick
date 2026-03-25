@@ -25,8 +25,8 @@ flowchart TB
   end
 
   subgraph data [Datos]
-    API[REST REACT_APP_API_URL]
-    WS[Socket.io REACT_APP_SOCKET_URL]
+    API[REST API env]
+    WS[Socket env]
   end
 
   PAGES --> API

@@ -18,20 +18,19 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-  participant U as Usuario admin
+  participant U as Admin
   participant SP as SyncPage
-  participant AX as axios
-  participant API as Backend REST
-  participant SK as socket.io-client
-  participant IO as Socket.io servidor
+  participant API as Backend
+  participant SK as Socket client
+  participant IO as Socket server
 
   U->>SP: Elegir bodega y sincronizar
-  SP->>AX: POST /admin/sync/:provider + Bearer
+  SP->>API: POST admin sync con Bearer
   API-->>SP: 202 Accepted
-  SP->>SK: ya conectado; escucha log / summary
-  IO-->>SK: eventos log
-  IO-->>SK: event summary
-  SP->>U: LogViewer + SyncSummary
+  Note over SP,SK: Cliente ya conectado escucha eventos
+  IO-->>SK: evento log
+  IO-->>SK: evento summary
+  SP->>U: LogViewer y resumen
 ```
 
 - Si `REACT_APP_API_URL` / `SOCKET_URL` no están definidos, la página muestra error de configuración.
