@@ -7,19 +7,34 @@ Aplicación **React 19** con **React Router 6** y **Webpack 5**: catálogo públ
 - **Node.js** 22.x o compatible con el rango en `package.json` (`>=22 <25`)
 - **npm** 10+
 
+## Variables de entorno
+
+En la raíz del frontend existe **[`.env.example`](.env.example)** con las variables `REACT_APP_*` que usa Webpack (`dotenv-webpack`).
+
+1. Copia el ejemplo y edítalo:
+   ```bash
+   cp .env.example .env
+   ```
+2. **Importante**: `REACT_APP_API_URL` debe coincidir con cómo monta rutas el backend (incluir `/api`, p. ej. `http://localhost:3000/api`).
+3. Cualquier cambio en `.env` exige **reiniciar** el servidor de desarrollo o **volver a compilar** para producción.
+
+Resumen de claves:
+
+| Variable | Uso |
+|----------|-----|
+| `REACT_APP_API_URL` | Base REST del backend (con `/api`) |
+| `REACT_APP_SOCKET_URL` | Opcional; Socket.io para la pantalla de sync (por defecto = API) |
+| `REACT_APP_S3_BASE_URL` | Origen público de imágenes de producto |
+| `REACT_APP_SITE_URL` | URL canónica del sitio (SEO) |
+| `REACT_APP_USER` / `REACT_APP_PASS` | Opcional; solo si usas el flujo de `authService.js` |
+
 ## Puesta en marcha
 
 ```bash
 cd frontend/frontend-enstock-latest
 npm install
+cp .env.example .env   # y edita .env
 ```
-
-Crea un archivo `.env` en esta carpeta (cargado por `dotenv-webpack`). Variables mínimas típicas:
-
-- `REACT_APP_API_URL` — URL base del backend (ej. `http://localhost:3000/api`)
-- `REACT_APP_SOCKET_URL` — Opcional; si falta, sync usa la misma base que la API
-- `REACT_APP_S3_BASE_URL` — URL pública del bucket o CDN para imágenes de producto
-- `REACT_APP_SITE_URL` — URL del sitio para SEO (canonical, Open Graph)
 
 ```bash
 npm run dev

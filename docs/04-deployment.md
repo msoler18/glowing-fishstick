@@ -1,5 +1,15 @@
 # Despliegue del frontend
 
+## Archivo de entorno
+
+La plantilla **[`.env.example`](../.env.example)** lista todas las variables `REACT_APP_*` usadas en el código. Cópiala antes de desarrollar o desplegar:
+
+```bash
+cp .env.example .env
+```
+
+Ver también la sección **Variables de entorno** en el [README principal](../README.md).
+
 ## Build
 
 ```bash
@@ -20,9 +30,9 @@ Ejecuta `serve -s dist` (SPA: fallback a `index.html` para rutas cliente).
 
 El `package.json` define `heroku-postbuild`: `npm run build`. Configura el buildpack de Node y asegura que las variables `REACT_APP_*` estén definidas **antes del build** (Heroku las inyecta en el entorno de compilación).
 
-## Variables de entorno
+## Variables de entorno (detalle)
 
-Archivo local recomendado: `.env` en la raíz del frontend (misma carpeta que `webpack.config.js`).
+Archivo local: `.env` en la raíz del frontend (misma carpeta que `webpack.config.js`), normalmente creado desde `.env.example`.
 
 | Variable | Uso |
 |----------|-----|
